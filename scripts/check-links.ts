@@ -1,29 +1,59 @@
 /**
- * Verifies:
- * 1. Every asset referenced in index.html exists in public/ or src/.
- * 2. Every internal markdown doc link in README.md and docs/ resolves to an existing file.
- * 3. If dist/ exists, verifies zero external runtime HTTP(S) CDN/network URLs in built JS/HTML.
+ * H2 Link-Integrity, Asset, & Bundle Guard:
+ * 1. Parses index.html: verifies #app root, asset existence, zero external URLs, zero ?lab= links,
+ *    and valid in-page #anchor targets.
+ * 2. Parses all src/**\/*.ts files: verifies every static hash route (#/...) resolves to a real route
+ *    via parseHashRoute (never 404), every in-page #anchor targets a known DOM id, and zero ?lab=
+ *    tracking links exist in rendered UI code.
+ * 3. Verifies every internal markdown doc link in README.md and docs/ resolves to an existing file.
+ * 4. If dist/ exists, verifies zero external runtime URLs, main JS bundle < 150 KB gzipped,
+ *    and Workbox precache < 600 KB.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { parseHashRoute } from '../src/app/router.js';
 
 const root = process.cwd();
 const errors: string[] = [];
 
-// 1. Check index.html asset references
+function walkFiles(dir: string, ext: string): string[] {
+  if (!existsSync(dir)) return [];
+  const results: string[] = [];
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    const st = statSync(full);
+    if (st.isDirectory()) results.push(...walkFiles(full, ext));
+    else if (full.endsWith(ext)) results.push(full);
+  }
+  return results;
+}
+
+// 1. Check index.html
 const indexHtml = readFileSync(resolve(root, 'index.html'), 'utf8');
+if (!indexHtml.includes('id="app"')) {
+  errors.push('index.html must contain <div id="app"></div> (C2)');
+}
+
 const assetMatches = indexHtml.matchAll(/(?:href|src)="([^"]+)"/g);
 for (const m of assetMatches) {
   const ref = m[1];
-  if (!ref || ref.startsWith('http://') || ref.startsWith('https://')) {
+  if (!ref) continue;
+  if (ref.startsWith('http://') || ref.startsWith('https://')) {
     errors.push(`External URL forbidden in index.html: ${ref}`);
     continue;
   }
-  if (ref.startsWith('?')) {
+  if (ref.includes('?lab=')) {
+    errors.push(`Tracking-style ?lab= link forbidden in index.html: ${ref}`);
     continue;
   }
   if (ref.startsWith('#')) {
-    if (!ref.startsWith('#/')) {
+    if (ref.startsWith('#/')) {
+      const parsed = parseHashRoute(ref);
+      if (parsed.view === 'not-found') {
+        errors.push(`Dead hash route in index.html: ${ref}`);
+      }
+    } else {
       const targetId = ref.slice(1);
       if (targetId && !indexHtml.includes(`id="${targetId}"`)) {
         errors.push(`Missing fragment target id="${targetId}" in index.html`);
@@ -39,19 +69,54 @@ for (const m of assetMatches) {
   }
 }
 
-// 2. Check internal links in markdown docs
-function walkFiles(dir: string, ext: string): string[] {
-  if (!existsSync(dir)) return [];
-  const results: string[] = [];
-  for (const entry of readdirSync(dir)) {
-    const full = join(dir, entry);
-    const st = statSync(full);
-    if (st.isDirectory()) results.push(...walkFiles(full, ext));
-    else if (full.endsWith(ext)) results.push(full);
+// 2. Check all TypeScript source files for static href/navigate links & anchors
+const srcFiles = walkFiles(resolve(root, 'src'), '.ts').filter((f) => !f.endsWith('.test.ts'));
+const knownDomIds = new Set<string>();
+for (const m of indexHtml.matchAll(/id="([^"]+)"/g)) {
+  if (m[1]) knownDomIds.add(m[1]);
+}
+for (const f of srcFiles) {
+  const txt = readFileSync(f, 'utf8');
+  for (const m of txt.matchAll(/\.id\s*=\s*['"]([^'"]+)['"]/g)) {
+    if (m[1]) knownDomIds.add(m[1]);
   }
-  return results;
+  for (const m of txt.matchAll(/id="([^"]+)"/g)) {
+    if (m[1]) knownDomIds.add(m[1]);
+  }
 }
 
+for (const f of srcFiles) {
+  const txt = readFileSync(f, 'utf8');
+  // Check literal href assignments and navigate() calls
+  const linkPatterns = [
+    /\.href\s*=\s*['"]([^'"]+)['"]/g,
+    /href="([^"]+)"/g,
+    /navigate\(\s*['"]([^'"]+)['"]\s*\)/g
+  ];
+  for (const pattern of linkPatterns) {
+    for (const m of txt.matchAll(pattern)) {
+      const ref = m[1];
+      if (!ref || ref.startsWith('http://') || ref.startsWith('https://')) continue;
+      if (ref.includes('?lab=')) {
+        errors.push(`Tracking-style ?lab= link forbidden in ${f}: ${ref}`);
+        continue;
+      }
+      if (ref.startsWith('#/')) {
+        const parsed = parseHashRoute(ref);
+        if (parsed.view === 'not-found') {
+          errors.push(`Dead hash route in ${f}: ${ref}`);
+        }
+      } else if (ref.startsWith('#') && ref.length > 1) {
+        const anchorId = ref.slice(1);
+        if (!knownDomIds.has(anchorId)) {
+          errors.push(`Broken in-page anchor #${anchorId} in ${f}`);
+        }
+      }
+    }
+  }
+}
+
+// 3. Check internal links in markdown docs
 const mdFiles = [resolve(root, 'README.md'), ...walkFiles(resolve(root, 'docs'), '.md')].filter(
   (p) => existsSync(p)
 );
@@ -76,8 +141,9 @@ for (const mdPath of mdFiles) {
   }
 }
 
-// 3. Check built dist/ for any external runtime URLs (excluding standard XML/SVG/W3C namespace URIs)
+// 4. Check built dist/ for external URLs, main JS gzip budget (<150 KB), and precache (<600 KB)
 const distDir = resolve(root, 'dist');
+let bundleSummary = 'dist/ not built yet';
 if (existsSync(distDir)) {
   const builtFiles = [...walkFiles(distDir, '.js'), ...walkFiles(distDir, '.html')];
   const forbiddenUrl =
@@ -91,6 +157,43 @@ if (existsSync(distDir)) {
       );
     }
   }
+
+  // Main JS gzipped budget (< 150 KiB)
+  const assetsDir = resolve(distDir, 'assets');
+  let mainGzipKiB = 0;
+  if (existsSync(assetsDir)) {
+    const mainJs = readdirSync(assetsDir).find((n) => /^index-.*\.js$/.test(n));
+    if (mainJs) {
+      const gz = gzipSync(readFileSync(join(assetsDir, mainJs)));
+      mainGzipKiB = gz.length / 1024;
+      if (mainGzipKiB > 150) {
+        errors.push(
+          `Main JS bundle ${mainJs} is ${mainGzipKiB.toFixed(2)} KiB gzipped (> 150 KiB)`
+        );
+      }
+    }
+  }
+
+  // Workbox precache budget (< 600 KiB)
+  let precacheKiB = 0;
+  const swPath = resolve(distDir, 'sw.js');
+  if (existsSync(swPath)) {
+    const swText = readFileSync(swPath, 'utf8');
+    const seen = new Set<string>();
+    for (const m of swText.matchAll(/url:"([^"]+)"/g)) {
+      const url = m[1];
+      if (!url || seen.has(url)) continue;
+      seen.add(url);
+      const fp = resolve(distDir, url);
+      if (existsSync(fp)) {
+        precacheKiB += statSync(fp).size / 1024;
+      }
+    }
+    if (precacheKiB > 600) {
+      errors.push(`Workbox precache is ${precacheKiB.toFixed(2)} KiB (> 600 KiB target)`);
+    }
+  }
+  bundleSummary = `main JS ${mainGzipKiB.toFixed(2)} KiB gzipped, precache ${precacheKiB.toFixed(2)} KiB`;
 }
 
 if (errors.length > 0) {
@@ -99,5 +202,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `check-links OK: Checked index.html, ${mdFiles.length} markdown files, and dist/ bundle (0 external runtime URLs).`
+  `check-links OK: Checked index.html, ${srcFiles.length} TS source files, ${mdFiles.length} markdown files, and dist/ (${bundleSummary}, 0 external runtime URLs).`
 );

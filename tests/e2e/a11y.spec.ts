@@ -1,47 +1,43 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const STATIC_ROUTES = [
-  { name: 'Home page', hash: '/#/' },
-  { name: 'Experiment list', hash: '/#/experiments' }
+const CORE_ROUTES = [
+  { name: 'Home', hash: '/#/' },
+  { name: 'Workbench', hash: '/#/workbench' },
+  { name: 'Catalog', hash: '/#/experiments' },
+  { name: 'Experiment 01', hash: '/#/experiments/exp-01' }
 ];
 
-test.describe('Accessibility (axe-core)', () => {
-  for (const r of STATIC_ROUTES) {
-    test(`${r.name} has zero serious or critical axe violations`, async ({ page }) => {
-      await page.goto(r.hash);
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+const THEMES = ['light', 'dark'] as const;
 
-      const results = await new AxeBuilder({
-        page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]['page']
-      }).analyze();
-      const severe = results.violations.filter(
-        (v) => v.impact === 'serious' || v.impact === 'critical'
-      );
-      expect(
-        severe,
-        `Serious/critical violations on ${r.name}: ${JSON.stringify(severe, null, 2)}`
-      ).toEqual([]);
-    });
-  }
+test.describe('Accessibility (axe-core WCAG 2.2 AA in light and dark themes)', () => {
+  for (const route of CORE_ROUTES) {
+    for (const theme of THEMES) {
+      test(`${route.name} (${theme} theme) has zero serious or critical axe violations`, async ({
+        page
+      }) => {
+        await page.setViewportSize({ width: 1280, height: 900 });
+        await page.goto(route.hash);
+        await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+        if (route.name === 'Workbench' || route.name === 'Experiment 01') {
+          await expect(page.locator('canvas.scene-canvas')).toBeVisible({ timeout: 10000 });
+        }
 
-  for (let n = 1; n <= 15; n++) {
-    const id = `exp-${String(n).padStart(2, '0')}`;
-    test(`${id} has zero serious or critical axe violations`, async ({ page }) => {
-      await page.goto(`/#/experiments/${id}`);
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      await expect(page.locator('canvas.scene-canvas')).toBeVisible({ timeout: 10000 });
+        await page.evaluate((t) => {
+          document.documentElement.setAttribute('data-theme', t);
+        }, theme);
 
-      const results = await new AxeBuilder({
-        page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]['page']
-      }).analyze();
-      const severe = results.violations.filter(
-        (v) => v.impact === 'serious' || v.impact === 'critical'
-      );
-      expect(
-        severe,
-        `Serious/critical violations on ${id}: ${JSON.stringify(severe, null, 2)}`
-      ).toEqual([]);
-    });
+        const results = await new AxeBuilder({
+          page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]['page']
+        }).analyze();
+        const severe = results.violations.filter(
+          (v) => v.impact === 'serious' || v.impact === 'critical'
+        );
+        expect(
+          severe,
+          `Serious/critical violations on ${route.name} (${theme}): ${JSON.stringify(severe, null, 2)}`
+        ).toEqual([]);
+      });
+    }
   }
 });

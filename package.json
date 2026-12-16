@@ -1,6 +1,6 @@
 {
   "name": "oqt-lab",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Foundation platform for the CBIT Optics & Quantum Technology 3D Virtual Physics Lab (Course 26PYC02, R26)",

@@ -2,7 +2,7 @@
  * Application entry point:
  * 1. Global error boundary installation
  * 2. Versioned storage boot & Zod-validated experiment registration
- * 3. Application shell mount & hash router start
+ * 3. Application shell mount inside #app root & hash router start
  * 4. Offline PWA service worker registration (prompt-only, never silent swap)
  */
 import './styles/main.css';
@@ -15,7 +15,10 @@ import { LabStore } from './core/storage/store.js';
 import { registerAllExperiments } from './experiments/index.js';
 
 function boot(): void {
-  const root = document.getElementById('app') ?? document.body;
+  const root = document.getElementById('app');
+  if (!root) {
+    throw new Error('Missing #app root element in index.html');
+  }
 
   let shell: ShellHandle | null = null;
 

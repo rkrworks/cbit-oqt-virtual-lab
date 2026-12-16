@@ -1,0 +1,127 @@
+/* CBIT OQT Virtual Lab — Design Token System (Light & Dark Themes)
+ * Academic-lab aesthetic: neutral surfaces, one calm accent, system typography,
+ * WCAG 2.2 AA contrast, 44px touch targets, and prefers-reduced-motion compliance.
+ */
+
+:root {
+  /* Neutral Surfaces (Dark default) */
+  --bg-page: #0b1120;
+  --bg-surface: #111827;
+  --bg-elevated: #1e293b;
+  --bg-subtle: #0f172a;
+
+  /* Ink & Borders */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: #1e293b;
+  --border-strong: #475569;
+
+  /* Single Calm Academic Accent */
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-contrast: #0b1120;
+  --accent-soft: rgba(96, 165, 250, 0.14);
+
+  /* Semantic Status (WCAG AA compliant with paired ink) */
+  --success: #4ade80;
+  --success-bg: rgba(74, 222, 128, 0.12);
+  --success-text: #86efac;
+
+  --warning: #fbbf24;
+  --warning-bg: rgba(251, 191, 36, 0.14);
+  --warning-text: #fde68a;
+
+  --danger: #f87171;
+  --danger-contrast: #0b1120;
+  --danger-bg: rgba(248, 113, 113, 0.14);
+  --danger-text: #fecaca;
+
+  /* Focus Ring */
+  --focus-ring: #60a5fa;
+  --focus-offset: 2px;
+
+  /* Typography Scale */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.65rem;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Layout Dimensions */
+  --sidebar-width: 272px;
+  --header-height: 60px;
+  --touch-min: 44px;
+
+  /* Motion */
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme='light'] {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-subtle: #f8fafc;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --border-subtle: #e2e8f0;
+  --border-strong: #94a3b8;
+
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+
+  --success: #15803d;
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+
+  --warning: #b45309;
+  --warning-bg: #fef3c7;
+  --warning-text: #92400e;
+
+  --danger: #b91c1c;
+  --danger-contrast: #ffffff;
+  --danger-bg: #fee2e2;
+  --danger-text: #991b1b;
+
+  --focus-ring: #1d4ed8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

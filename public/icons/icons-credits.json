@@ -1,0 +1,23 @@
+[
+  {
+    "file": "icon.svg",
+    "name": "CBIT OQT Lab App Icon (SVG)",
+    "kind": "original",
+    "author": "CBIT OQT Virtual Lab Contributors",
+    "licence": "Project-owned (no third-party trademark assets)"
+  },
+  {
+    "file": "icon-192.png",
+    "name": "CBIT OQT Lab PWA Icon 192x192",
+    "kind": "original",
+    "author": "CBIT OQT Virtual Lab Contributors",
+    "licence": "Project-owned"
+  },
+  {
+    "file": "icon-512.png",
+    "name": "CBIT OQT Lab PWA Icon 512x512",
+    "kind": "original",
+    "author": "CBIT OQT Virtual Lab Contributors",
+    "licence": "Project-owned"
+  }
+]

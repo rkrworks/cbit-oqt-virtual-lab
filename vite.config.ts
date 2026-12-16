@@ -35,15 +35,36 @@ export default defineConfig({
         cacheId: `oqt-lab-v${pkg.version}`,
         cleanupOutdatedCaches: true,
         navigateFallback: 'index.html',
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff2}'],
-        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,json}'],
+        globIgnores: ['**/three-vendor-*.js'],
+        runtimeCaching: [
+          {
+            urlPattern: /three-vendor-.*\.js$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: `oqt-lab-three-v${pkg.version}`,
+              expiration: { maxEntries: 4 }
+            }
+          }
+        ],
+        maximumFileSizeToCacheInBytes: 2 * 1024 * 1024
       }
     })
   ],
   build: {
     target: 'es2022',
     sourcemap: false,
-    chunkSizeWarningLimit: 900
+    chunkSizeWarningLimit: 600,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/three')) {
+            return 'three-vendor';
+          }
+          return undefined;
+        }
+      }
+    }
   },
   test: {
     environment: 'jsdom',

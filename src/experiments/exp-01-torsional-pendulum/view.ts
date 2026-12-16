@@ -14,9 +14,9 @@ import {
   ReadingDisplay,
   SceneViewport,
   StatusBadge,
-  Table,
-  Tabs
+  Table
 } from '../../ui/components/index.js';
+import { createExperimentReferenceTabs } from '../referenceTabs.js';
 import type { ExperimentContext, ExperimentDefinition, ExperimentInstance } from '../types.js';
 import {
   EXP01_DEFAULTS,
@@ -379,62 +379,13 @@ export function mountExp01View(
     resultsHost.append(calcCard, chartCard, tableCard);
   };
 
-  // --- TAB 2: Theory & Formulas ---
-  const theoryTab = document.createElement('div');
-  theoryTab.className = 'stack';
-  const formulasCard = Card(
-    'Handbook Formula Sheet',
-    def.formulas.map((f) => {
-      const box = document.createElement('div');
-      box.className = 'formula-item';
-      box.innerHTML = `<strong>${f.label}</strong><code>${f.expression}</code><span class="muted-text">${f.unit} · ${f.handbookSection}</span>`;
-      return box;
-    })
-  );
-  const apparatusCard = Card('Apparatus (Handbook Section 2)', [
-    Table({
-      caption: 'Prescribed apparatus for Experiment 1',
-      columns: ['Instrument', 'Purpose & Handling'],
-      rows: def.apparatus.map((a) => [a.name, a.purpose])
-    })
-  ]);
-  theoryTab.append(formulasCard, apparatusCard);
-
-  // --- TAB 3: Precautions ---
-  const precList = document.createElement('ul');
-  precList.className = 'clean-list';
-  for (const p of def.precautions) {
-    const li = document.createElement('li');
-    li.textContent = p;
-    precList.append(li);
-  }
-  const precTab = Card('Precautions (Handbook Section 11)', [precList]);
-
-  // --- TAB 4: Viva Practice ---
-  const vivaWrap = document.createElement('div');
-  vivaWrap.className = 'stack';
-  for (const q of def.viva) {
-    const det = document.createElement('details');
-    det.className = 'viva-card';
-    const sum = document.createElement('summary');
-    sum.textContent = `[Part ${q.part} #${q.number}] ${q.question}`;
-    const ans = document.createElement('p');
-    ans.textContent = q.answer;
-    det.append(sum, ans);
-    vivaWrap.append(det);
-  }
-  const vivaTab = Card(`Viva-Voce Q&As (${def.viva.length} from Handbook Section 12)`, [vivaWrap]);
-
   root.append(
-    Tabs(
-      [
-        { id: 'lab', label: '3D Virtual Bench', content: labWrapper },
-        { id: 'theory', label: 'Theory & Formulas', content: theoryTab },
-        { id: 'precautions', label: 'Precautions', content: precTab },
-        { id: 'viva', label: `Viva (${def.viva.length})`, content: vivaTab }
-      ],
-      'Experiment 1 sections'
-    )
+    labWrapper,
+    createExperimentReferenceTabs({
+      def,
+      trialColumns: ['Trial #', 'Total Time t (s)', 'N', 'Period x_i (s)', 'Provenance'],
+      onNotify: (msg) => ctx.toast(msg, 'info')
+    })
   );
 
   ctx.container.append(root);

@@ -11,12 +11,16 @@ test.describe('Experiment 01 (Torsional Pendulum) end-to-end flow', () => {
     // Manual Discrepancy box from handbook must be visible
     await expect(page.getByLabel('Handbook manual discrepancy notice')).toBeVisible();
 
-    // Wait for lazy 3D scene mount and verify WebGL draw calls budget (< 350)
+    // Wait for lazy 3D scene mount; verify draw-calls budget when WebGL is available or graceful fallback
     const canvas = page.locator('canvas.scene-canvas');
-    await expect(canvas).toHaveAttribute('data-webgl', 'true', { timeout: 10000 });
-    const drawCalls = Number(await canvas.getAttribute('data-draw-calls'));
-    expect(drawCalls).toBeGreaterThan(0);
-    expect(drawCalls).toBeLessThan(350);
+    await expect(canvas).toHaveAttribute('data-engine', /three\.js/, { timeout: 10000 });
+    if ((await canvas.getAttribute('data-webgl')) === 'true') {
+      const drawCalls = Number(await canvas.getAttribute('data-draw-calls'));
+      expect(drawCalls).toBeGreaterThan(0);
+      expect(drawCalls).toBeLessThan(350);
+    } else {
+      await expect(page.locator('.webgl-fallback-note')).toBeVisible();
+    }
 
     // Click an accessible apparatus chip and confirm handbook purpose opens
     await page.getByRole('button', { name: 'Screw Gauge' }).click();

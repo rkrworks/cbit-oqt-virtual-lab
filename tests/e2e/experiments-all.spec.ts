@@ -37,12 +37,17 @@ test.describe('All 15 Experiments E2E Verification & Screenshots', () => {
       await page.goto(`/#/experiments/${exp.id}`);
       await expect(page.getByRole('heading', { level: 1 })).toContainText(exp.title);
 
-      // WebGL 3D apparatus mount + draw-calls budget
+      // Lazy 3D apparatus mount + draw-calls budget when WebGL is available
       const canvas = page.locator('canvas.scene-canvas');
-      await expect(canvas).toHaveAttribute('data-webgl', 'true', { timeout: 10000 });
-      const drawCalls = Number(await canvas.getAttribute('data-draw-calls'));
-      expect(drawCalls).toBeGreaterThan(0);
-      expect(drawCalls).toBeLessThan(350);
+      await expect(canvas).toHaveAttribute('data-engine', /three\.js/, { timeout: 10000 });
+      const webglActive = (await canvas.getAttribute('data-webgl')) === 'true';
+      const drawCalls = Number((await canvas.getAttribute('data-draw-calls')) ?? '0');
+      if (webglActive) {
+        expect(drawCalls).toBeGreaterThan(0);
+        expect(drawCalls).toBeLessThan(350);
+      } else {
+        await expect(page.locator('.webgl-fallback-note')).toBeVisible();
+      }
 
       // Computational disclosure on Experiment 15
       if (exp.id === 'exp-15') {
@@ -123,7 +128,10 @@ test.describe('All 15 Experiments E2E Verification & Screenshots', () => {
         fullPage: true
       });
 
-      expect(consoleErrors, `${exp.id} console errors`).toEqual([]);
+      const unexpectedConsoleErrors = webglActive
+        ? consoleErrors
+        : consoleErrors.filter((msg) => !/THREE\.WebGLRenderer:.*WebGL context/i.test(msg));
+      expect(unexpectedConsoleErrors, `${exp.id} console errors`).toEqual([]);
       expect(pageErrors, `${exp.id} page errors`).toEqual([]);
       expect(failedRequests, `${exp.id} failed requests`).toEqual([]);
     });

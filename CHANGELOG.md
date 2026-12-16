@@ -3,17 +3,24 @@
 All notable changes to the CBIT OQT Virtual Lab (`oqt-lab`) are documented here.
 
 ## [1.1.0] - 2026-12-16
+### Fixed
+- **C1 (Broken Header Links):** Removed dead `#workbench`, `#capabilities`, `#faq`, and `#top` links; every sidebar, header, mobile tab bar, and footer link resolves to a real hash route (`#/`, `#/workbench`, `#/experiments`, `#/experiments/exp-NN`).
+- **C2 (Single-Shell Architecture):** Stripped the 1,300+ lines of merged static landing markup from `index.html` so it contains only `<head>`, `<div id="app"></div>`, and the module script; `src/main.ts` now mounts strictly into `#app`.
+- **H3 (Real Data-Driven Content):** Removed decorative mockups (terminal, diff, fake stat cards) and unproven marketing claims; all UI counts (`15` experiments, `61` formulas, `214` viva Q&As, `10` manual discrepancy notices) are computed directly from `data/experiments.json`, and an explicit unofficial practice-aid disclaimer is displayed on Home.
+- **M1 (Unused Asset Removal):** Deleted `public/assets/` (`1.1 MB` of unrelated template logos, moments, gradient-mesh, and stylesheets), reducing public assets to `20 KB`, adding `public/icons/icons-credits.json`, and updating `LICENSE-NOTICE.md`.
+- **M3 (Clean Footer Links):** Removed `?lab=` tracking parameters from footer links in favor of plain hash routes.
+- **M4 (`?lab=` Startup Deep Links):** Fixed `resolveInitialLabDeepLink()` in `src/app/router.ts` so `?lab=exp-NN` works on startup even when a hash (e.g., `#/experiments`) is already present in the URL.
+
 ### Added
-- **Shared 3D Apparatus Kit (`src/core/scene3d/`):** Shared PBR palette, instanced dial/digital meters & rotary knobs (`InstancedMesh`), orbit/pinch camera presets (`BENCH_CAMERA_PRESETS`), raycast + accessible billboard label registry (`LabelRegistry`), and full GPU disposal (`dispose()` + `forceContextLoss()`).
-- **Full 3D Apparatus Implementations (`exp-02` to `exp-15`):** Replaced all 14 planned stubs with pure physics modules (`physics.ts` + handbook worked-example `physics.test.ts`), lazy-loaded 3D apparatus scenes (`scene.ts`), parts checklists (`APPARATUS.md`), interactive SVG plots + OLS regression + PNG export (`ChartStub.ts`), CSV export, and shared workbench (`sharedWorkbench.ts`).
-- **Experiment 15 Computational Visualiser:** Implemented real symmetric tridiagonal finite-difference Hamiltonian Jacobi solver and 3D potential well + wavefunction/probability ribbons with prominent non-physical disclosure.
-- **Home UI Rebuild & Polish (`design-taste-frontend`):** Rebuilt landing layout, shell routing, and styles passing `copy-lint.mjs` and `gate.mjs` (`GATE: PASS`) cleanly with zero external runtime URLs.
-- **Expanded Verification Suite:** Added `tests/unit/scenes-structural.test.ts` (all 15 label/disposal checks), `tests/e2e/experiments-all.spec.ts` (15-lab functional, export & 1280px/390px screenshots), `tests/e2e/memory.spec.ts` (20-switch Chromium heap leak guard), full 17-route `axe-core` checks (`tests/e2e/a11y.spec.ts`), `vercel.json`, and `docs/DEPLOY.md`.
+- **H1 (Dedicated Workbench Route `#/workbench`):** Built `src/app/workbenchView.ts` providing a 15-setup selector grid, live 3D apparatus viewport, parameter controls, and live readings panel with clean `dispose()` on setup switch and `#/workbench/exp-NN` deep links.
+- **H2 (Extended Link-Integrity Gate):** Expanded `scripts/check-links.ts` (wired into `npm run verify`) plus `tests/unit/link-integrity.test.ts` to parse `index.html`, all TypeScript source files, markdown docs, and `dist/`—failing on any dead route, dead `#anchor`, `?lab=` internal link, runtime external CDN URL, main JS `> 150 KiB` gzipped, or Workbox precache `> 600 KiB`.
+- **M2 (Design-Token System & Calm Academic-Lab Redesign):** Added `src/styles/tokens.css` and `src/styles/main.css` with WCAG 2.2 AA light and dark themes, `prefers-reduced-motion` support, desktop left sidebar (grouped by category), mobile collapsible drawer + bottom tab bar, minimal header, 44px touch targets, and `src/experiments/referenceTabs.ts` (6 tabs: `Theory`, `Formulas`, `Apparatus`, `Precautions`, `Viva`, `Notebook`).
+- **Bundle & Offline Chunking (`vite.config.ts`):** Split `three` into a lazy `three-vendor` chunk with Workbox `CacheFirst` runtime caching (`oqt-lab-three-v1.1.0`), keeping the main JS entry at `101.55 kB` gzipped (`< 150 KB`) and Workbox precache at `453.31 KiB` (`< 600 KB`).
 
 ### Changed
-- Upgraded `data/experiments.json` status from `"planned"` to `"beta"` with validated parameter definitions for `exp-02`..`exp-15` without modifying any handbook formulas, viva answers, precautions, sample results, or discrepancy notices.
-- Fixed operator precedence and bias-mode fallback in `exp-08/definition.ts` so loading the forward handbook sample always plots and computes `R_F.B`.
+- Upgraded `package.json` version to `1.1.0`.
+- Updated `tests/e2e/smoke.spec.ts`, `tests/e2e/a11y.spec.ts`, `tests/e2e/offline.spec.ts`, `tests/e2e/memory.spec.ts`, `tests/e2e/exp01.spec.ts`, and `tests/e2e/experiments-all.spec.ts` to cover `#/workbench`, `?lab=` deep links, light & dark accessibility, portable Playwright memory checks, and 1280px/390px screenshots.
 
 ## [1.0.0] - 2026-12-16
 ### Added
-- Initial Vite + Strict TypeScript + Workbox PWA foundation platform, `core/` pure physics/provenance/storage, Zod-validated `data/experiments.json` (15 experiments, 214 Viva Q&As), and reference implementation of Experiment 01 (Torsional Pendulum).
+- Initial Vite + Strict TypeScript + Workbox PWA foundation platform, `core/` pure physics/provenance/storage, Zod-validated `data/experiments.json` (15 experiments, 214 Viva Q&As), shared 3D apparatus kit (`src/core/scene3d/`), and interactive implementations for Experiments 01–15.

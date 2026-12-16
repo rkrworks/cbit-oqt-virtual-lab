@@ -1,12 +1,13 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Offline PWA load after first visit', () => {
-  test('caches build via service worker and reloads cleanly while offline', async ({
+  test('caches app shell & 3D engine via Workbox and reloads every route cleanly while offline', async ({
     page,
     context
   }) => {
-    await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await page.goto('/#/workbench');
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+    await expect(page.locator('canvas.scene-canvas')).toBeVisible({ timeout: 10000 });
 
     // Wait for Workbox service worker to register and become active
     await page.evaluate(async () => {
@@ -18,7 +19,7 @@ test.describe('Offline PWA load after first visit', () => {
       }
     });
 
-    // Reload once so the active SW controls the client
+    // Reload once online so the active SW controls the client and caches runtime 3D vendor chunk
     await page.reload();
     await page.waitForLoadState('networkidle');
 
@@ -36,21 +37,27 @@ test.describe('Offline PWA load after first visit', () => {
 
     expect(swState.hasController).toBe(true);
     expect(swState.cacheNames.some((n) => n.startsWith('oqt-lab-v'))).toBe(true);
-    expect(swState.cachedCount).toBeGreaterThanOrEqual(5);
+    expect(swState.cachedCount).toBeGreaterThanOrEqual(10);
 
     // Block all network requests to simulate offline connectivity without tripping
     // Firefox's Services.io.offline bypass of Service Worker fetch interception.
     await context.route('**/*', (route) => route.abort('internetdisconnected'));
 
-    // Reload completely from Workbox precache (zero network responses allowed)
-    await page.reload();
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(
-      'Physics workbench for CBIT labs'
-    );
+    // Reload every route completely from Workbox caches (zero network responses allowed)
+    const routesToVerify = [
+      '/#/',
+      '/#/workbench',
+      '/#/experiments',
+      ...Array.from(
+        { length: 15 },
+        (_, i) => `/#/experiments/exp-${String(i + 1).padStart(2, '0')}`
+      )
+    ];
 
-    // Navigate to Exp 01 while offline
-    await page.goto('/#/experiments/exp-01');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Torsional Pendulum');
+    for (const r of routesToVerify) {
+      await page.goto(r);
+      await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+    }
 
     // Verify offline/online badge updates on browser connectivity events
     await page.evaluate(() => window.dispatchEvent(new Event('offline')));

@@ -1,6 +1,12 @@
 # Architecture (`oqt-lab`)
 
-## 1. Layered Dependency Model
+## 1. Single-Shell Application Entry (`index.html` -> `#app`)
+
+`index.html` contains only `<head>` (metadata, manifest, icons), `<div id="app"></div>`, and `<script type="module" src="/src/main.ts"></script>`. No static marketing or landing-page markup lives in `index.html`.
+
+`src/main.ts` boots inside an error boundary, mounts the responsive shell (`src/app/shell.ts`) exclusively into `#app`, registers all 15 experiments (`exp-01`..`exp-15`) and pluggable features, initializes the light/dark theme token system (`src/styles/tokens.css`, `src/styles/main.css`), and starts the hash router (`src/app/router.ts`).
+
+## 2. Layered Dependency Model
 
 The codebase enforces strict one-way dependencies so physics calculations remain deterministic, testable, and reusable across experiments and future features:
 
@@ -11,15 +17,17 @@ The codebase enforces strict one-way dependencies so physics calculations remain
          ^                                         ^
          |                                         |
 +--------------------------------+   +------------------------------+
-|  src/app/         Shell, hash router, registry, theme, errors     |
+|  src/app/         Shell, hash router, workbenchView, registry,    |
+|                   theme, errors                                   |
 +--------------------------------+   +------------------------------+
          ^                                         ^
          |                                         |
 +--------------------------------+   +------------------------------+
 |  src/experiments/              |   |  src/features/               |
-|  sharedWorkbench + exp-01..15  |   |  (pluggable; NO cross-import)|
-|  physics -> core/physics only  |   |  communicates via store/reg  |
-|  scene   -> core/scene3d only  |   +------------------------------+
+|  sharedWorkbench + refTabs +   |   |  (pluggable; NO cross-import)|
+|  exp-01..15                    |   |  communicates via store/reg  |
+|  physics -> core/physics only  |   +------------------------------+
+|  scene   -> core/scene3d only  |                 |
 +--------------------------------+                 |
          |                                         |
          v                                         v
@@ -32,11 +40,28 @@ The codebase enforces strict one-way dependencies so physics calculations remain
 ### Import Rules
 1. `src/core/physics/*` MUST be pure TypeScript — zero DOM, zero `window`, zero `Three.js`.
 2. `src/experiments/*/physics.ts` MUST import only from `src/core/physics` (and standard library `Math`).
-3. `src/experiments/*/scene.ts` is loaded **lazily** via dynamic `import('./scene.js')` when mounting an experiment route, keeping initial bundle size fast and chunked per apparatus.
+3. `src/experiments/*/scene.ts` is loaded **lazily** via dynamic `import('./scene.js')` when mounting an experiment or workbench selection, keeping the main JS bundle under `150 KB` gzipped and isolating `three-vendor` into its own lazy chunk.
 4. `src/features/<A>/` MUST NEVER import from `src/features/<B>/` (enforced by `tests/unit/router-registry.test.ts`).
 5. Every rendered or exported numerical value MUST be a `Reading` (`src/core/readings/reading.ts`) rendered via `ReadingDisplay` / `ProvenanceBadge`.
 
-## 2. Shared 3D Apparatus Kit (`src/core/scene3d/`)
+## 3. Routing, Deep Links & Workbench (`#/workbench`)
+
+### Routes
+- `#/` — **Home:** Data-driven overview computed directly from `data/experiments.json` (15 experiments, 61 formulas, 214 viva Q&As, 10 manual discrepancy notices), unofficial practice-aid disclaimer, and 15 setup cards with `Start` actions.
+- `#/workbench` and `#/workbench/exp-NN` — **Workbench (`src/app/workbenchView.ts`):** Split-pane apparatus bench designed for rapid cross-experiment inspection and live readings without navigating away from the 15-setup grid.
+  - **Left/Top Setup Grid:** All 15 setups (`exp-01`..`exp-15`) grouped cleanly with number, title, category, and active-state `aria-pressed` / `aria-current` indicators.
+  - **Main Viewport + Live Readings Panel:** Mounts the selected experiment's full interactive 3D apparatus scene, parameter controls, and live readings panel inside the bench, demoting nested experiment `<h1>` elements to `<h2>` so the document preserves a strict single-`<h1>` heading outline. Switching setups calls the previous handle's `dispose()` cleanly before mounting the next setup so WebGL contexts and memory do not leak.
+- `#/experiments` — **Catalog:** Filterable index of all 15 experiments.
+- `#/experiments/exp-NN` — **Full Experiment View:** Top band with title, aim, status badge, manual discrepancy alert (when present), 3D viewport + camera presets + controls + readings table/plot; bottom band with 6 reference tabs (`Theory`, `Formulas`, `Apparatus`, `Precautions`, `Viva`, `Notebook` via `src/experiments/referenceTabs.ts`).
+- `#/features/<id>` — Pluggable feature routes.
+- Unknown hash routes render an accessible **404** view with direct links back to `#/` and `#/workbench`.
+
+### Deep Link Resolution (`?lab=exp-NN`)
+- On startup, `resolveInitialLabDeepLink()` in `src/app/router.ts` checks `window.location.search` for `?lab=exp-NN` (or `?lab=NN`) **unconditionally**, even when a hash is already present in the URL, and rewrites the route to `#/experiments/exp-NN` while stripping the query string via `history.replaceState`.
+- Footer and internal navigation links always use plain hash routes (`#/`, `#/workbench`, `#/experiments`) with zero `?lab=` tracking parameters.
+- In-page `#anchor` targets are validated by `scripts/check-links.ts` (part of `npm run verify`).
+
+## 4. Shared 3D Apparatus Kit (`src/core/scene3d/`)
 
 All 15 interactive 3D scenes are built from primitive geometry (`Box`, `Cylinder`, `Torus`, `Lathe`, `Tube`, `BufferGeometry`) and dynamic `CanvasTexture` instrumentation through the shared kit in `src/core/scene3d/`:
 
@@ -45,22 +70,20 @@ All 15 interactive 3D scenes are built from primitive geometry (`Box`, `Cylinder
 - `labels.ts`: `LabelRegistry` mapping every `ApparatusItem` from `data/experiments.json` to an interactive 3D billboard sprite with leader line, raycast hit-testing, and accessibility name sync.
 - `instruments.ts`: Reusable instanced instrument builders (`createAnalogMeter`, `createDigitalMeter`, `createRotaryKnob`) minimizing WebGL draw calls (`InstancedMesh` for dial ticks & scales).
 - `camera.ts`: Orbit/zoom drag + touch pinch controller with standard camera presets (`front`, `top`, `side`, `closeup`, `reset`).
-- `factory.ts`: `createLabScene<TParams>()` assembling the bench, lighting, fallback UI when WebGL is absent, stats tracking (`drawCalls`, `geometries`), animation loop, and deterministic `dispose()` (including `renderer.forceContextLoss()` when owning the `WebGLRenderer`).
+- `factory.ts`: `createLabScene<TParams>()` assembling the bench, lighting, accessible fallback UI when WebGL is absent, stats tracking (`drawCalls`, `geometries`), animation loop, and deterministic `dispose()` (including `renderer.forceContextLoss()` when owning the `WebGLRenderer`).
 
-## 3. Data Flow for a `Reading` & Shared Workbench
+## 5. Offline PWA & Chunking Strategy (`vite.config.ts`)
 
-1. User adjusts a parameter slider (`Field`), rotates a 3D knob, or enters a manual measurement in `view.ts` / `src/experiments/sharedWorkbench.ts`.
-2. Pure functions in `physics.ts` (`src/experiments/<id>/physics.ts` -> `src/core/physics/*`) recompute derived physical observables.
-3. Each observable + uncertainty is wrapped in `createReading({ value, unit, uncertainty, source, label })` where `source` is `'simulated' | 'sample' | 'real'`.
-4. `ReadingDisplay(reading)` renders the numeric value alongside `ProvenanceBadge(reading.source)` (`SIMULATED`, `ILLUSTRATIVE SAMPLE DATA`, or `REAL MEASUREMENT`). Experiment 15 additionally carries a permanent `COMPUTATIONAL MODEL (NON-PHYSICAL)` header disclosure badge and banner.
-5. CSV exports call `serializeReadingsToCSV()` (`src/core/readings/provenance.ts`), and `ChartStub` supports interactive SVG plotting (`bar`, `line`, `scatter`), OLS linear regression (`linearRegression()`), accessible data table fallback, and PNG download with provenance watermark.
+- `three` is split into a dedicated lazy `three-vendor` chunk (`manualChunks`) so the main application entry stays below `150 KB` gzipped.
+- Each experiment's 3D scene (`src/experiments/exp-*/scene.ts`) is code-split into its own `3–6 KB` lazy chunk.
+- Workbox (`vite-plugin-pwa`, `registerType: 'prompt'`) precaches the app shell, CSS, data, icons, and experiment logic (`< 600 KiB` total) while caching `three-vendor` via a `CacheFirst` runtime cache (`oqt-lab-three-v1.1.0`) on first 3D load so offline reloads work cleanly across all routes.
 
-## 4. Versioned Storage (`src/core/storage/`)
+## 6. Versioned Storage (`src/core/storage/`)
 - Single `localStorage` key: `"oqt-lab"` containing `schemaVersion: 1` and 8 typed namespaces (`experiments`, `examAttempts`, `calibrationLogs`, `vivaCards`, `comparisons`, `notebooks`, `warningLog`, `readingPracticeScores`).
 - On boot, `runMigrations()` upgrades older versions (`0 -> 1`), then `StoreStateV1Schema.parse()` validates with Zod.
 - Corrupt payloads are quarantined to `"oqt-lab-corrupt-<timestamp>"`; quota exceeded or disabled storage automatically falls back to in-memory storage with a visible banner.
 
-## 5. Architecture Decision Records
+## 7. Architecture Decision Records
 - [ADR 0001: Vite + Strict TypeScript](adr/0001-vite-typescript.md)
 - [ADR 0002: Vanilla TypeScript UI over Frameworks](adr/0002-vanilla-ui.md)
 - [ADR 0003: Hash-Based Routing](adr/0003-hash-routing.md)

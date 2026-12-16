@@ -1,10 +1,13 @@
 /**
- * Contract F: Hash-only router (#/, #/experiments, #/experiments/exp-01, #/features/<id>, 404).
+ * Contract F: Hash-only router (#/, #/workbench, #/workbench/exp-NN, #/experiments,
+ * #/experiments/exp-NN, #/features/<id>, 404).
  * Always invokes dispose() on the previous active view/experiment before mounting the next route.
+ * Deep link ?lab=<id> takes precedence on startup even when a hash is already present (M4).
  */
 
 export type RouteMatch =
   | { readonly view: 'home' }
+  | { readonly view: 'workbench'; readonly selectedId?: string }
   | { readonly view: 'experiments' }
   | { readonly view: 'experiment'; readonly id: string }
   | { readonly view: 'feature'; readonly route: string }
@@ -14,6 +17,13 @@ export function parseHashRoute(hash: string): RouteMatch {
   const cleaned = hash.replace(/^#/, '').replace(/\/+$/, '') || '/';
   if (cleaned === '/' || cleaned === '/home') {
     return { view: 'home' };
+  }
+  if (cleaned === '/workbench') {
+    return { view: 'workbench' };
+  }
+  const wbMatch = cleaned.match(/^\/workbench\/(exp-\d{2})$/);
+  if (wbMatch && wbMatch[1]) {
+    return { view: 'workbench', selectedId: wbMatch[1] };
   }
   if (cleaned === '/experiments') {
     return { view: 'experiments' };
@@ -26,6 +36,23 @@ export function parseHashRoute(hash: string): RouteMatch {
     return { view: 'feature', route: cleaned };
   }
   return { view: 'not-found', path: cleaned };
+}
+
+export function resolveLabQueryToHash(labParam: string): string {
+  const normalized = labParam.trim().toLowerCase();
+  if (normalized === 'catalog' || normalized === 'experiments') {
+    return '#/experiments';
+  }
+  if (normalized === 'workbench') {
+    return '#/workbench';
+  }
+  if (normalized === 'home') {
+    return '#/';
+  }
+  if (/^exp-\d{2}$/.test(normalized)) {
+    return `#/experiments/${normalized}`;
+  }
+  return '#/';
 }
 
 export interface RouterHandle {
@@ -42,6 +69,17 @@ export function createHashRouter(
   let current: RouteMatch = parseHashRoute(window.location.hash);
 
   const handleRouteChange = () => {
+    const rawHash = window.location.hash;
+    // Allow genuine in-page landmark anchors (e.g. #main-content) without replacing the active route
+    if (rawHash.startsWith('#') && !rawHash.startsWith('#/') && rawHash.length > 1) {
+      const anchorId = rawHash.slice(1);
+      const targetEl = document.getElementById(anchorId);
+      if (targetEl) {
+        targetEl.focus();
+        return;
+      }
+    }
+
     if (activeCleanup) {
       try {
         activeCleanup();
@@ -50,7 +88,7 @@ export function createHashRouter(
       }
       activeCleanup = null;
     }
-    current = parseHashRoute(window.location.hash);
+    current = parseHashRoute(rawHash);
     const cleanup = onRoute(current);
     if (typeof cleanup === 'function') {
       activeCleanup = cleanup;
@@ -60,15 +98,9 @@ export function createHashRouter(
   return {
     start() {
       const labParam = new URLSearchParams(window.location.search).get('lab');
-      if (labParam && !window.location.hash) {
-        const target =
-          labParam === 'catalog'
-            ? '#/experiments'
-            : labParam === 'home'
-              ? '#/'
-              : /^exp-\d{2}$/.test(labParam)
-                ? `#/experiments/${labParam}`
-                : '#/';
+      // M4: Always honor ?lab= deep links on startup, even if a hash is already present
+      if (labParam) {
+        const target = resolveLabQueryToHash(labParam);
         window.history.replaceState(null, '', `${window.location.pathname}${target}`);
       }
       window.addEventListener('hashchange', handleRouteChange);
