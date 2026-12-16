@@ -180,12 +180,19 @@ html[data-route-view='app'] footer.closing .closing__cta {
   color: var(--text-primary);
 }
 
-.btn-row {
+.app-view .btn-row {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
+  justify-content: flex-start;
+  width: auto;
   margin: 10px 0;
+}
+
+.app-view .scene-toolbar .btn {
+  flex: 0 0 auto;
 }
 
 .row-between {

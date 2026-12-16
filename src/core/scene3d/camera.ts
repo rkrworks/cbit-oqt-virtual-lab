@@ -24,11 +24,11 @@ export const DEFAULT_CAMERA_PRESETS: CameraPresetsMap = {
 };
 
 export const BENCH_CAMERA_PRESETS: CameraPresetsMap = {
-  reset: { target: [0, 0.65, 0], radius: 5.4, theta: 0.42, phi: 1.08 },
-  front: { target: [0, 0.65, 0], radius: 5.0, theta: 0.0, phi: 1.2 },
-  top: { target: [0, 0.55, 0], radius: 5.6, theta: 0.01, phi: 0.24 },
-  side: { target: [0, 0.65, 0], radius: 5.0, theta: Math.PI / 2, phi: 1.2 },
-  closeup: { target: [0, 0.65, 0], radius: 2.8, theta: 0.35, phi: 1.05 }
+  reset: { target: [0, 0.55, 0], radius: 4.3, theta: 0.42, phi: 1.08 },
+  front: { target: [0, 0.55, 0], radius: 4.0, theta: 0.0, phi: 1.2 },
+  top: { target: [0, 0.48, 0], radius: 4.6, theta: 0.01, phi: 0.24 },
+  side: { target: [0, 0.55, 0], radius: 4.0, theta: Math.PI / 2, phi: 1.2 },
+  closeup: { target: [0, 0.55, 0], radius: 2.5, theta: 0.35, phi: 1.05 }
 };
 
 export interface OrbitCameraHandle {
