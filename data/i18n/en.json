@@ -1,0 +1,21 @@
+{
+  "app.title": "CBIT OQT Virtual Lab",
+  "app.subtitle": "Optics & Quantum Technology Lab (26PYC02, R26)",
+  "nav.home": "Home",
+  "nav.experiments": "Experiments",
+  "status.online": "Online",
+  "status.offline": "Offline",
+  "theme.system": "System",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
+  "pwa.updateAvailable": "Update available, reload?",
+  "pwa.reload": "Reload Now",
+  "error.title": "Something went wrong",
+  "error.message": "An unexpected error occurred in the lab workspace. Your saved progress has not been lost.",
+  "error.reload": "Reload Application",
+  "error.copy": "Copy Error Details",
+  "notFound.title": "404 — Page Not Found",
+  "notFound.body": "The requested route does not exist in the CBIT OQT Virtual Lab.",
+  "notFound.home": "Return to Home",
+  "storage.memoryFallback": "Browser storage is unavailable or full. Running in temporary memory mode; progress will not persist across reloads."
+}

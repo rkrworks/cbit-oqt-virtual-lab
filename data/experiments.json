@@ -1,0 +1,2896 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "institution": "Chaitanya Bharathi Institute of Technology (Autonomous), Gandipet, Hyderabad – 500 075",
+    "department": "Department of Physics",
+    "courseCode": "26PYC02",
+    "courseTitle": "Optics & Quantum Technology Lab",
+    "regulation": "R26",
+    "academicYear": "2026–2027",
+    "handbookSource": "CBIT_OQT_LAB_ULTIMATE_INTERNAL_EXAM_HANDBOOK_2026_27.pdf",
+    "totalExperiments": 15,
+    "totalVivaQuestions": 214
+  },
+  "experiments": [
+    {
+      "id": "exp-01",
+      "number": 1,
+      "title": "Error Analysis – Torsional Pendulum",
+      "subtitle": "Estimation of Time Period via Gaussian Error Distribution and Determination of Rigidity Modulus (η)",
+      "category": "Mechanics & Error Theory",
+      "manualPage": 1,
+      "status": "beta",
+      "aim": "To estimate the time period (T ) of a torsional pendulum using the theory of errors (Gaussian distribution) and to determine the rigidity modulus (η) of the material of the given suspension wire.",
+      "apparatus": [
+        {
+          "id": "exp-01-app-1",
+          "name": "Circular Metallic Disc with Central Chuck Nut",
+          "purpose": "Provides a large, uniform rotational moment of inertia (I = MR²/2). Keep the disc strictly horizontal; never impart lateral swinging motion."
+        },
+        {
+          "id": "exp-01-app-2",
+          "name": "Steel Suspension Wire (~100 cm)",
+          "purpose": "Provides the restoring torsional couple when twisted. Ensure the wire is free from kinks or permanent bends before clamping."
+        },
+        {
+          "id": "exp-01-app-3",
+          "name": "Wall Clamp with Upper Chuck Nut",
+          "purpose": "Holds the top end of the suspension wire rigidly fixed so twist occurs purely along the wire length l. Tighten firmly before starting oscillations."
+        },
+        {
+          "id": "exp-01-app-4",
+          "name": "Stop Clock / Stopwatch",
+          "purpose": "Measures the total time taken for a fixed number of torsional oscillations (LC = 0.1 s or 0.01 s). Start and stop as the reference mark passes the equilibrium line in the same direction."
+        },
+        {
+          "id": "exp-01-app-5",
+          "name": "Meter Scale",
+          "purpose": "Measures the suspended wire length l between the two chuck nuts and the diameter/radius R of the circular disc (LC = 0.1 cm)."
+        },
+        {
+          "id": "exp-01-app-6",
+          "name": "Screw Gauge",
+          "purpose": "Measures the diameter 2a (and hence radius a) of the thin suspension wire accurately (LC = 0.001 cm). Record zero error carefully and avoid over-tightening the ratchet."
+        }
+      ],
+      "parameters": [
+        {
+          "key": "lengthCm",
+          "label": "Suspension Wire Length (l)",
+          "unit": "cm",
+          "min": 40,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 80.0
+        },
+        {
+          "key": "discMassG",
+          "label": "Disc Mass (M)",
+          "unit": "g",
+          "min": 500,
+          "max": 2000,
+          "step": 50,
+          "defaultValue": 1000.0
+        },
+        {
+          "key": "discRadiusCm",
+          "label": "Disc Radius (R)",
+          "unit": "cm",
+          "min": 4.0,
+          "max": 12.0,
+          "step": 0.25,
+          "defaultValue": 7.5
+        },
+        {
+          "key": "wireRadiusCm",
+          "label": "Wire Radius (a, ZC-corrected)",
+          "unit": "cm",
+          "min": 0.03,
+          "max": 0.07,
+          "step": 0.0005,
+          "defaultValue": 0.046
+        },
+        {
+          "key": "nOscillations",
+          "label": "Oscillations per Trial (N_osc)",
+          "unit": "osc",
+          "min": 5,
+          "max": 20,
+          "step": 5,
+          "defaultValue": 5
+        }
+      ],
+      "checks": [
+        {
+          "parameterKey": "lengthCm",
+          "min": 40,
+          "max": 100,
+          "message": "Suspension wire length must be between 40 cm and 100 cm."
+        },
+        {
+          "parameterKey": "wireRadiusCm",
+          "min": 0.02,
+          "max": 0.1,
+          "message": "Wire radius a must be in cm (typical steel wire 0.03–0.07 cm; check mm vs cm)."
+        },
+        {
+          "parameterKey": "discRadiusCm",
+          "min": 3.0,
+          "max": 15.0,
+          "message": "Disc radius R must be in cm (3–15 cm)."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Individual Time Period",
+          "expression": "x_i = t_i / N_osc",
+          "unit": "sec",
+          "handbookSection": "Experiment 1, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Arithmetic Mean Time Period",
+          "expression": "x̄ = (Σ x_i) / N_obs",
+          "unit": "sec (N_obs = 50)",
+          "handbookSection": "Experiment 1, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Individual Random Error",
+          "expression": "x = x̄ − x_i",
+          "unit": "sec",
+          "handbookSection": "Experiment 1, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Gaussian Probability Density",
+          "expression": "Φ(x) = (h / √π) · exp(−h²x²)",
+          "unit": "h = 1/(σ√2) in sec⁻¹",
+          "handbookSection": "Experiment 1, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Estimated Time Period (T)",
+          "expression": "T = x̄ + Δx_peak",
+          "unit": "sec",
+          "handbookSection": "Experiment 1, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Moment of Inertia of Circular Disc",
+          "expression": "I = M R² / 2",
+          "unit": "gm·cm² (CGS)",
+          "handbookSection": "Experiment 1, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Rigidity Modulus of Wire (η)",
+          "expression": "η = (8π I / a⁴) · (l / T²)",
+          "unit": "Dynes/cm² (1 Dyne/cm² = 0.1 N/m²)",
+          "handbookSection": "Experiment 1, Section 7 (Formulas) & Appendix A"
+        }
+      ],
+      "precautions": [
+        "Pure Horizontal Twist (No Wobbling): Rotate the disc strictly in the horizontal plane through a small angle (< 15°). Common mistake: pushing the disc sideways causes conical pendulum swinging, falsifying the time period.",
+        "Critical Dependency on Wire Radius (a4): Because a is raised to the fourth power in η = 8πIl a4T 2 , a 5% error in measuring a produces a 20% error in η! Measure diameter at 5 points in perpendicular directions and apply screw gauge zero correction carefully.",
+        "Kink-Free Wire & Tight Chuck Nuts: Ensure the suspension wire has no sharp bends or kinks, and tighten both chuck nuts firmly so there is no slipping at the ends during oscillation.",
+        "Proper Class Interval Selection: As explicitly noted in the CBIT manual, choose the class width so that every single class from I to VII contains at least one error observation (n ≥ 1)."
+      ],
+      "viva": [
+        {
+          "id": "exp-01-vA1",
+          "part": "A",
+          "number": 1,
+          "question": "What is rigidity modulus? What are its units?",
+          "answer": "Rigidity modulus is the ratio of tangential shearing stress to shearing strain within the elastic limit. Its SI unit is N/m2 (Pascal) and CGS unit is Dynes/cm2."
+        },
+        {
+          "id": "exp-01-vA2",
+          "part": "A",
+          "number": 2,
+          "question": "Define stress & strain.",
+          "answer": "Stress is the internal restoring force developed per unit cross-sectional area of a deformed body (σ = F/A). Strain is the fractional change in dimension produced by stress."
+        },
+        {
+          "id": "exp-01-vA3",
+          "part": "A",
+          "number": 3,
+          "question": "Define simple harmonic motion.",
+          "answer": "Simple harmonic motion is a periodic oscillatory motion in which the restoring force or torque is directly proportional to displacement from equilibrium and always directed towards the mean position."
+        },
+        {
+          "id": "exp-01-vA4",
+          "part": "A",
+          "number": 4,
+          "question": "Define moment of inertia. On what factors its value depends.",
+          "answer": "Moment of inertia is a body’s rotational inertia opposing angular acceleration (I =∑ mir2 i ). It depends on total mass, shape, mass distribution, and orientation of the rotation axis."
+        },
+        {
+          "id": "exp-01-vA5",
+          "part": "A",
+          "number": 5,
+          "question": "What is an error? Mention types of errors.",
+          "answer": "An error is the difference between the measured value and the true value of a physical quantity. The main types are systematic errors, random errors, and gross errors."
+        },
+        {
+          "id": "exp-01-vA6",
+          "part": "A",
+          "number": 6,
+          "question": "How torsional pendulum is different from simple pendulum?",
+          "answer": "A torsional pendulum oscillates horizontally due to elastic restoring torque of a twisted wire, whereas a simple pendulum swings vertically under gravitational restoring force acting on a suspended bob."
+        },
+        {
+          "id": "exp-01-vA7",
+          "part": "A",
+          "number": 7,
+          "question": "Define Hooke’s law.",
+          "answer": "Hooke’s law states that within the elastic limit of a material, the stress developed is directly proportional to the strain produced, meaning their ratio equals a constant elastic modulus."
+        },
+        {
+          "id": "exp-01-vB8",
+          "part": "B",
+          "number": 8,
+          "question": "What is a Gaussian distribution curve and why is it bell-shaped?",
+          "answer": "A Gaussian curve plots random error frequency against error magnitude. It is symmetric and bell-shaped because small random errors occur frequently near zero while large errors occur rarely."
+        },
+        {
+          "id": "exp-01-vB9",
+          "part": "B",
+          "number": 9,
+          "question": "Why must the angular amplitude of torsional oscillations be kept small?",
+          "answer": "Angular amplitude is kept small so torsional shear strain remains strictly within the wire’s elastic limit, ensuring restoring torque is proportional to twist angle and oscillations stay harmonic."
+        },
+        {
+          "id": "exp-01-vB10",
+          "part": "B",
+          "number": 10,
+          "question": "Why do we measure the wire radius with a screw gauge instead of a vernier callipers?",
+          "answer": "Because wire radius a appears as a4 in the rigidity modulus formula, tiny measurement errors get quadrupled; a screw gauge provides ten-times finer resolution (0.001 cm) than vernier callipers."
+        },
+        {
+          "id": "exp-01-vB11",
+          "part": "B",
+          "number": 11,
+          "question": "What happens to the time period if the length of the suspension wire is quadrupled?",
+          "answer": "Since time period T is proportional to the square root of wire length (T ∝ √ l), quadrupling the wire length doubles the torsional oscillation time period."
+        },
+        {
+          "id": "exp-01-vB12",
+          "part": "B",
+          "number": 12,
+          "question": "What is torsional rigidity (couple per unit twist) of a wire?",
+          "answer": "Torsional rigidity C = πηa4 2l is the restoring torque required to twist one end of a cylindrical wire through an angle of one radian relative to the fixed end."
+        },
+        {
+          "id": "exp-01-vB13",
+          "part": "B",
+          "number": 13,
+          "question": "What is the significance of the precision index h in the Gaussian error equation?",
+          "answer": "The precision index h = 1 σ √ 2 measures the sharpness of the Gaussian distribution peak; a larger value of h indicates smaller standard deviation σ and higher experimental precision."
+        }
+      ],
+      "theorySections": [
+        {
+          "heading": "3.1 Torsional Simple Harmonic Motion and Rigidity Modulus",
+          "body": "When a heavy circular metallic disc of mass M and radius R is suspended horizontally by a thin vertical wire of length l and radius a fixed at the upper end, rotating the disc through a small angle θ in the horizontal plane twists the wire. By elasticity (shear deformation), the twisted wire exerts a restoring torsional couple τ = −Cθ, where C is the torsional rigidity (restoring couple per unit angular twist) of the wire. Since the angular acceleration is proportional to −θ, the disc executes angular simple harmonic motion with time period: T = 2π √ I C =⇒ T 2 = 4π2I C (1.1) For a cylindrical wire of length l, radius a, and rigidity modulus η, the torsional couple per unit twist is given by continuum mechanics (Amrita Virtual Labs – Mechanics): C = πηa4 2l (1.2) Substituting C into the expression for T 2 gives: T 2 = 4π2I( πηa4 2l ) = 8πIl ηa4 =⇒ η = 8πI a4 ( l T 2 ) (1.3) where the moment of inertia of the uniform circular disc about the central vertical axis of rotation is: I = M R2 2 (1.4)"
+        },
+        {
+          "heading": "3.2 Gaussian Theory of Random Errors in Time Period Measurement",
+          "body": "Repeated manual measurements of the oscillation time period xi (i = 1, 2, . . . , Nobs) exhibit random human reaction-time fluctuations around the arithmetic mean ¯x = 1 Nobs ∑ xi. Defining the individual error as x = ¯x − xi, Gauss’s law of normal error distribution states that out of n measurements, the number of measurements dn having an error between x and x + dx is: dn = Ae−h2x2 dx (1.5) and the normalized Gaussian probability density function is: Φ(x) = h√π e−h2x2 (1.6) where h = 1 σ √ 2 is the precision index and σ is the standard deviation. When the frequency n of errors falling into equal class intervals is plotted against the error x, a bell-shaped curve is obtained that peaks near x = 0 where the error is minimum. Adding the average error of the highest-frequency class to the mean time period ¯x yields the Gaussian-estimated time period T ."
+        }
+      ],
+      "manualDiscrepancy": {
+        "title": "CBIT Manual Discrepancy & Typographical Clarification",
+        "body": "On Page 1 of the CBIT manual, the Gaussian probability density is printed as Φ(x) = (h / √Π) e^(−h²x²) using an uppercase Greek pi (Π). Scientifically, this is the mathematical constant π ≈ 3.14159 (√π ≈ 1.77245). Additionally, notice that the manual calculates I in gm·cm² and η in Dynes/cm² (CGS system); 1 Dyne/cm² = 0.1 N/m²."
+      },
+      "samplePeriods": [
+        2.452,
+        2.432,
+        2.468,
+        2.448,
+        2.412,
+        2.484,
+        2.456,
+        2.436,
+        2.464,
+        2.444,
+        2.492,
+        2.424,
+        2.45,
+        2.47,
+        2.44,
+        2.408,
+        2.476,
+        2.446,
+        2.43,
+        2.462,
+        2.45,
+        2.418,
+        2.488,
+        2.444,
+        2.482,
+        2.428,
+        2.45,
+        2.458,
+        2.474,
+        2.442,
+        2.508,
+        2.392,
+        2.45,
+        2.454,
+        2.426,
+        2.478,
+        2.434,
+        2.446,
+        2.466,
+        2.416,
+        2.504,
+        2.396,
+        2.45,
+        2.438,
+        2.46,
+        2.448,
+        2.472,
+        2.422,
+        2.452,
+        2.448
+      ],
+      "sampleResult": "1. The time period of the torsional pendulum for length l = 80.0 cm as estimated from the Gaussian distribution function is 2.451 sec (Illustrative Sample Result). 2. The rigidity modulus of the given wire (η) is found to be 2.102 × 1011 Dynes/cm2 (actual laboratory results may vary depending on wire material and dimensions)."
+    },
+    {
+      "id": "exp-02",
+      "number": 2,
+      "title": "Newton’s Rings",
+      "subtitle": "Determination of the Radius of Curvature (R) of a Plano-Convex Lens by Thin-Film Interference",
+      "category": "Wave Optics (Interference)",
+      "manualPage": 6,
+      "status": "planned",
+      "aim": "To determine the radius of curvature (R) of a given plano-convex lens by forming Newton’s Rings using monochromatic sodium light.",
+      "apparatus": [
+        {
+          "id": "exp-02-app-1",
+          "name": "Newton’s Rings Optical Arrangement",
+          "purpose": "Consists of a wooden box housing a plano-convex lens of large radius of curvature (R ≈ 100 cm) resting on an optically flat circular glass plate, plus an inclined 45° glass reflector plate. Clean all glass surfaces with lens tissue before assembly."
+        },
+        {
+          "id": "exp-02-app-2",
+          "name": "Travelling Microscope",
+          "purpose": "Measures the horizontal positions of the left (L) and right (R) edges of concentric dark interference rings (LC = 0.001 cm). Always move the horizontal screw in one single direction to prevent backlash error."
+        },
+        {
+          "id": "exp-02-app-3",
+          "name": "Sodium Vapour Lamp (λ = 5893 Å)",
+          "purpose": "Provides bright, nearly monochromatic yellow light (mean of D₁ = 5890 Å and D₂ = 5896 Å). Switch on 10 minutes early so it reaches full yellow glow."
+        },
+        {
+          "id": "exp-02-app-4",
+          "name": "Short-Focus Convex Lens",
+          "purpose": "Renders the diverging light rays from the sodium lamp into a parallel collimated beam before hitting the 45° glass plate."
+        },
+        {
+          "id": "exp-02-app-5",
+          "name": "Reading Lens & Spherometer",
+          "purpose": "Reading lens magnifies the vernier divisions of the travelling microscope; spherometer provides an optional mechanical check of R."
+        }
+      ],
+      "parameters": [],
+      "checks": [],
+      "formulas": [
+        {
+          "label": "Total Travelling Microscope Reading",
+          "expression": "Reading = MSR + (VSR × LC)",
+          "unit": "cm (LC = 0.001 cm)",
+          "handbookSection": "Experiment 2, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Diameter of nth Dark Ring",
+          "expression": "d_n = |L_n − R_n|",
+          "unit": "cm",
+          "handbookSection": "Experiment 2, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Slope of (d² vs n) Graph",
+          "expression": "Slope = (d_m² − d_n²) / (m − n)",
+          "unit": "cm²",
+          "handbookSection": "Experiment 2, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Radius of Curvature (R)",
+          "expression": "R = (d_m² − d_n²) / [4λ(m − n)] = Slope / (4λ)",
+          "unit": "cm (λ = 5.893 × 10⁻⁵ cm)",
+          "handbookSection": "Experiment 2, Section 7 (Formulas) & Appendix A"
+        }
+      ],
+      "precautions": [
+        "Thorough Cleaning of Optical Surfaces (CBIT Manual): The lens surface as well as the circular flat glass plate must be well cleaned; even a tiny dust speck prevents zero film thickness at the point of contact.",
+        "Dark Central Spot Verification (CBIT Manual): The centre spot of the ring system should be dark.",
+        "Eliminating Backlash Error: Always turn the travelling microscope screw in one single direction (left to right) while taking all 20 readings from 19L to 19R. Never reverse the screw mid-way.",
+        "Correct Unit Conversion for λ: A very common student mistake is substituting λ = 5893 directly without converting Angstroms to centimetres (1 Å = 10−8 cm, so λ = 5.893 × 10−5 cm)."
+      ],
+      "viva": [
+        {
+          "id": "exp-02-vA1",
+          "part": "A",
+          "number": 1,
+          "question": "What type of interference is involved in Newton’s rings?",
+          "answer": "Newton’s rings involve interference by division of amplitude, where an incident light wave is partially reflected and partially transmitted at the boundaries of a thin wedge-shaped air film."
+        },
+        {
+          "id": "exp-02-vA2",
+          "part": "A",
+          "number": 2,
+          "question": "What is interference of light? What are the conditions for constructive and destructive interferences?",
+          "answer": "Interference is the superposition of coherent light waves redistributing intensity. Constructive interference occurs when optical path difference equals nλ, while destructive interference occurs when path difference equals (2n − 1)λ/2."
+        },
+        {
+          "id": "exp-02-vA3",
+          "part": "A",
+          "number": 3,
+          "question": "How are the Newton’s rings formed?",
+          "answer": "They form when light reflected from the lower curved surface of a plano-convex lens interferes with light reflected from the upper flat glass plate across a variable-thickness air film."
+        },
+        {
+          "id": "exp-02-vA4",
+          "part": "A",
+          "number": 4,
+          "question": "What is the relation between path difference and phase difference.",
+          "answer": "Phase difference δ is directly proportional to optical path difference ∆ according to the relation δ = 2π λ ∆, where a path difference of λ corresponds to 2π radians."
+        },
+        {
+          "id": "exp-02-vA5",
+          "part": "A",
+          "number": 5,
+          "question": "What are the examples for division of wavefront and division of amplitude.",
+          "answer": "Young’s double slit, Fresnel’s biprism, and Lloyd’s mirror divide the wavefront, whereas Newton’s rings, Michelson’s interferometer, and thin soap films produce interference by division of amplitude."
+        },
+        {
+          "id": "exp-02-vA6",
+          "part": "A",
+          "number": 6,
+          "question": "What type of plano convex lens is preferred for Newton’s rings formation.",
+          "answer": "A plano-convex lens of large radius of curvature (long focal length, around 100 cm) is preferred so the air film stays thin and ring diameters are wide and measurable."
+        },
+        {
+          "id": "exp-02-vA7",
+          "part": "A",
+          "number": 7,
+          "question": "What is the need of glass plate in the Newton’s rings & what angle it makes with the source.",
+          "answer": "The plane glass plate inclined at 45° to the horizontal beam reflects horizontal light rays vertically downward for normal incidence on the lens and transmits reflected rays upward."
+        },
+        {
+          "id": "exp-02-vA8",
+          "part": "A",
+          "number": 8,
+          "question": "If white light is used instead of yellow light, what kind of rings are obtained.",
+          "answer": "With white light, only a few coloured concentric rings are seen around a dark central spot because different constituent wavelengths overlap and wash out into uniform white illumination."
+        },
+        {
+          "id": "exp-02-vA9",
+          "part": "A",
+          "number": 9,
+          "question": "Under what condition central spot is dark? Sometimes it is bright, why?",
+          "answer": "The central spot is dark when the lens touches the glass plate (t = 0, path difference λ/2). It appears bright if a dust particle makes film thickness equal λ/4."
+        },
+        {
+          "id": "exp-02-vA10",
+          "part": "A",
+          "number": 10,
+          "question": "What is the least count of travelling microscope.",
+          "answer": "The least count of the travelling microscope is 0.001 cm (or 0.01 mm), obtained by dividing one main scale division (0.05 cm) by fifty vernier scale divisions."
+        },
+        {
+          "id": "exp-02-vB11",
+          "part": "B",
+          "number": 11,
+          "question": "Why are Newton’s rings circular in shape?",
+          "answer": "Newton’s rings are circular because the air film is symmetrically enclosed around the point of contact, making every locus of constant air-film thickness a circle concentric with contact."
+        },
+        {
+          "id": "exp-02-vB12",
+          "part": "B",
+          "number": 12,
+          "question": "Why do the rings get closer as we move away from the center?",
+          "answer": "Because dark ring diameters are proportional to the square roots of natural numbers (dn ∝ √n), the radial spacing between successive rings decreases progressively with higher ring order."
+        },
+        {
+          "id": "exp-02-vB13",
+          "part": "B",
+          "number": 13,
+          "question": "What happens to the ring diameters if a liquid of refractive index μ replaces air?",
+          "answer": "Introducing a transparent liquid of refractive index μ > 1 between the lens and glass plate contracts the rings, reducing their diameters by 1/√μ since d2 n = 4nλR μ ."
+        },
+        {
+          "id": "exp-02-vB14",
+          "part": "B",
+          "number": 14,
+          "question": "Why do we use the difference of squared diameters (d2 m − d2 n) instead of a single ring (d2 n)?",
+          "answer": "Subtracting d2 n from d2 m eliminates systematic error caused by imperfect contact, lens flattening, or a thin dust layer at the center, yielding an accurate radius of curvature."
+        },
+        {
+          "id": "exp-02-vB15",
+          "part": "B",
+          "number": 15,
+          "question": "What is Stokes’ law of phase change on reflection?",
+          "answer": "Stokes’ law states that a light wave reflected at the boundary of an optically denser medium undergoes an abrupt phase reversal of π radians, introducing an extra λ/2 path difference."
+        },
+        {
+          "id": "exp-02-vB16",
+          "part": "B",
+          "number": 16,
+          "question": "How does the Newton’s rings pattern appear in transmitted light?",
+          "answer": "In transmitted light, no net phase shift occurs because two reflections happen at denser boundaries, making the transmitted ring pattern exactly complementary to reflected rings with a bright center."
+        }
+      ],
+      "theorySections": [
+        {
+          "heading": "3.1 Division of Amplitude and Interference in a Wedge-Shaped Air Film",
+          "body": "When the curved convex surface of a long-focus plano-convex lens is placed in contact with an optically flat glass plate, a thin air film of gradually increasing thickness t is enclosed between them. The thickness t is zero at the central point of contact and increases radially outward. Because the air film is symmetric about the point of contact, loci of equal film thickness are concentric circles, producing circular fringes of equal inclination/thickness (isopachic fringes, see University Engineering Physics Lab Manual). When monochromatic sodium light (λ = 5893 Å) is directed normally onto the air film via a glass plate inclined at 45°, part of the incident wave is reflected from the lower curved surface of the lens (glass-toair boundary, no phase change) and part is transmitted through the air film and reflected from the upper surface of the plane glass plate (air-to-glass boundary, undergoing a Stokes phase shift of π radians, equivalent to an extra path difference of λ/2). Thus, for normal incidence (cos r ≈ 1) in air (μ = 1), the effective optical path difference between the two interfering reflected rays is: ∆ = 2μt cos r + λ 2 = 2t + λ 2 (2.1) • Condition for Constructive Interference (Bright Rings): 2t + λ 2 = nλ =⇒ 2t = (2n − 1) λ 2 (n = 1, 2, 3, . . . ) • Condition for Destructive Interference (Dark Rings): 2t + λ 2 = (2n + 1) λ 2 =⇒ 2t = nλ (n = 0, 1, 2, 3, . . . ) At the exact center of contact, t = 0, so the path difference is λ/2 (destructive interference), producing a central dark spot."
+        },
+        {
+          "heading": "3.2 Relation Between Ring Diameter (dn) and Radius of Curvature (R)",
+          "body": "By the geometry of a circle of radius R intersecting the air film of thickness t at ring radius rn = dn/2: r2 n = 2Rt − t2 ≈ 2Rt (since t ≪ R) =⇒ 2t = r2 n R = d2 n 4R (2.2) Substituting 2t = nλ for the nth dark ring gives d2 n = 4nλR. For two dark rings of order m and n (m > n), taking their difference eliminates any constant contact offset at the center: d2 m − d2 n = 4(m − n)λR =⇒ R = d2 m − d2 n 4λ(m − n) (2.3)"
+        }
+      ],
+      "manualDiscrepancy": {
+        "title": "CBIT Manual Discrepancy & Unit Clarification",
+        "body": "On Page 6 of the CBIT manual, the formula section states: “it can be shown that the wavelength of light is given by R = (d_m² − d_n²) / [4λ(m − n)] Å”. Two typographical errors occur in that line: (1) the formula actually solves for the radius of curvature R (not wavelength λ), and (2) the unit of R is centimetres (cm), not Angstroms (Å), as correctly printed on Page 7 of the manual (R = Slope / 4λ = ___ cm). Remember to substitute λ = 5893 Å = 5.893 × 10⁻⁵ cm so R comes out in cm."
+      },
+      "samplePeriods": [],
+      "sampleResult": "The radius of curvature of the given plano-convex lens (R) is found to be 100.12 cm (Illustrative Sample Result – actual laboratory value depends on the lens supplied)."
+    },
+    {
+      "id": "exp-03",
+      "number": 3,
+      "title": "Wavelength Determination – LASER",
+      "subtitle": "Determination of the Wavelength (λ) of a Semiconductor Red Laser Using a Transmission Diffraction Grating",
+      "category": "Laser Optics & Diffraction",
+      "manualPage": 10,
+      "status": "planned",
+      "aim": "To determine the wavelength (λ) of the given semiconductor red laser using a plane transmission diffraction grating.",
+      "apparatus": [
+        {
+          "id": "exp-03-app-1",
+          "name": "Semiconductor Red Laser Source",
+          "purpose": "Emits a highly monochromatic, coherent, collimated red light beam (λ ≈ 6500 Å). Safety Warning: Never look directly into the laser aperture or allow specular reflections to enter the eye."
+        },
+        {
+          "id": "exp-03-app-2",
+          "name": "Plane Transmission Diffraction Grating",
+          "purpose": "Optical glass plate ruled with N equidistant parallel lines per centimetre (e.g., N = 1000 lines/cm or 2500 lines/cm). Hold only by the frame; never touch the ruled surface."
+        },
+        {
+          "id": "exp-03-app-3",
+          "name": "Optical Bench with Uprights",
+          "purpose": "Holds the laser source, grating mount, and viewing screen along a single straight horizontal optical axis."
+        },
+        {
+          "id": "exp-03-app-4",
+          "name": "Viewing Screen with Graph Sheet",
+          "purpose": "Captures the central zeroth-order spot (n = 0) and symmetric higher-order diffracted spots (n = ±1, ±2, …) so spot separations 2x can be marked accurately."
+        },
+        {
+          "id": "exp-03-app-5",
+          "name": "Meter Scale / Steel Ruler",
+          "purpose": "Measures the grating-to-screen distance y (cm) and the distance 2x (cm) between symmetric nth-order maxima (LC = 0.1 cm)."
+        }
+      ],
+      "parameters": [],
+      "checks": [],
+      "formulas": [
+        {
+          "label": "Grating Element (d)",
+          "expression": "d = 1 / N",
+          "unit": "cm (N in lines/cm)",
+          "handbookSection": "Experiment 3, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Mean Spot Displacement",
+          "expression": "x = 2x / 2",
+          "unit": "cm",
+          "handbookSection": "Experiment 3, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Sine of Diffraction Angle",
+          "expression": "sin θ = x / √(x² + y²)",
+          "unit": "dimensionless",
+          "handbookSection": "Experiment 3, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Wavelength of Laser Light (λ)",
+          "expression": "λ = (sin θ / (N · n)) × 10⁸",
+          "unit": "Å (1 nm = 10 Å)",
+          "handbookSection": "Experiment 3, Section 7 (Formulas) & Appendix A"
+        }
+      ],
+      "precautions": [
+        "Laser Eye Safety (CBIT Manual): Do not look at the laser beam directly or allow reflections from glass surfaces to enter anyone’s eyes.",
+        "Center-to-Center Distance Measurement (CBIT Manual): Measure the distances 2x correctly from the exact center of the left spot to the exact center of the right spot of the same order.",
+        "LPI vs Lines/cm Conversion: If the grating is marked in Lines Per Inch (e.g., 15, 000 LPI or 2, 500 LPI), divide by 2.54 cm/inch to convert into lines/cm. Forgetting the 2.54 factor makes λ off by 254%!",
+        "Perpendicular Alignment: Ensure both the diffraction grating and the viewing screen are strictly perpendicular to the laser beam axis."
+      ],
+      "viva": [
+        {
+          "id": "exp-03-vA1",
+          "part": "A",
+          "number": 1,
+          "question": "What is a LASER? Expand LASER?",
+          "answer": "A LASER is an optical quantum device that emits a highly coherent, monochromatic, unidirectional, and intense beam of light. LASER stands for Light Amplification by Stimulated Emission of Radiation."
+        },
+        {
+          "id": "exp-03-vA2",
+          "part": "A",
+          "number": 2,
+          "question": "What is stimulated emission?",
+          "answer": "Stimulated emission is the process where an incident photon triggers an excited electron to drop to a lower energy state, emitting a second photon identical in phase and frequency."
+        },
+        {
+          "id": "exp-03-vA3",
+          "part": "A",
+          "number": 3,
+          "question": "How is laser light different from incoherent light sources?",
+          "answer": "Laser light is highly monochromatic, unidirectional, intense, and phase-coherent across space and time, whereas ordinary incoherent light sources emit multi-wavelength waves randomly in all directions with random phases."
+        },
+        {
+          "id": "exp-03-vA4",
+          "part": "A",
+          "number": 4,
+          "question": "What is population inversion?",
+          "answer": "Population inversion is a non-equilibrium condition in an active laser medium where more atoms occupy a higher excited energy state than a lower energy state (N2 > N1)."
+        },
+        {
+          "id": "exp-03-vA5",
+          "part": "A",
+          "number": 5,
+          "question": "What is the life span of an electron in excited and metastable states?",
+          "answer": "An electron stays in an ordinary excited state for only about 10−8 seconds, whereas in a metastable state its lifetime is much longer, around 10−3 to 10−2 seconds."
+        },
+        {
+          "id": "exp-03-vA6",
+          "part": "A",
+          "number": 6,
+          "question": "What is the function of the resonator?",
+          "answer": "An optical resonator consists of a pair of parallel mirrors enclosing the active medium that reflects photons back and forth, providing positive optical feedback and directional amplification."
+        },
+        {
+          "id": "exp-03-vA7",
+          "part": "A",
+          "number": 7,
+          "question": "What is coherence?",
+          "answer": "Coherence is the property of waves maintaining a constant, predictable phase relationship with one another over time (temporal coherence) and across different points in space (spatial coherence)."
+        },
+        {
+          "id": "exp-03-vA8",
+          "part": "A",
+          "number": 8,
+          "question": "Mention a few applications of laser.",
+          "answer": "Lasers are widely used in fiber-optic telecommunications, barcode scanners, LASIK eye surgery, precision metal cutting and welding, holography, LIDAR range finding, and optical data storage."
+        },
+        {
+          "id": "exp-03-vA9",
+          "part": "A",
+          "number": 9,
+          "question": "What are the main parts of the laser?",
+          "answer": "Every laser consists of three essential components: an active medium containing excitable atoms or carriers, an external pumping source to achieve population inversion, and an optical resonator cavity."
+        },
+        {
+          "id": "exp-03-vA10",
+          "part": "A",
+          "number": 10,
+          "question": "Explain the working of a semiconductor laser.",
+          "answer": "In a heavily doped forward-biased direct-bandgap p-n junction diode, high injection current creates population inversion in the active depletion region, where stimulated electron-hole recombination emits coherent laser light."
+        },
+        {
+          "id": "exp-03-vB11",
+          "part": "B",
+          "number": 11,
+          "question": "Why do we measure 2x between symmetric left and right orders instead of x from the center?",
+          "answer": "Measuring the full separation 2x between symmetric left and right diffraction maxima and halving it minimizes percentage reading error and eliminates error in locating the exact center."
+        },
+        {
+          "id": "exp-03-vB12",
+          "part": "B",
+          "number": 12,
+          "question": "Why is a metastable state essential for laser action?",
+          "answer": "Because electrons remain in a metastable state for milliseconds instead of nanoseconds, excited carriers accumulate long enough to establish population inversion and undergo stimulated emission before spontaneous decay."
+        },
+        {
+          "id": "exp-03-vB13",
+          "part": "B",
+          "number": 13,
+          "question": "What is the difference between spontaneous emission and stimulated emission?",
+          "answer": "Spontaneous emission occurs randomly without external trigger and produces incoherent light, whereas stimulated emission is triggered by an incident photon and produces coherent, identical-phase radiation."
+        },
+        {
+          "id": "exp-03-vB14",
+          "part": "B",
+          "number": 14,
+          "question": "What is the maximum diffraction order observable with a grating of N lines/cm?",
+          "answer": "Since sin θ cannot exceed unity (sin θ ≤ 1), the maximum possible diffraction order is given by the integer part of nmax = 1 N λ ."
+        },
+        {
+          "id": "exp-03-vB15",
+          "part": "B",
+          "number": 15,
+          "question": "Why does a semiconductor diode laser not require external bulky mirrors?",
+          "answer": "The cleaved crystal facets of the semiconductor chip have a high refractive index (≈ 3.5), providing natural Fresnel reflection that acts directly as a compact Fabry-Perot optical cavity."
+        },
+        {
+          "id": "exp-03-vB16",
+          "part": "B",
+          "number": 16,
+          "question": "What happens to the diffraction spot spacing on the screen if green laser replaces red laser?",
+          "answer": "Since green light has a shorter wavelength (≈ 5320 Å) than red light (≈ 6500 Å), the diffraction angles θ decrease and the spots move closer together."
+        }
+      ],
+      "theorySections": [
+        {
+          "heading": "3.1 Laser Action: Pumping, Population Inversion, and Stimulated Emission",
+          "body": "The word LASER stands for Light Amplification by Stimulated Emission of Radiation. Under thermal equilibrium, according to the Boltzmann distribution N2/N1 = e−(E2−E1)/kB T , the population N2 of atoms in a higher excited energy state E2 is always much smaller than the population N1 in a lower energy state E1. • Population Inversion (N2 > N1): Achieving a non-equilibrium state in which more atoms reside in an excited metastable state than in the lower energy state is called population inversion. It is an essential prerequisite for laser amplification. • Pumping: The process of supplying external energy (via forward electrical injection current in a semiconductor diode laser, or optical flashlamps in solid-state lasers) to excite carriers from the lower energy state to the higher energy state is called pumping. • Stimulated Emission and Coherence: When an incident photon of energy hν = E2 − E1 interacts with an electron in the excited state E2, it triggers the electron to transition to E1 by emitting a second photon that has the exact same frequency, phase, polarization, and direction of propagation as the stimulating photon. Consequently, laser light exhibits exceptional spatial and temporal coherence, high monochromaticity, and low beam divergence."
+        },
+        {
+          "heading": "3.2 Fraunhofer Diffraction at a Plane Transmission Grating",
+          "body": "When a collimated laser beam of wavelength λ falls normally on a transmission grating having N lines per cm (so the grating element or slit pitch is d = 1/N cm), secondary wavelets from adjacent transparent slits constructively interfere at diffraction angles θ where the path difference d sin θ equals an integral multiple of λ: d sin θ = nλ =⇒ sin θ N = nλ =⇒ λ = sin θ N n (3.1) If the viewing screen is placed at a perpendicular distance y from the grating and 2x is the linear distance between the left and right nth-order diffraction spots on the screen, then by right-triangle trigonometry: sin θ = x√ x2 + y2 (3.2)"
+        }
+      ],
+      "manualDiscrepancy": {
+        "title": "CBIT Manual Unit Conversion Reminder",
+        "body": "In the CBIT manual formula λ = sin θ / (Nn) Å, substituting N in lines/cm gives λ in centimetres (cm). Since 1 cm = 10⁸ Å, always multiply sin θ / (Nn) by 10⁸ to express λ in Angstroms (Å)!"
+      },
+      "samplePeriods": [],
+      "sampleResult": "The wavelength of the given semiconductor red laser is found to be λ = 6536.1 Å (or 653.6 nm) (Illustrative Sample Result)."
+    },
+    {
+      "id": "exp-04",
+      "number": 4,
+      "title": "Energy Gap of a Semiconductor",
+      "subtitle": "Determination of the Forbidden Energy Band Gap (Eg ) of a Reverse-Biased P-N Junction Diode",
+      "category": "Semiconductor Physics",
+      "manualPage": 14,
+      "status": "planned",
+      "aim": "To determine the forbidden energy gap (Eg) of a given semiconductor (Germanium or Silicon P-N junction diode) by studying the variation of reverse saturation current/resistance with temperature.",
+      "apparatus": [
+        {
+          "id": "exp-04-app-1",
+          "name": "Semiconductor P-N Junction Diode (Ge or Si)",
+          "purpose": "Test specimen connected in reverse bias so current is governed purely by thermally generated minority carriers. Ensure the diode does not touch the heater coil directly."
+        },
+        {
+          "id": "exp-04-app-2",
+          "name": "Regulated DC Power Supply (0–20 V)",
+          "purpose": "Maintains a constant reverse bias voltage V (e.g., 2.0 V) across the diode throughout the cooling cycle."
+        },
+        {
+          "id": "exp-04-app-3",
+          "name": "DC Microammeter (μA)",
+          "purpose": "Measures the small reverse saturation current I (μA) flowing through the reverse-biased diode as temperature changes."
+        },
+        {
+          "id": "exp-04-app-4",
+          "name": "DC Voltmeter (V)",
+          "purpose": "Monitors the constant reverse voltage applied across the diode."
+        },
+        {
+          "id": "exp-04-app-5",
+          "name": "Thermometer (0–100°C) & Heating Oven/Oil Bath",
+          "purpose": "Heats the diode up to 70°C and measures its instantaneous temperature T (°C) during natural cooling. Read temperature and current simultaneously without parallax."
+        }
+      ],
+      "parameters": [],
+      "checks": [],
+      "formulas": [
+        {
+          "label": "Absolute Temperature",
+          "expression": "T (K) = t (°C) + 273.15",
+          "unit": "K",
+          "handbookSection": "Experiment 4, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Reverse Diode Resistance",
+          "expression": "R = V / (I × 10⁻⁶)",
+          "unit": "Ω (V in V, I in μA)",
+          "handbookSection": "Experiment 4, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Temperature Dependence",
+          "expression": "R = R_o · exp(E_g / (2KT))",
+          "unit": "Ω",
+          "handbookSection": "Experiment 4, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Slope of (log₁₀ R vs 1/T)",
+          "expression": "Slope = (log₁₀ R₂ − log₁₀ R₁) / (1/T₂ − 1/T₁)",
+          "unit": "K",
+          "handbookSection": "Experiment 4, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Forbidden Energy Gap (E_g)",
+          "expression": "E_g = Slope × (2K / log₁₀ e) = 3.9666 × 10⁻⁴ × Slope",
+          "unit": "eV",
+          "handbookSection": "Experiment 4, Section 7 (Formulas) & Appendix A"
+        }
+      ],
+      "precautions": [
+        "Avoid Direct Heater Contact (CBIT Manual): The diode should not touch the heating coil directly, or local overheating will destroy the junction.",
+        "Simultaneous Reading (CBIT Manual): The temperature and current should be noted down simultaneously during cooling.",
+        "Natural Cooling Only (CBIT Manual): The temperature should come down to room temperature naturally without forced fan cooling so the thermometer and diode remain in thermal equilibrium.",
+        "Do Not Exceed 75°C for Germanium: Heating a Germanium diode above 80°C causes permanent thermal runaway damage."
+      ],
+      "viva": [
+        {
+          "id": "exp-04-vA1",
+          "part": "A",
+          "number": 1,
+          "question": "What is energy band? What are conduction and valence bands?",
+          "answer": "Closely spaced atomic energy levels in crystals form continuous energy bands. The valence band holds bound valence electrons, while the higher conduction band contains mobile electrons conducting electric current."
+        },
+        {
+          "id": "exp-04-vA2",
+          "part": "A",
+          "number": 2,
+          "question": "What is forbidden energy gap?",
+          "answer": "The forbidden energy gap (Eg) is the minimum energy separation between the top of the valence band and the bottom of the conduction band where no electron states exist."
+        },
+        {
+          "id": "exp-04-vA3",
+          "part": "A",
+          "number": 3,
+          "question": "What is Fermi level?",
+          "answer": "The Fermi level is the highest occupied quantum energy state at absolute zero or the energy level having exactly a fifty-percent probability of electron occupancy at any temperature."
+        },
+        {
+          "id": "exp-04-vA4",
+          "part": "A",
+          "number": 4,
+          "question": "What is Fermi energy?",
+          "answer": "Fermi energy is the maximum kinetic energy possessed by free electrons in a solid at absolute zero temperature (0 K), serving as the reference chemical potential for charge carriers."
+        },
+        {
+          "id": "exp-04-vA5",
+          "part": "A",
+          "number": 5,
+          "question": "What are extrinsic & intrinsic semiconductors.",
+          "answer": "An intrinsic semiconductor is a chemically pure semiconductor with equal electron and hole concentrations, whereas an extrinsic semiconductor is intentionally doped with trivalent or pentavalent impurities to increase conductivity."
+        },
+        {
+          "id": "exp-04-vA6",
+          "part": "A",
+          "number": 6,
+          "question": "What is the effect of temperature on conductivity of a semiconductor?",
+          "answer": "As temperature increases, covalent bonds break thermally and carrier concentration increases exponentially, causing electrical conductivity of a semiconductor to increase rapidly and resistivity to decrease (negative temperature coefficient)."
+        },
+        {
+          "id": "exp-04-vA7",
+          "part": "A",
+          "number": 7,
+          "question": "Define one electron volt (eV)? What is the relation between eV and Joule.",
+          "answer": "One electron volt is the kinetic energy gained by an electron accelerated through a one-volt potential difference, equal to 1 eV = 1.602 × 10−19 Joules."
+        },
+        {
+          "id": "exp-04-vA8",
+          "part": "A",
+          "number": 8,
+          "question": "What are the energy gaps of Si & Ge.",
+          "answer": "At room temperature (300 K), the forbidden energy band gap of Silicon (Si) is approximately 1.12 eV and that of Germanium (Ge) is approximately 0.67 eV to 0.72 eV."
+        },
+        {
+          "id": "exp-04-vA9",
+          "part": "A",
+          "number": 9,
+          "question": "Why is the diode connected in reverse bias to find energy gap.",
+          "answer": "In reverse bias, majority carriers are blocked and reverse saturation current depends solely on thermally generated minority carriers across the band gap, making current directly proportional to e−Eg /2KT ."
+        },
+        {
+          "id": "exp-04-vB10",
+          "part": "B",
+          "number": 10,
+          "question": "Why do we take readings during natural cooling rather than during heating?",
+          "answer": "Natural cooling proceeds slowly and uniformly, ensuring the semiconductor junction and thermometer bulb remain at the exact same thermal equilibrium temperature without thermal lag errors."
+        },
+        {
+          "id": "exp-04-vB11",
+          "part": "B",
+          "number": 11,
+          "question": "Where does the Fermi level lie in an intrinsic semiconductor?",
+          "answer": "In an intrinsic semiconductor, the Fermi level lies exactly at the middle of the forbidden energy gap (EF = EC +EV 2 ) when effective masses of electrons and holes match."
+        },
+        {
+          "id": "exp-04-vB12",
+          "part": "B",
+          "number": 12,
+          "question": "How does the forbidden energy gap itself vary slightly with temperature?",
+          "answer": "As temperature rises, interatomic lattice spacing expands and thermal vibrations increase, causing the forbidden energy gap Eg(T ) of a semiconductor to decrease slightly according to Varshni’s empirical relation."
+        },
+        {
+          "id": "exp-04-vB13",
+          "part": "B",
+          "number": 13,
+          "question": "Why is the constant 3.9666 × 10−4 used in the CBIT manual formula?",
+          "answer": "It equals 2kB e log10 e = 2×8.613×10−5 eV/K 0.43429 , which converts the base-10 logarithmic slope (in Kelvin) directly into the energy gap in electron-volts."
+        },
+        {
+          "id": "exp-04-vB14",
+          "part": "B",
+          "number": 14,
+          "question": "What happens if natural logarithm (ln R) is plotted against 1/T instead of log10 R?",
+          "answer": "If ln R is plotted against 1/T , the factor log10 e = 0.4343 is not needed, and the slope simply equals Eg 2kB , so Eg = 2kB × Slope."
+        },
+        {
+          "id": "exp-04-vB15",
+          "part": "B",
+          "number": 15,
+          "question": "Why do metals have a positive temperature coefficient of resistance while semiconductors have a negative one?",
+          "answer": "In metals, carrier density is already fixed and rising temperature increases phonon scattering; in semiconductors, exponential thermal carrier generation overwhelms scattering, rapidly lowering resistance with temperature."
+        }
+      ],
+      "theorySections": [
+        {
+          "heading": "3.1 Energy Bands and Forbidden Energy Gap (Eg)",
+          "body": "In a crystalline solid, atomic energy levels split into continuous allowed bands. The highest occupied band at absolute zero is the valence band, and the next higher empty band is the conduction band. The energy separation between the top of the valence band (EV ) and the bottom of the conduction band (EC ) where no allowed electron states exist is called the forbidden energy gap (Eg = EC − EV ). In metals, the bands overlap (Eg = 0); in insulators, Eg is very large (> 5 eV); and in semiconductors, Eg is small (≈ 0.67–0.72 eV for Germanium and ≈ 1.10–1.12 eV for Silicon at 300 K; see IIT Kanpur Virtual Labs – Semiconductor Band Gap)."
+        },
+        {
+          "heading": "3.2 Temperature Dependence of Reverse Resistance",
+          "body": "When a P-N junction diode is connected in reverse bias at a fixed voltage V , majority carriers are pulled away from the junction and only a tiny reverse saturation current I flows due to thermally generated minority carriers (covalent bond breaking across Eg). The concentration of thermally generated electronhole pairs increases exponentially with absolute temperature T (K) as e−Eg /2KT . Consequently, the reverse resistance R = V /I decreases exponentially with temperature according to the CBIT manual equation: R = Roe Eg 2KT (4.1) where Ro is the limiting resistance constant, K is Boltzmann’s constant (8.617 × 10−5 eV/K), and T is absolute temperature in Kelvin (T = t°C + 273.15). Taking base-10 logarithms on both sides: log10 R = log10 Ro + ( Eg 2KT ) log10 e = log10 Ro + [ Eg log10 e 2K ] ( 1 T ) (4.2) This is a linear equation of the form y = c + mx between y = log10 R and x = 1 T (K−1), with slope: slope = Eg log10 e 2K =⇒ Eg = (slope) 2K log10 e = (3.9666 × 10−4 × slope) eV (4.3)"
+        }
+      ],
+      "manualDiscrepancy": {
+        "title": "Crucial Unit Verification on the Slope",
+        "body": "In the CBIT manual formula E_g = (3.9666 × 10⁻⁴ × slope) eV, the numerical factor is 2K / log₁₀(e) = (2 × 8.613 × 10⁻⁵ eV/K) / 0.43429 = 3.9666 × 10⁻⁴ eV/K. Therefore, slope = Δ(log₁₀ R) / Δ(1/T) must be in K (with 1/T in unscaled K⁻¹, e.g., 0.0029 K⁻¹). If you scale your X-axis as 10³/T, remember to multiply the graphical slope by 10³ before multiplying by 3.9666 × 10⁻⁴!"
+      },
+      "samplePeriods": [],
+      "sampleResult": "The forbidden energy gap (Eg) of the given semiconductor is found to be 0.693 eV (Illustrative Sample Result for Germanium)."
+    },
+    {
+      "id": "exp-05",
+      "number": 5,
+      "title": "Diffraction Grating – Normal Incidence",
+      "subtitle": "Determination of Mercury Yellow Doublet Wavelengths (y1, y2) Using a Spectrometer",
+      "category": "Grating Spectroscopy",
+      "manualPage": 18,
+      "status": "planned",
+      "aim": "To determine the wavelengths of the mercury yellow spectral doublet lines (y1, y2) by the normal incidence method using a plane transmission diffraction grating and spectrometer.",
+      "apparatus": [
+        {
+          "id": "exp-05-app-1",
+          "name": "Spectrometer",
+          "purpose": "Precision optical goniometer consisting of a collimator, rotatable prism table with dual verniers (V₁, V₂), and a telescope (LC = 1' of arc). Always use fine tangential screws after locking radial clamps."
+        },
+        {
+          "id": "exp-05-app-2",
+          "name": "Plane Transmission Diffraction Grating",
+          "purpose": "Optical grating ruled with N lines/cm (typically 15,000 LPI ⇒ N = 5905.5 lines/cm). Never touch the ruled glass face with fingers."
+        },
+        {
+          "id": "exp-05-app-3",
+          "name": "Mercury Vapour Lamp",
+          "purpose": "Polychromatic atomic discharge source emitting discrete spectral lines (violet, blue, green, and the yellow doublet y₁, y₂). Allow 5–10 minutes to reach steady intensity."
+        },
+        {
+          "id": "exp-05-app-4",
+          "name": "Spirit Level & Magnifying Lens",
+          "purpose": "Spirit level levels the prism table horizontally; magnifying lens reads the fine 1' vernier divisions on V₁ and V₂."
+        }
+      ],
+      "parameters": [],
+      "checks": [],
+      "formulas": [
+        {
+          "label": "Grating Ruling Density",
+          "expression": "N = LPI / 2.54, d = 1 / N",
+          "unit": "cm⁻¹, cm",
+          "handbookSection": "Experiment 5, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Spectrometer Vernier Reading",
+          "expression": "Reading = MSR + (VSR × 1')",
+          "unit": "deg, min (1° = 60')",
+          "handbookSection": "Experiment 5, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Double Diffraction Angle & Half-Angle",
+          "expression": "2θ = [(V₁ ~ V₁') + (V₂ ~ V₂')] / 2, θ = 2θ / 2",
+          "unit": "deg, min",
+          "handbookSection": "Experiment 5, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Normal Incidence Wavelength",
+          "expression": "λ = (sin θ / (N · n)) × 10⁸",
+          "unit": "Å",
+          "handbookSection": "Experiment 5, Section 7 (Formulas) & Appendix A"
+        }
+      ],
+      "precautions": [
+        "Careful Preliminary Optical Adjustment (CBIT Manual): Focus the telescope for distant parallel rays and level the prism table before mounting the grating.",
+        "Narrow Collimator Slit (CBIT Manual): Keep the slit as narrow as possible; a wide slit causes the y1 and y2 yellow lines to overlap and blur together.",
+        "Never Touch the Grating Surface (CBIT Manual): Hold the grating only by its glass edges or metal frame so skin oils or scratches do not damage the fine rulings.",
+        "Exact Normal Incidence (CBIT Manual): Lock the prism table firmly once normal incidence is achieved; accidentally rotating the prism table during telescope sweeps invalidates λ = sin θ N n ."
+      ],
+      "viva": [
+        {
+          "id": "exp-05-vA1",
+          "part": "A",
+          "number": 1,
+          "question": "What is diffraction grating?",
+          "answer": "A diffraction grating is an optical component having a very large number of equidistant, parallel, closely spaced narrow slits of equal width that diffracts and disperses light into spectra."
+        },
+        {
+          "id": "exp-05-vA2",
+          "part": "A",
+          "number": 2,
+          "question": "How many types of gratings are there?",
+          "answer": "There are two primary types of diffraction gratings based on operation: plane transmission gratings, which transmit diffracted light through slits, and reflection gratings, which diffract light from ruled mirrors."
+        },
+        {
+          "id": "exp-05-vA3",
+          "part": "A",
+          "number": 3,
+          "question": "How are transmission gratings prepared?",
+          "answer": "Master gratings are ruled on optically flat glass using a diamond point on a ruling engine; commercial student gratings are prepared by casting transparent cellulose acetate replicas on glass."
+        },
+        {
+          "id": "exp-05-vA4",
+          "part": "A",
+          "number": 4,
+          "question": "What is grating element?",
+          "answer": "The grating element d = e + b = 1/N is the combined width of one transparent slit (e) and one opaque ruling (b), representing the center-to-center distance between adjacent slits."
+        },
+        {
+          "id": "exp-05-vA5",
+          "part": "A",
+          "number": 5,
+          "question": "What are the conditions for maxima and minima in diffraction grating?",
+          "answer": "Principal maxima occur when (e + b) sin θ = nλ (n = 0, 1, 2, . . . ). Secondary minima between principal maxima occur when M (e + b) sin θ = mλ, where M is total ruled lines."
+        },
+        {
+          "id": "exp-05-vA6",
+          "part": "A",
+          "number": 6,
+          "question": "What are the main parts of a spectrometer, adjustments of them?",
+          "answer": "Its three main parts are the collimator, prism table, and telescope. Preliminary adjustments include levelling the prism table, focusing the telescope for infinity, and adjusting the collimator for parallel rays."
+        },
+        {
+          "id": "exp-05-vA7",
+          "part": "A",
+          "number": 7,
+          "question": "What is the least count of spectrometer?",
+          "answer": "The least count of a standard laboratory spectrometer is one minute of arc (1′), obtained by dividing the smallest main scale division (30′) by thirty vernier scale divisions."
+        },
+        {
+          "id": "exp-05-vB8",
+          "part": "B",
+          "number": 8,
+          "question": "Why do we record readings on both verniers V1 and V2 of the spectrometer?",
+          "answer": "Taking readings on two diametrically opposite verniers separated by 180° and averaging their differences eliminates mechanical eccentricity error between the vernier scale center and telescope rotation axis."
+        },
+        {
+          "id": "exp-05-vB9",
+          "part": "B",
+          "number": 9,
+          "question": "What is the dispersive power of a diffraction grating?",
+          "answer": "Dispersive power is the rate of change of diffraction angle with wavelength, given by dθ dλ = nN cos θ , which increases with higher diffraction order n and ruling density N ."
+        },
+        {
+          "id": "exp-05-vB10",
+          "part": "B",
+          "number": 10,
+          "question": "What is the resolving power of a diffraction grating?",
+          "answer": "Resolving power is the grating’s ability to separate two closely spaced spectral wavelengths λ and λ + dλ, defined by λ dλ = nMtotal, where Mtotal is total rulings."
+        },
+        {
+          "id": "exp-05-vB11",
+          "part": "B",
+          "number": 11,
+          "question": "How does a grating spectrum differ from a prism spectrum?",
+          "answer": "A grating forms multiple orders where red deviates most (θred > θviolet) due to diffraction, whereas a prism forms a single spectrum where violet deviates most due to dispersion."
+        },
+        {
+          "id": "exp-05-vB12",
+          "part": "B",
+          "number": 12,
+          "question": "Why is the zeroth-order central image always white when mercury light is used?",
+          "answer": "At the zeroth order (θ = 0°), the optical path difference is zero for every wavelength simultaneously, so all constituent colours recombine in phase to form a white image."
+        },
+        {
+          "id": "exp-05-vB13",
+          "part": "B",
+          "number": 13,
+          "question": "Why is normal incidence preferred over oblique incidence in this experiment?",
+          "answer": "Normal incidence simplifies the general grating equation (e + b)(sin i + sin θ) = nλ to (e + b) sin θ = nλ and produces symmetric diffraction angles on both sides of the direct beam."
+        }
+      ],
+      "theorySections": [
+        {
+          "heading": "3.1 Fraunhofer Diffraction by a Plane Transmission Grating under Normal Incidence",
+          "body": "Diffraction is the bending and spreading of light waves around sharp edges or through narrow slits of width comparable to the wavelength λ. A plane transmission grating consists of a transparent glass plate ruled with N equidistant opaque lines per centimetre, separated by transparent slits. The distance between the centers of two successive transparent slits (one slit width e plus one opaque ruling width b) is called the grating element d: d = e + b = 1 N cm (5.1) When a parallel beam of polychromatic mercury light from the spectrometer collimator falls normally (angle of incidence i = 0°) onto the grating surface, secondary wavelets from all transparent slits travel in all directions. Along a diffraction angle θn relative to the normal, the optical path difference between rays from adjacent slits is d sin θn. Principal bright maxima occur when this path difference equals an integral multiple of the wavelength λ: d sin θ = nλ =⇒ sin θ = nλ d = N nλ =⇒ λ = sin θ nN (5.2) At θ = 0° (n = 0), all wavelengths arrive in phase to form a single central white image of the slit. On both the Left-Hand Side (L.H.S.) and Right-Hand Side (R.H.S.) of the central image, each order (n = 1, 2, . . . ) disperses the mercury light into a full line spectrum (Violet → Blue → Green → Yellow-1 y1 → Yellow-2 y2 → Red). Measuring the angular positions on both L.H.S. and R.H.S. gives the double diffraction angle 2θ, and halving it yields θ."
+        }
+      ],
+      "manualDiscrepancy": null,
+      "samplePeriods": [],
+      "sampleResult": "Wavelength of the mercury Yellow-1 (y1) & Yellow-2 (y2) spectral lines is found to be 5769.6 Å and 5791.7 Å respectively (Illustrative Sample Result)."
+    },
+    {
+      "id": "exp-06",
+      "number": 6,
+      "title": "Numerical Aperture",
+      "subtitle": "Determination of Numerical Aperture (NA) and Acceptance Angle (imax) of an Optical Fibre",
+      "category": "Fiber Optics",
+      "manualPage": 22,
+      "status": "planned",
+      "aim": "To determine the numerical aperture (NA) and acceptance angle (imax) of a given step-index plastic optical fibre.",
+      "apparatus": [
+        {
+          "id": "exp-06-app-1",
+          "name": "Fibre Optic LED Trainer Module (FO LED)",
+          "purpose": "Emits visible red light (λ ≈ 660 nm) with an intensity control knob (‘SET P0/IF’). Gently insert the fibre cable by turning the clinch nut clockwise until it touches the micro-lens; never apply excessive force."
+        },
+        {
+          "id": "exp-06-app-2",
+          "name": "Step-Index Plastic Optical Fibre (1 m and 3 m)",
+          "purpose": "Cylindrical dielectric waveguide with a higher-index PMMA core (n_core ≈ 1.49) surrounded by a lower-index cladding (n_clad ≈ 1.40). Keep the cable free of sharp twists and strains."
+        },
+        {
+          "id": "exp-06-app-3",
+          "name": "Numerical Aperture (NA) Measurement Jig",
+          "purpose": "Holds the output end ‘A’ of the optical fibre perpendicular to a movable scaled screen so the distance L = AO can be set accurately in mm."
+        },
+        {
+          "id": "exp-06-app-4",
+          "name": "Concentric Scaled Screen (BD)",
+          "purpose": "Displays concentric circles of known diameters (in mm) to measure the diameter W = BD of the emerging red light cone."
+        },
+        {
+          "id": "exp-06-app-5",
+          "name": "Digital Multimeter (D.M.M.) & Adaptor",
+          "purpose": "Monitors input drive / power level when required and couples fibre segments."
+        }
+      ],
+      "parameters": [],
+      "checks": [],
+      "formulas": [
+        {
+          "label": "Theoretical Numerical Aperture",
+          "expression": "N.A. = √(n_core² − n_clad²) = n_core √(2Δ)",
+          "unit": "dimensionless",
+          "handbookSection": "Experiment 6, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Experimental Numerical Aperture",
+          "expression": "N.A. = W / √(4L² + W²)",
+          "unit": "dimensionless (L, W in mm)",
+          "handbookSection": "Experiment 6, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Acceptance Angle (i_max)",
+          "expression": "i_max = sin⁻¹(N.A.)",
+          "unit": "degrees",
+          "handbookSection": "Experiment 6, Section 7 (Formulas) & Appendix A"
+        }
+      ],
+      "precautions": [
+        "Gentle Clinch Nut Tightening (CBIT Manual): Gently insert the optical fibre cable into the LED by turning its clinch nut clockwise until you feel the fibre touch the micro-lens.",
+        "Protect the Micro-Lens (CBIT Manual): Do not push or apply excessive force, which may damage the internal micro-lens.",
+        "Twist-Free Fibre (CBIT Manual): Before taking readings, check that the fibre is completely free of twists, sharp loops, and mechanical strains.",
+        "Consistent Units: Ensure both L and W are expressed in the same unit (mm) before substituting into N.A. = W (4L2+W 2)1/2 ."
+      ],
+      "viva": [
+        {
+          "id": "exp-06-vA1",
+          "part": "A",
+          "number": 1,
+          "question": "What is an Optical fiber?",
+          "answer": "An optical fiber is a hair-thin, flexible, transparent cylindrical dielectric waveguide made of glass or plastic that transmits light signals over long distances via total internal reflection."
+        },
+        {
+          "id": "exp-06-vA2",
+          "part": "A",
+          "number": 2,
+          "question": "Define numerical aperture & acceptance angle.",
+          "answer": "Acceptance angle is the maximum entrance half-angle within which light suffers total internal reflection inside the core. Numerical aperture is the sine of acceptance angle (NA = sin imax)."
+        },
+        {
+          "id": "exp-06-vA3",
+          "part": "A",
+          "number": 3,
+          "question": "What is fractional refractive index change?",
+          "answer": "Fractional refractive index change (∆) is the ratio of the refractive index difference between core and cladding to the core refractive index, expressed as ∆ = ncore−nclad ncore ."
+        },
+        {
+          "id": "exp-06-vA4",
+          "part": "A",
+          "number": 4,
+          "question": "What are the different types of Optical fibers?",
+          "answer": "Based on refractive index profile and propagation modes, optical fibers are classified into Single-Mode Step-Index (SMF), Multimode Step-Index (MMF), and Multimode Graded-Index (GRIN) optical fibers."
+        },
+        {
+          "id": "exp-06-vA5",
+          "part": "A",
+          "number": 5,
+          "question": "Write the applications of Optical fiber in Communications?",
+          "answer": "Optical fibers are used in high-speed internet backbones, transoceanic undersea cables, cable television networks, secure military communications, local area networks (LANs), and medical endoscopic imaging."
+        },
+        {
+          "id": "exp-06-vA6",
+          "part": "A",
+          "number": 6,
+          "question": "Define critical angle.",
+          "answer": "Critical angle is the specific angle of incidence in an optically denser medium (core) for which the angle of refraction in the rarer medium (cladding) equals ninety degrees."
+        },
+        {
+          "id": "exp-06-vA7",
+          "part": "A",
+          "number": 7,
+          "question": "What are the conditions to get total internal reflection (TIR)?",
+          "answer": "Two conditions are required for total internal reflection: light must travel from an optically denser medium to a rarer medium (n1 > n2), and incidence angle must exceed critical angle."
+        },
+        {
+          "id": "exp-06-vA8",
+          "part": "A",
+          "number": 8,
+          "question": "Which factors affect the light gathering ability?",
+          "answer": "The light-gathering ability of an optical fiber depends on the refractive indices of the core (ncore), the cladding (nclad), and the surrounding launching medium (n0)."
+        },
+        {
+          "id": "exp-06-vB9",
+          "part": "B",
+          "number": 9,
+          "question": "Why does a plastic optical fiber have a much larger NA (≈ 0.50) than a silica glass fiber (≈ 0.14)?",
+          "answer": "Plastic optical fibers have a much larger refractive index difference between their PMMA core (1.49) and fluoropolymer cladding (1.40), yielding a wider acceptance cone for easy LED coupling."
+        },
+        {
+          "id": "exp-06-vB10",
+          "part": "B",
+          "number": 10,
+          "question": "What happens to a light ray that enters the fiber at an angle greater than imax?",
+          "answer": "A ray entering at an angle greater than imax strikes the core-cladding boundary at less than the critical angle, refracting out into the cladding and getting lost."
+        },
+        {
+          "id": "exp-06-vB11",
+          "part": "B",
+          "number": 11,
+          "question": "What is the function of the cladding if total internal reflection can occur in air?",
+          "answer": "The cladding maintains a uniform, clean reflection interface, protects the core from surface scratches and moisture contamination, prevents crosstalk between bundled fibers, and adds mechanical strength."
+        },
+        {
+          "id": "exp-06-vB12",
+          "part": "B",
+          "number": 12,
+          "question": "Does the Numerical Aperture depend on the length or diameter of the optical fiber?",
+          "answer": "No, numerical aperture depends purely on the refractive indices of the core and cladding ( √ n2core − n2 clad) and is independent of physical fiber length or diameter."
+        },
+        {
+          "id": "exp-06-vB13",
+          "part": "B",
+          "number": 13,
+          "question": "What is the relation between Numerical Aperture (NA) and fractional index change (∆)?",
+          "answer": "Since ncore + nclad ≈ 2ncore and ncore − nclad = ∆ ncore, the numerical aperture is related to ∆ by the approximation NA ≈ ncore √ 2∆."
+        },
+        {
+          "id": "exp-06-vB14",
+          "part": "B",
+          "number": 14,
+          "question": "What is an acceptance cone in fiber optics?",
+          "answer": "Rotating the maximum acceptance ray (at angle imax) through 360° around the fiber axis sweeps out a three-dimensional cone called the acceptance cone of the fiber."
+        }
+      ],
+      "theorySections": [
+        {
+          "heading": "3.1 Total Internal Reflection (TIR) in a Step-Index Optical Fibre",
+          "body": "An optical fibre is a flexible, transparent cylindrical dielectric waveguide consisting of an inner cylindrical core of refractive index ncore surrounded coaxially by an outer cladding of slightly lower refractive index nclad (ncore > nclad; see Amrita Virtual Labs – Numerical Aperture). When a light ray travelling inside the optically denser core strikes the core-cladding interface at an angle of incidence ϕ greater than the critical angle ϕc = sin−1 ( nclad ncore ) , the ray undergoes 100% Total Internal Reflection (TIR) back into the core and propagates down the fibre via successive reflections."
+        },
+        {
+          "heading": "3.2 Acceptance Angle (imax) and Numerical Aperture (NA)",
+          "body": "Consider a light ray launched from air (n0 = 1) into the core end-face at the maximum entrance angle imax with the fibre axis such that the refracted ray inside the core strikes the core-cladding wall at the exact critical angle ϕc. By Snell’s law at the entrance face: n0 sin imax = ncore sin(90° − ϕc) = ncore cos ϕc = ncore √ 1 − sin2 ϕc (6.1) Since sin ϕc = nclad ncore and n0 = 1 for air, we obtain the fundamental equations prescribed in the CBIT manual: N.A. = ( n2 core − n2 clad )1/2 = sin(imax) =⇒ imax = sin−1(N.A.) (6.2) By optical reversibility, guided light emerging from the output end ‘A’ of the fibre spreads out into a circular cone of semi-vertical angle imax. If this cone falls onto a screen BD placed at distance L = AO from the fibre tip and forms a circular red spot of diameter W = BD (radius r = W/2), then in right triangle △AOB, the hypotenuse is √ L2 + (W/2)2 = 1 2 √ 4L2 + W 2, giving: N.A. = sin(imax) = W/2√ L2 + (W/2)2 = W (4L2 + W 2)1/2 (6.3)"
+        }
+      ],
+      "manualDiscrepancy": {
+        "title": "CBIT Manual Symbol Consistency Note",
+        "body": "On Page 22 of the CBIT manual, the refractive indices are written as uppercase N_core, N_clad in the first formula and lowercase n_core, n_clad in the symbol key, while the acceptance angle is denoted by both i_max and θ. Both symbols represent the exact same physical quantities."
+      },
+      "samplePeriods": [],
+      "sampleResult": "Numerical Aperture (NA) of the given Optical Fibre is 0.4988 and Acceptance Angle (imax) is 29.92° (Illustrative Sample Result)."
+    },
+    {
+      "id": "exp-07",
+      "number": 7,
+      "title": "Power Losses",
+      "subtitle": "Determination of Optical Power Losses Due to Macro-Bending, Cable Length, and In-Line Adaptor",
+      "category": "Fiber Optics Attenuation",
+      "manualPage": 25,
+      "status": "planned",
+      "aim": "To determine the optical power losses due to macro-bending (1, 2, and 3 turns on a mandrel), unit cable length (1 m), and an in-line splice adaptor in a given optical fibre.",
+      "apparatus": [
+        {
+          "id": "exp-07-app-1",
+          "name": "FOLED Source & Optical Power Meter Module",
+          "purpose": "Launches 660 nm red optical power into the fibre (‘SET Po/IF’ knob) and converts received optical power at ‘Pout’ into a calibrated voltage/power reading."
+        },
+        {
+          "id": "exp-07-app-2",
+          "name": "Digital Multimeter (D.M.M.)",
+          "purpose": "Connected to ‘Pout’ (red-to-red, black-to-black) on the 2000 mV DC range to measure output power readings."
+        },
+        {
+          "id": "exp-07-app-3",
+          "name": "Plastic Optical Fibre Cables (1 m and 3 m)",
+          "purpose": "Test waveguides used individually (P_1m, P_3m) and coupled together (4 m total) to separate intrinsic cable attenuation from adaptor loss."
+        },
+        {
+          "id": "exp-07-app-4",
+          "name": "Cylindrical Mandrel",
+          "purpose": "Rod of fixed diameter around which the 3 m fibre is wrapped for 1, 2, and 3 complete turns to induce controlled macro-bending losses."
+        },
+        {
+          "id": "exp-07-app-5",
+          "name": "In-Line Fibre Adaptor",
+          "purpose": "Couples the 1 m and 3 m fibre cables end-to-end; ensure both fibre tips meet squarely at the center of the adaptor."
+        }
+      ],
+      "parameters": [],
+      "checks": [],
+      "formulas": [
+        {
+          "label": "Attenuation Coefficient",
+          "expression": "P_L = P_o e^(−α'L), α (dB/m) = [10 log₁₀(P_o/P_L)] / L",
+          "unit": "dB/m",
+          "handbookSection": "Experiment 7, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Macro-Bending Loss (n turns)",
+          "expression": "ΔP_bend,n = P_O0 − P_OWn",
+          "unit": "μW",
+          "handbookSection": "Experiment 7, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Loss in 1 m Cable (X)",
+          "expression": "X = (P_3m − P_1m) / 2  (|X| = (P_1m − P_3m) / 2)",
+          "unit": "μW/m",
+          "handbookSection": "Experiment 7, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Loss Due to In-Line Adaptor",
+          "expression": "Loss_adaptor = P_(4m+adaptor) − P_1m − 3X  (|Loss| = P_1m − P_(4m+adaptor) − 3|X|)",
+          "unit": "μW",
+          "handbookSection": "Experiment 7, Section 7 (Formulas) & Appendix A"
+        }
+      ],
+      "precautions": [
+        "Do Not Disturb the ‘SET Po/IF‘ Knob (CBIT Manual): Once the launch power is set at the beginning of Part A or Part B, never touch the ‘SET Po/IF‘ knob while swapping cables or adding turns.",
+        "Center Contact Inside the Adaptor (CBIT Manual): Ensure the two cables meet squarely at the exact center of the adaptor while taking the P4m+adaptor reading; an air gap drastically inflates adaptor loss.",
+        "Gentle Clinch Nut Handling (CBIT Manual): Turn the clinch nut clockwise gently until the fibre touches the micro-lens and tighten lightly to hold the fibre firmly without crushing it."
+      ],
+      "viva": [
+        {
+          "id": "exp-07-vA1",
+          "part": "A",
+          "number": 1,
+          "question": "What is attenuation?",
+          "answer": "Attenuation is the progressive reduction or loss of optical signal power as light propagates along an optical fiber, expressed in decibels per kilometer (dB/km)."
+        },
+        {
+          "id": "exp-07-vA2",
+          "part": "A",
+          "number": 2,
+          "question": "What is the principle of optical fiber communication?",
+          "answer": "Optical fiber communication operates on the principle of Total Internal Reflection (TIR), whereby modulated light signals stay confined inside a higher-index core surrounded by a lowerindex cladding."
+        },
+        {
+          "id": "exp-07-vA3",
+          "part": "A",
+          "number": 3,
+          "question": "What is difference between macro and micro bending power losses?",
+          "answer": "Macro-bending losses occur from large, visible curves or loops exceeding critical curvature, whereas micro-bending losses arise from microscopic lateral bumps or pressure irregularities along the core-cladding interface."
+        },
+        {
+          "id": "exp-07-vA4",
+          "part": "A",
+          "number": 4,
+          "question": "What is an adaptor loss?",
+          "answer": "Adaptor loss (or connector insertion loss) is the optical power lost across a mechanical joint coupling two fiber ends due to Fresnel reflection, air gaps, and axial misalignment."
+        },
+        {
+          "id": "exp-07-vA5",
+          "part": "A",
+          "number": 5,
+          "question": "Why do bending losses occur?",
+          "answer": "At a bend, the local angle of incidence of guided rays striking the outer core-cladding boundary drops below the critical angle, causing light to refract into the cladding."
+        },
+        {
+          "id": "exp-07-vA6",
+          "part": "A",
+          "number": 6,
+          "question": "What are the types of power losses in optical fiber communication?",
+          "answer": "The major types of power losses are intrinsic material absorption, Rayleigh scattering, macro-bending and micro-bending radiation losses, and splice or connector coupling losses."
+        },
+        {
+          "id": "exp-07-vA7",
+          "part": "A",
+          "number": 7,
+          "question": "What does a modification in TIR lead to?",
+          "answer": "Any local modification or violation of the total internal reflection condition causes guided core modes to leak out into the cladding as radiative loss, attenuating the transmitted signal."
+        },
+        {
+          "id": "exp-07-vA8",
+          "part": "A",
+          "number": 8,
+          "question": "Which light sources are commonly used in OF communication?",
+          "answer": "Light Emitting Diodes (LEDs) are used for short-distance multimode fiber links, while Semiconductor Laser Diodes (LDs) are used for high-bandwidth, long-haul single-mode optical fiber communication."
+        },
+        {
+          "id": "exp-07-vA9",
+          "part": "A",
+          "number": 9,
+          "question": "Why sharp bends are generally avoided in OF during cabling?",
+          "answer": "Sharp bends violate the critical-angle requirement for total internal reflection, causing severe macro-bending optical power loss and risking permanent mechanical fracture of the glass or plastic fiber."
+        },
+        {
+          "id": "exp-07-vA10",
+          "part": "A",
+          "number": 10,
+          "question": "Why is optical fibre preferred over copper cables for communication?",
+          "answer": "Optical fibers offer enormously higher bandwidth, ultra-low signal attenuation, complete immunity to electromagnetic interference (EMI), electrical isolation, lighter weight, and superior data security compared to copper cables."
+        },
+        {
+          "id": "exp-07-vB11",
+          "part": "B",
+          "number": 11,
+          "question": "What is Rayleigh scattering loss and how does it depend on wavelength?",
+          "answer": "Rayleigh scattering is caused by microscopic density and composition fluctuations frozen into glass during manufacturing; its scattering loss is inversely proportional to the fourth power of wavelength (λ−4)."
+        },
+        {
+          "id": "exp-07-vB12",
+          "part": "B",
+          "number": 12,
+          "question": "Define the decibel (dB) and dBm units used in optical power measurements.",
+          "answer": "A decibel measures relative power ratio as dB = 10 log10(P1/P2), whereas dBm measures absolute optical power referenced to one milliwatt: P (dBm) = 10 log10 ( P 1 mW ) ."
+        },
+        {
+          "id": "exp-07-vB13",
+          "part": "B",
+          "number": 13,
+          "question": "Why do we divide (P3m − P1m) by 2 to find the loss in a 1 m cable?",
+          "answer": "Because both cables have identical input/output connector couplings, their power difference arises purely from the extra two meters of fiber length (3 m − 1 m = 2 m)."
+        },
+        {
+          "id": "exp-07-vB14",
+          "part": "B",
+          "number": 14,
+          "question": "What are the low-attenuation optical transmission windows in silica fibers?",
+          "answer": "Standard silica fibers operate in three low-loss infrared windows: 850 nm (first window), 1310 nm (zero-dispersion second window), and 1550 nm (minimum-attenuation third window, ≈ 0.2 dB/km)."
+        },
+        {
+          "id": "exp-07-vB15",
+          "part": "B",
+          "number": 15,
+          "question": "How can Fresnel reflection loss at an optical fiber adaptor be reduced?",
+          "answer": "Fresnel reflection at a fiber joint can be minimized by polishing connector ferrules for physical contact (PC/APC) or applying an index-matching gel between the mating fiber tips."
+        },
+        {
+          "id": "exp-07-vB16",
+          "part": "B",
+          "number": 16,
+          "question": "How does bending loss depend on the radius of curvature of the mandrel?",
+          "answer": "Macro-bending loss increases exponentially as the mandrel radius decreases below a critical bend radius, because tighter curvature forces more guided modes below the critical angle."
+        }
+      ],
+      "theorySections": [
+        {
+          "heading": "3.1 Attenuation Mechanisms in Optical Fibres",
+          "body": "As an optical signal propagates along a fibre of length L from input power Po to output power PL, its power decays exponentially according to Beer-Lambert’s law: PL = Poe−α′L (7.1) In fiber-optic engineering, the attenuation coefficient α in decibels per unit length (dB/km or dB/m) is defined by (RP Photonics – Fiber Losses): α = 10 log10 ( Po PL ) L =⇒ PL = Po10− αL 10 (7.2) Optical power losses arise from three principal mechanisms: 1. Intrinsic Absorption & Rayleigh Scattering (Cable Loss X): Material absorption by polymer/- glass bonds and microscopic refractive-index fluctuations scatter light proportionally to cable length L. Comparing a 1 m cable (P1m) and a 3 m cable (P3m) under identical launch power isolates the loss across the extra 2 m of fibre, giving the loss per metre X. 2. Macro-Bending Loss: When an optical fibre is bent sharply around a mandrel of small radius of curvature, the local angle of incidence of guided rays at the outer bend boundary drops below the critical angle ϕc. Consequently,Total Internal Reflection fails for high-order modes and optical power radiates out into the cladding, increasing progressively with 1, 2, and 3 turns. 3. Adaptor (Connector/Splice) Loss: When two fibres (1 m and 3 m) are joined inside an in-line adaptor, Fresnel reflection at the air gap plus small axial gap, lateral offset, or angular misalignment causes additional insertion loss."
+        }
+      ],
+      "manualDiscrepancy": {
+        "title": "CBIT Manual Formula Typo & Sign Convention Clarification",
+        "body": "Two important points in the CBIT manual (Pages 25–26) must be noted for examinations: (1) On Page 25, the third equation is printed as P_L = P_O 10 e^(−αL/10). Scientifically, this is the base-10 exponential P_L = P_O 10^(−αL/10) (inverse of α = 10 log₁₀(P_o/P_L) / L). (2) On Page 26, the manual writes: Loss in one meter cable (X) = (P_3m − P_1m)/2 and Loss due to adaptor = P_(4m+adaptor) − P_1m − 3X. If P is substituted as optical power in μW (where P_1m > P_3m > P_(4m+adaptor)), the manual’s subtraction order yields negative numbers (representing power change ΔP) whose magnitudes |X| = (P_1m − P_3m)/2 and Adaptor Loss = P_1m − 3|X| − P_(4m+adaptor) are the positive losses in μW."
+      },
+      "samplePeriods": [],
+      "sampleResult": "1. Power loss due to one turn is 0.56 μW, two turns is 1.19 μW, and three turns is 1.86 μW (Illustrative Sample Result). 2. Power loss due to one meter cable is 3.90 μW and due to adaptor is 8.60 μW (Illustrative Sample Result)."
+    },
+    {
+      "id": "exp-08",
+      "number": 8,
+      "title": "P-N Junction Diode",
+      "subtitle": "Study of Forward and Reverse Bias I-V Characteristics and Calculation of Diode Resistance",
+      "category": "Semiconductor Devices",
+      "manualPage": 29,
+      "status": "planned",
+      "aim": "To study the current-voltage (I-V ) characteristics of a P-N junction diode and to calculate the resistance of the diode in forward bias (RF.B ) and reverse bias (RR.B ).",
+      "apparatus": [
+        {
+          "id": "exp-08-app-1",
+          "name": "P-N Junction Diode (Silicon / Germanium)",
+          "purpose": "Two-terminal rectifying semiconductor device mounted on the trainer board. Check anode (P) and cathode (N, silver band) polarity before wiring."
+        },
+        {
+          "id": "exp-08-app-2",
+          "name": "Dual-Range Regulated DC Power Supply",
+          "purpose": "Provides smooth variable low voltage (0–2 V) for forward bias and higher voltage (0–15 V) for reverse bias."
+        },
+        {
+          "id": "exp-08-app-3",
+          "name": "Dual-Range DC Voltmeter",
+          "purpose": "Connected in parallel across the diode to measure forward voltage V_F (0–2 V scale) and reverse voltage V_R (0–20 V scale)."
+        },
+        {
+          "id": "exp-08-app-4",
+          "name": "Dual-Range DC Ammeter (mA/μA)",
+          "purpose": "Connected in series with the diode to measure forward current I_F in milliamperes (mA) and reverse leakage current I_R in microamperes (μA)."
+        },
+        {
+          "id": "exp-08-app-5",
+          "name": "Series Limiting Resistor (R_L) & Patch Cords",
+          "purpose": "Protects the diode from excessive forward current thermal burnout."
+        }
+      ],
+      "parameters": [],
+      "checks": [],
+      "formulas": [
+        {
+          "label": "Shockley Diode Equation",
+          "expression": "I = I_0 (exp(eV / (η k_B T)) − 1)",
+          "unit": "A",
+          "handbookSection": "Experiment 8, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Forward Bias Dynamic Resistance",
+          "expression": "R_F.B = ΔV_F / (ΔI_F × 10⁻³)",
+          "unit": "Ω (I_F in mA)",
+          "handbookSection": "Experiment 8, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Reverse Bias Dynamic Resistance",
+          "expression": "R_R.B = ΔV_R / (ΔI_R × 10⁻⁶)",
+          "unit": "Ω (I_R in μA)",
+          "handbookSection": "Experiment 8, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Static DC Resistance",
+          "expression": "R_DC = V / I",
+          "unit": "Ω",
+          "handbookSection": "Experiment 8, Section 7 (Formulas) & Appendix A"
+        }
+      ],
+      "precautions": [
+        "Verify Circuit Connections and Polarity (CBIT Manual): See that all connections are given properly and identify whether the diode is wired in forward or reverse bias before turning on the supply.",
+        "Do Not Exceed Safe Voltage Limits (CBIT Manual): In forward bias, never increase voltage beyond 0.85–1.0 V, or excessive forward current will burn out the diode.",
+        "Convert mA and μA to Amperes: Always multiply ∆IF (mA) by 10−3 and ∆IR (μA) by 10−6 when calculating resistance in Ohms (Ω)."
+      ],
+      "viva": [
+        {
+          "id": "exp-08-vA1",
+          "part": "A",
+          "number": 1,
+          "question": "What is potential barrier?",
+          "answer": "Potential barrier is the internal electrostatic voltage developed across a p-n junction by uncovered donor and acceptor ions that opposes further diffusion of majority carriers across the junction."
+        },
+        {
+          "id": "exp-08-vA2",
+          "part": "A",
+          "number": 2,
+          "question": "What is depletion layer?",
+          "answer": "The depletion layer (or space-charge region) is the narrow zone on either side of a p-n junction depleted of mobile charge carriers and containing only immobile ionized impurity atoms."
+        },
+        {
+          "id": "exp-08-vA3",
+          "part": "A",
+          "number": 3,
+          "question": "Why does the diode have low resistance in forward bias & high resistance in reverse bias.",
+          "answer": "Forward bias lowers the potential barrier and narrows the depletion layer, allowing large majority-carrier current, whereas reverse bias widens the barrier and blocks majority carriers, leaving tiny leakage current."
+        },
+        {
+          "id": "exp-08-vA4",
+          "part": "A",
+          "number": 4,
+          "question": "What is cut-in voltage or knee voltage?",
+          "answer": "Cut-in or knee voltage is the minimum forward voltage required to overcome the potential barrier so current rises rapidly (≈ 0.7 V for Silicon, 0.3 V for Germanium)."
+        },
+        {
+          "id": "exp-08-vA5",
+          "part": "A",
+          "number": 5,
+          "question": "What is breakdown voltage?",
+          "answer": "Breakdown voltage is the critical reverse bias voltage at which the reverse current increases abruptly and sharply due to avalanche impact ionization or Zener quantum mechanical tunneling."
+        },
+        {
+          "id": "exp-08-vA6",
+          "part": "A",
+          "number": 6,
+          "question": "What are p-type & n-type semiconductors?",
+          "answer": "P-type semiconductors are doped with trivalent acceptor impurities having holes as majority carriers, whereas N-type semiconductors are doped with pentavalent donor impurities having electrons as majority carriers."
+        },
+        {
+          "id": "exp-08-vA7",
+          "part": "A",
+          "number": 7,
+          "question": "What are the applications of diode?",
+          "answer": "P-N junction diodes are widely used as half-wave and full-wave AC-to-DC rectifiers, voltage clippers and clampers, logic gates, AM signal demodulators, and flyback protection switches."
+        },
+        {
+          "id": "exp-08-vB8",
+          "part": "B",
+          "number": 8,
+          "question": "What is the difference between static (DC) resistance and dynamic (AC) resistance of a diode?",
+          "answer": "Static resistance is the steady DC voltage-to-current ratio at an operating point (RDC = V /I), whereas dynamic resistance is the small-signal slope ratio (rd = ∆V /∆I)."
+        },
+        {
+          "id": "exp-08-vB9",
+          "part": "B",
+          "number": 9,
+          "question": "Distinguish between Zener breakdown and Avalanche breakdown.",
+          "answer": "Zener breakdown occurs in heavily doped junctions below 6 V via intense-field quantum tunneling, whereas avalanche breakdown occurs in lightly doped junctions at higher voltages via carrier impact ionization."
+        },
+        {
+          "id": "exp-08-vB10",
+          "part": "B",
+          "number": 10,
+          "question": "Why does a Silicon diode have a higher knee voltage (0.7 V) than Germanium (0.3 V)?",
+          "answer": "Silicon has a larger forbidden energy band gap (1.12 eV) and smaller intrinsic carrier concentration than Germanium (0.67 eV), creating a higher built-in contact potential barrier across the junction."
+        },
+        {
+          "id": "exp-08-vB11",
+          "part": "B",
+          "number": 11,
+          "question": "What is the effect of temperature on the knee voltage of a P-N junction diode?",
+          "answer": "As temperature increases, thermal energy assists carriers in crossing the junction, causing the barrier potential and knee voltage to decrease by approximately 2 mV to 2.5 mV per degree Celsius."
+        },
+        {
+          "id": "exp-08-vB12",
+          "part": "B",
+          "number": 12,
+          "question": "What is the ideality factor η in Shockley’s diode equation?",
+          "answer": "The ideality factor η (between 1 and 2) measures carrier recombination inside the depletion region, equalling approximately 1 for Germanium and 2 for Silicon at low currents."
+        },
+        {
+          "id": "exp-08-vB13",
+          "part": "B",
+          "number": 13,
+          "question": "Why is a P-N junction diode called a non-ohmic device?",
+          "answer": "It is called non-ohmic because its current-voltage relationship is exponential rather than linear, meaning it does not obey Ohm’s law and its resistance varies with applied voltage."
+        }
+      ],
+      "theorySections": [
+        {
+          "heading": "3.1 Formation of Depletion Layer and Potential Barrier",
+          "body": "When a P-type semiconductor (having holes as majority carriers and immobile negatively charged acceptor ions) is metallurgically joined with an N-type semiconductor (having electrons as majority carriers and immobile positively charged donor ions), concentration gradients cause electrons to diffuse from N to P and holes from P to N. Recombination near the metallurgical interface leaves behind a narrow zone stripped of mobile carriers called the depletion layer (or space-charge region). The uncovered positive donor ions on the N-side and negative acceptor ions on the P-side establish an internal electric field and an electrostatic potential barrier VB (≈ 0.7 V for Si and ≈ 0.3 V for Ge at 300 K) that opposes further diffusion."
+        },
+        {
+          "heading": "3.2 Forward Bias and Reverse Bias Operation",
+          "body": "The ideal Shockley diode equation relating diode current I to applied voltage V is: I = I0 ( e eV ηkB T − 1 ) (8.1) • Forward Bias (+ to P-type, − to N-type): The applied external electric field opposes the built-in barrier field, narrowing the depletion region and lowering the barrier height to (VB −VF ). Once VF exceeds the cut-in (knee) voltage Vγ , majority carriers surge across the junction and current IF (in mA) increases exponentially, resulting in a very low forward dynamic resistance RF.B = ∆VF ∆IF (typically 5–50 Ω). • Reverse Bias (− to P-type, + to N-type): The applied field aids the internal barrier field, pulling majority carriers away from the junction and widening the depletion layer to (VB + VR). Majority current is blocked; only a tiny reverse saturation current IR (in μA) flows due to thermally generated minority carriers, resulting in a very high reverse dynamic resistance RR.B = ∆VR ∆IR (typically 1–10 MΩ)."
+        }
+      ],
+      "manualDiscrepancy": null,
+      "samplePeriods": [],
+      "sampleResult": "The characteristics of the P-N junction diode have been studied and the resistance is found to be 6.45 Ω in Forward Bias and 2.50 × 106 Ω (2.50 MΩ) in Reverse Bias (Illustrative Sample Result)."
+    },
+    {
+      "id": "exp-09",
+      "number": 9,
+      "title": "Solar Cell",
+      "subtitle": "Photovoltaic I-V Characteristics, Fill Factor (FF), Efficiency (η), and Series Resistance (Rs)",
+      "category": "Optoelectronics / Photovoltaics",
+      "manualPage": 33,
+      "status": "planned",
+      "aim": "To draw the I-V characteristics of a solar cell under two illumination distances and calculate (a) Fill factor (FF), (b) Efficiency (η), and (c) Series resistance (Rs).",
+      "apparatus": [
+        {
+          "id": "exp-09-app-1",
+          "name": "Silicon P-N Junction Solar Cell (S.C.)",
+          "purpose": "Photovoltaic device of active area A that converts incident optical power directly into DC electrical power without external bias. Keep the top window clean and perpendicular to the light beam."
+        },
+        {
+          "id": "exp-09-app-2",
+          "name": "Illuminator Lamp Source (S)",
+          "purpose": "Provides steady optical irradiance P_input (W/m²) at prescribed distances d₁ = 15 cm and d₂ = 25 cm."
+        },
+        {
+          "id": "exp-09-app-3",
+          "name": "Variable Load Potentiometer (R_L)",
+          "purpose": "Varies the external load resistance from 0 Ω (short circuit, V = 0, I = I_sc) to high resistance to trace the complete I-V curve."
+        },
+        {
+          "id": "exp-09-app-4",
+          "name": "DC Millivoltmeter (mV) & Milliammeter (mA)",
+          "purpose": "Measure the output terminal voltage V (mV) in parallel and output current I (mA) in series."
+        }
+      ],
+      "parameters": [],
+      "checks": [],
+      "formulas": [
+        {
+          "label": "Ideal & Maximum Useful Power",
+          "expression": "P_L = V_oc I_sc, P_m = V_m I_m",
+          "unit": "mW (V_mV × I_mA / 1000)",
+          "handbookSection": "Experiment 9, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Fill Factor (FF)",
+          "expression": "FF = P_m / P_L = (V_m I_m) / (V_oc I_sc)",
+          "unit": "dimensionless (or %)",
+          "handbookSection": "Experiment 9, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Output Power Density",
+          "expression": "P_output = V_m I_m (W) / A (m²)",
+          "unit": "W/m²",
+          "handbookSection": "Experiment 9, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Conversion Efficiency (η)",
+          "expression": "η = (P_output / P_input) × 100%",
+          "unit": "%",
+          "handbookSection": "Experiment 9, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Series Resistance (R_s)",
+          "expression": "R_s = |V_m1 − V_m2| / |I_m1 − I_m2|",
+          "unit": "Ω (mV/mA = Ω)",
+          "handbookSection": "Experiment 9, Section 7 (Formulas) & Appendix A"
+        }
+      ],
+      "precautions": [
+        "Normal Incidence of Light (CBIT Manual): See that the light from the source falls normally (90°) on the solar cell; oblique incidence reduces effective irradiance by cos θ.",
+        "Firm Electrical Contacts (CBIT Manual): Make sure that all connections are made properly and ensure good contact; loose leads add parasitic contact resistance to Rs.",
+        "Avoid Prolonged Lamp Heating: Do not leave the halogen lamp very close to the solar cell for extended periods, as cell heating lowers Voc and efficiency."
+      ],
+      "viva": [
+        {
+          "id": "exp-09-vA1",
+          "part": "A",
+          "number": 1,
+          "question": "What is a solar cell.",
+          "answer": "A solar cell is an unbiased, large-area semiconductor p-n junction photodiode that directly converts incident solar or optical radiation into direct-current electrical energy via the photovoltaic effect."
+        },
+        {
+          "id": "exp-09-vA2",
+          "part": "A",
+          "number": 2,
+          "question": "What are the materials used for preparing solar cells.",
+          "answer": "Solar cells are commonly fabricated from crystalline Silicon (monocrystalline and polycrystalline Si), amorphous Silicon, Gallium Arsenide (GaAs), Cadmium Telluride (CdTe), Copper Indium Gallium Selenide (CIGS), and perovskites."
+        },
+        {
+          "id": "exp-09-vA3",
+          "part": "A",
+          "number": 3,
+          "question": "What is Voc and Isc.",
+          "answer": "Open-circuit voltage (Voc) is the maximum voltage across an illuminated solar cell when current is zero. Short-circuit current (Isc) is the maximum current when output terminals are shorted."
+        },
+        {
+          "id": "exp-09-vA4",
+          "part": "A",
+          "number": 4,
+          "question": "What is fill factor.",
+          "answer": "Fill factor (FF = VmIm VocIsc ) is the ratio of maximum useful electrical power (Pm) to ideal power (VocIsc), measuring the squareness and quality of the curve."
+        },
+        {
+          "id": "exp-09-vA5",
+          "part": "A",
+          "number": 5,
+          "question": "What is the efficiency of a solar cell.",
+          "answer": "Solar cell efficiency (η = Poutput Pinput ×100%) is the percentage of incident optical power density falling on the cell surface that gets converted into maximum electrical power."
+        },
+        {
+          "id": "exp-09-vA6",
+          "part": "A",
+          "number": 6,
+          "question": "What is the effect of series resistance of solar cell.",
+          "answer": "High internal series resistance (Rs) causes internal voltage drop (IRs) and Joule power dissipation (I 2Rs), flattening the I-V knee and reducing both fill factor and efficiency."
+        },
+        {
+          "id": "exp-09-vA7",
+          "part": "A",
+          "number": 7,
+          "question": "How to improve the efficiency of solar cell.",
+          "answer": "Efficiency is improved by applying anti-reflection coatings, texturing the top surface to trap light, minimizing series resistance with metallic grid fingers, passivating surfaces, and using tandem multi-junction cells."
+        },
+        {
+          "id": "exp-09-vA8",
+          "part": "A",
+          "number": 8,
+          "question": "In a p-n junction solar cell, which layer is very thin? And why?",
+          "answer": "The top illuminated layer (typically the heavily doped n-type emitter) is kept extremely thin (∼ 0.5 μm) so incident photons penetrate directly into the depletion region without surface absorption."
+        },
+        {
+          "id": "exp-09-vA9",
+          "part": "A",
+          "number": 9,
+          "question": "What is photo voltaic effect?",
+          "answer": "The photovoltaic effect is the generation of an electromotive force (voltage) and electric current across a semiconductor p-n junction when illuminated by photons of energy exceeding its bandgap."
+        },
+        {
+          "id": "exp-09-vA10",
+          "part": "A",
+          "number": 10,
+          "question": "What are the differences between photo voltaic effect & photo electric effect?",
+          "answer": "In the photoelectric effect, photons eject free electrons completely out of a metal surface into vacuum, whereas in the photovoltaic effect, excited electron-hole pairs remain inside a semiconductor junction."
+        },
+        {
+          "id": "exp-09-vB11",
+          "part": "B",
+          "number": 11,
+          "question": "Why is a solar cell operated without any external bias battery?",
+          "answer": "A solar cell acts as an active electrical power generator where the internal built-in depletion field separates photogenerated carriers automatically, delivering power to an external load without external bias."
+        },
+        {
+          "id": "exp-09-vB12",
+          "part": "B",
+          "number": 12,
+          "question": "In which quadrant of the diode I-V plane does a solar cell actually operate?",
+          "answer": "A solar cell operates in the fourth quadrant of the standard diode I-V plane (positive voltage, negative reverse photo-current), which is conventionally plotted inverted in the first quadrant."
+        },
+        {
+          "id": "exp-09-vB13",
+          "part": "B",
+          "number": 13,
+          "question": "What is the ideal value of shunt resistance (Rsh) and series resistance (Rs) in a solar cell?",
+          "answer": "For an ideal loss-free solar cell, the internal series resistance should be zero (Rs = 0 Ω) and the parallel shunt resistance should be infinite (Rsh = ∞ Ω)."
+        },
+        {
+          "id": "exp-09-vB14",
+          "part": "B",
+          "number": 14,
+          "question": "How does the short-circuit current (Isc) vary with the distance d of a point light source?",
+          "answer": "Since optical irradiance from a point source obeys the inverse-square law (Ilight ∝ 1/d2), the short-circuit current Isc decreases inversely with the square of source distance."
+        },
+        {
+          "id": "exp-09-vB15",
+          "part": "B",
+          "number": 15,
+          "question": "Why is Silicon (Eg = 1.12 eV) close to the optimal bandgap for terrestrial solar cells?",
+          "answer": "According to the Shockley-Queisser limit, a bandgap between 1.1 eV and 1.4 eV balances photon absorption across the solar spectrum against thermalization losses, maximizing singlejunction solar conversion efficiency."
+        },
+        {
+          "id": "exp-09-vB16",
+          "part": "B",
+          "number": 16,
+          "question": "Why is the top metallic contact of a solar cell made as a finger grid rather than a solid sheet?",
+          "answer": "A solid metal sheet would block incident sunlight from entering the semiconductor, whereas a thin comb-like metallic finger grid collects photogenerated current efficiently while leaving maximum surface exposed."
+        }
+      ],
+      "theorySections": [
+        {
+          "heading": "3.1 The Photovoltaic Effect",
+          "body": "A solar cell is an unbiased, large-area P-N junction diode with a very thin, heavily doped top N-layer (or P-layer) so incident light photons (hν > Eg) penetrate directly into the depletion region. When photons are absorbed near the junction, they excite electrons from the valence band to the conduction band, generating excess electron-hole pairs. The built-in electric field of the depletion region (directed from the N-side to the P-side) immediately sweeps photogenerated electrons into the N-region and holes into the P-region before they can recombine. When the external terminals are open-circuited (I = 0), majority charge accumulation builds up a forward photo-voltage across the junction called the open-circuit voltage (V = Voc). When the external terminals are short-circuited (V = 0), maximum photogenerated current flows through the external wire, called the short-circuit current (I = Isc). This direct conversion of light into electricity is the Photovoltaic Effect."
+        },
+        {
+          "heading": "3.2 Maximum Power Point, Fill Factor, Efficiency, and Series Resistance",
+          "body": "As the load potentiometer RL is varied between short circuit (V = 0, I = Isc) and open circuit (V = Voc, I = 0), the electrical power delivered to the load at any operating point (V, I) is P = V × I. At a specific knee point P (Vm, Im) on the I-V curve, the rectangular area reaches its maximum value, giving the maximum useful power: Pm = VmIm, Ideal Power PL = VocIsc (9.1) • Fill Factor (FF): Measures the “squareness” of the solar cell I-V curve: Fill factor (FF) = Pm PL = VmIm VocIsc • Output Power Density (Poutput) and Efficiency (η): For a solar cell of active surface area A (m2) receiving incident optical irradiance Pinput (W/m2): Poutput = VmIm A (W/m2), η = Poutput Pinput (or × 100%) • Series Resistance (Rs): Using the maximum power points (Vm1, Im1) and (Vm2, Im2) obtained at two illumination distances d1 = 15 cm and d2 = 25 cm: Rs = ∆V ∆I = |Vm1 − Vm2| |Im1 − Im2| Ω"
+        }
+      ],
+      "manualDiscrepancy": {
+        "title": "CBIT Manual Unit Conversion Alert (mV × mA vs mW and W)",
+        "body": "On Page 33 of the CBIT manual, the procedure mentions increasing voltage in steps of 0.2 V (200 mV), while the Table on Page 34 lists Voltage (V) in mV, Current (I) in mA, and Power (P) in mW. Remember: 1 mV × 1 mA = 10⁻³ V × 10⁻³ A = 10⁻⁶ W = 1 μW = 10⁻³ mW! Therefore, to get Power P in mW, divide (V_mV × I_mA) by 1000 (or convert V to Volts first: V_V × I_mA = P_mW). Furthermore, when computing P_output = V_m I_m / A in W/m² to match P_input (W/m²), express V_m I_m in Watts (W = 10⁻³ mW) and A in m² (1 cm² = 10⁻⁴ m²)."
+      },
+      "samplePeriods": [],
+      "sampleResult": "1. Fill factor (FF) = 0.6327 (or 63.27%) (Illustrative Sample Result). 2. Efficiency (η) = 11.72% (or 0.1172) (Illustrative Sample Result). 3. Series resistance (Rs) = 10.75 Ω (Illustrative Sample Result)."
+    },
+    {
+      "id": "exp-10",
+      "number": 10,
+      "title": "Planck’s Constant",
+      "subtitle": "Photoelectric I-V Characteristics of a Vacuum Photocell and Determination of Planck’s Constant (h)",
+      "category": "Quantum Mechanics (Photoelectric)",
+      "manualPage": 37,
+      "status": "planned",
+      "aim": "(i) To draw the I-V characteristics of a given vacuum photocell under white light of different intensities, and (ii) to determine Planck’s constant (h) by measuring the stopping potential for optical filters of different wavelengths.",
+      "apparatus": [
+        {
+          "id": "exp-10-app-1",
+          "name": "Vacuum Photocell in Light-Tight Housing",
+          "purpose": "Contains a photoemissive cathode (low work function alkali metal) and a wire-ring collector anode inside an evacuated glass bulb. Handle carefully and shield from stray room light."
+        },
+        {
+          "id": "exp-10-app-2",
+          "name": "Focusable Lamp House",
+          "purpose": "Projects a well-focused beam onto the photocell window at distances d₁ = 15 cm and d₂ = 20 cm. Do not place the hot lamp closer than 15 cm."
+        },
+        {
+          "id": "exp-10-app-3",
+          "name": "Optical Colour Filters (Blue, Green, Orange)",
+          "purpose": "Transmit narrow wavelength bands prescribed in the CBIT manual: Blue (λ₁ = 4725 Å), Green (λ₂ = 5290 Å), and Orange (λ₃ = 6150 Å)."
+        },
+        {
+          "id": "exp-10-app-4",
+          "name": "Reversible Variable DC Power Supply & Voltmeter",
+          "purpose": "Applies forward accelerating voltage or reverse retarding voltage across the photocell; low-voltage switch allows precise reading of stopping potential V_s."
+        },
+        {
+          "id": "exp-10-app-5",
+          "name": "High-Sensitivity Microammeter (μA)",
+          "purpose": "Detects the small photoelectric current and identifies the exact retarding voltage where current reduces to zero."
+        }
+      ],
+      "parameters": [],
+      "checks": [],
+      "formulas": [
+        {
+          "label": "Einstein’s Photoelectric Equation",
+          "expression": "E = hν = hc / λ = φ₀ + eV_s",
+          "unit": "J",
+          "handbookSection": "Experiment 10, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Two-Wavelength Planck’s Constant",
+          "expression": "h = e (V₂ − V₁) (λ₁ × λ₂) / [c (λ₁ − λ₂)]",
+          "unit": "J·s (λ in m, V in V)",
+          "handbookSection": "Experiment 10, Section 7 (Formulas) & Appendix A"
+        }
+      ],
+      "precautions": [
+        "Safe Lamp Distance (CBIT Manual): Do not place the light source very close (< 15 cm) to the photocell, as thermal heating causes thermionic dark current.",
+        "Delicate Photocell Handling (CBIT Manual): Handle the evacuated glass photocell and optical filters carefully.",
+        "Precise Zero-Current Detection (CBIT Manual): Stopping potential should be read carefully on the low-voltage, high-sensitivity scale at the exact point where current first hits zero.",
+        "Convert Angstroms to Metres: Always convert λ from Å to metres (×10−10 m) before substituting into the SI formula for h."
+      ],
+      "viva": [
+        {
+          "id": "exp-10-vA1",
+          "part": "A",
+          "number": 1,
+          "question": "What is photo electric effect?",
+          "answer": "The photoelectric effect is the instantaneous emission of free electrons (photoelectrons) from a metal surface when illuminated by electromagnetic radiation of frequency higher than its threshold frequency."
+        },
+        {
+          "id": "exp-10-vA2",
+          "part": "A",
+          "number": 2,
+          "question": "What is stopping potential?",
+          "answer": "Stopping potential (Vs) is the minimum negative (retarding) potential applied to the collector anode relative to the photocathode that completely stops the most energetic photoelectrons (eVs = Kmax)."
+        },
+        {
+          "id": "exp-10-vA3",
+          "part": "A",
+          "number": 3,
+          "question": "What is threshold frequency?",
+          "answer": "Threshold frequency (ν0 = ϕ0/h) is the minimum frequency of incident radiation required to just liberate an electron from a metal surface with zero kinetic energy."
+        },
+        {
+          "id": "exp-10-vA4",
+          "part": "A",
+          "number": 4,
+          "question": "What is Einstein’s photo electric equation?",
+          "answer": "Einstein’s photoelectric equation states that photon energy equals the sum of metal work function and maximum photoelectron kinetic energy: hν = ϕ0 + 1 2 mv2 max = ϕ0 + eVs."
+        },
+        {
+          "id": "exp-10-vA5",
+          "part": "A",
+          "number": 5,
+          "question": "What is work function?",
+          "answer": "Work function (ϕ0) is the minimum energy required by an electron at the Fermi level to overcome surface barrier forces and escape completely out of the metal."
+        },
+        {
+          "id": "exp-10-vA6",
+          "part": "A",
+          "number": 6,
+          "question": "What is photo diode?",
+          "answer": "A photodiode is a p-n junction semiconductor device operated in reverse bias whose reverse current increases linearly with incident light intensity due to photogenerated electron-hole pairs."
+        },
+        {
+          "id": "exp-10-vA7",
+          "part": "A",
+          "number": 7,
+          "question": "How does photo current vary?",
+          "answer": "Above threshold frequency, saturation photocurrent varies directly and linearly with the intensity of incident light because higher intensity delivers more photons per second to eject more photoelectrons."
+        },
+        {
+          "id": "exp-10-vA8",
+          "part": "A",
+          "number": 8,
+          "question": "What is Planck’s constant?",
+          "answer": "Planck’s constant (h = 6.626 × 10−34 J · s) is the fundamental universal quantum of electromagnetic action that relates the energy of a photon to its frequency (E = hν)."
+        },
+        {
+          "id": "exp-10-vA9",
+          "part": "A",
+          "number": 9,
+          "question": "What is the difference between photo diode (LED) and solar cell?",
+          "answer": "An LED is forward biased to convert electrical energy into emitted light, whereas a solar cell is an unbiased large-area junction that converts incident light into electrical power."
+        },
+        {
+          "id": "exp-10-vB10",
+          "part": "B",
+          "number": 10,
+          "question": "Why does stopping potential depend on frequency (colour) but not on light intensity?",
+          "answer": "Each photoelectron absorbs a single photon (E = hν); increasing light intensity increases photon count (raising current) but leaves individual photon energy and maximum electron kinetic energy unchanged."
+        },
+        {
+          "id": "exp-10-vB11",
+          "part": "B",
+          "number": 11,
+          "question": "Why could classical wave theory of light not explain the photoelectric effect?",
+          "answer": "Classical wave theory predicted that electron kinetic energy should grow with wave intensity and require a time delay, contradicting the observed threshold frequency and instantaneous emission."
+        },
+        {
+          "id": "exp-10-vB12",
+          "part": "B",
+          "number": 12,
+          "question": "Which filter gives the highest stopping potential: Blue (4725 Å), Green (5290 Å), or Orange (6150 Å)?",
+          "answer": "The Blue filter (4725 Å) gives the highest stopping potential because it has the shortest wavelength and highest photon energy (E = hc/λ), imparting maximum kinetic energy to photoelectrons."
+        },
+        {
+          "id": "exp-10-vB13",
+          "part": "B",
+          "number": 13,
+          "question": "Why are alkali metals like Cesium or Potassium used to coat the photocathode?",
+          "answer": "Alkali metals possess very low work functions (≈ 1.9 eV to 2.3 eV), allowing visible light photons to easily exceed the threshold frequency and emit abundant photoelectrons."
+        },
+        {
+          "id": "exp-10-vB14",
+          "part": "B",
+          "number": 14,
+          "question": "Distinguish between photon energy (hc/λ) and stopping energy (eVs).",
+          "answer": "Photon energy (hc/λ) is the total quantum energy carried by an incident light photon, whereas stopping energy (eVs = hc/λ − ϕ0) is the maximum kinetic energy retained after escaping."
+        },
+        {
+          "id": "exp-10-vB15",
+          "part": "B",
+          "number": 15,
+          "question": "What is the physical significance of the X-intercept and Y-intercept of the Vs versus ν graph?",
+          "answer": "The X-intercept gives the threshold frequency ν0 of the photocathode metal, while the negative Y-intercept equals −ϕ0/e, representing the metal’s work function in volts."
+        }
+      ],
+      "theorySections": [
+        {
+          "heading": "3.1 Einstein’s Photoelectric Equation and Stopping Potential",
+          "body": "When monochromatic light of frequency ν = c/λ falls on a photoemissive metal cathode of work function ϕ0 = hν0, each incident photon transfers its entire energy quantum E = hν = hc λ to a single bound electron. Part of this energy (ϕ0) liberates the electron from the metal surface, and the remainder appears as the maximum kinetic energy Kmax of the emitted photoelectron (NIST Fundamental Physical Constants): hν = hc λ = ϕ0 + Kmax (10.1) When the collector anode is made negative (reverse bias) relative to the cathode, photoelectrons are repelled. At a specific retarding voltage called the stopping potential (Vs), even the fastest photoelectrons (Kmax = eVs) are halted just before reaching the anode, reducing the photocurrent I to zero. For two optical filters of wavelengths λ1 and λ2 producing stopping potentials V1 and V2 on the same photocathode, subtracting their Einstein equations cancels the work function ϕ0: e(V1 − V2) = hc ( 1 λ1 − 1 λ2 ) = hc ( λ2 − λ1 λ1λ2 ) =⇒ h = e|V2 − V1|λ1λ2 c|λ1 − λ2| Joule · sec (10.2)"
+        }
+      ],
+      "manualDiscrepancy": {
+        "title": "CBIT Manual Formula Clarifications (Work Function & Sign Convention)",
+        "body": "On Page 37 of the CBIT manual, the intermediate lines write hc/λ₁ = eV₁ and hc/λ₂ = eV₂ before subtracting them, and then write h = e(V₂ − V₁)(λ₁ × λ₂) / [c(λ₁ − λ₂)]. Note two physical clarifications: (1) Individually, hc/λ₁ = eV₁ + φ₀ (photon energy equals stopping energy plus work function φ₀). Only in the difference e(V₁ − V₂) does φ₀ cancel out! (2) Since a shorter wavelength (λ₁ < λ₂, e.g., Blue 4725 Å < Green 5290 Å) has higher photon energy, its stopping potential magnitude is larger (|V₁| > |V₂|). If positive magnitudes are substituted into e(V₂ − V₁)λ₁λ₂ / [c(λ₁ − λ₂)], both numerator and denominator are negative, so their negatives cancel out and give a positive h! Always ensure h > 0."
+      },
+      "samplePeriods": [],
+      "sampleResult": "1. Stopping potential using white light source = 0.52 V (Illustrative Sample Result). 2. The Planck’s constant is found to be 6.642 × 10−34 J · s (CODATA standard value: 6.626×10−34 J · s). 3. Inference from the graph: Saturation photocurrent increases with light intensity (Isat,1 > Isat,2 for d1 < d2), whereas the stopping potential (V0 = −0.52 V) remains completely independent of light intensity and depends only on wavelength/frequency."
+    },
+    {
+      "id": "exp-11",
+      "number": 11,
+      "title": "Hall Effect",
+      "subtitle": "Determination of Hall Coefficient (RH ), Carrier Concentration (n), and Carrier Mobility (μ)",
+      "category": "Solid State Carrier Transport",
+      "manualPage": 41,
+      "status": "planned",
+      "aim": "To determine the Hall coefficient (Hall Constant, RH ), carrier concentration (n), and mobility of charge carriers (μ) of a given semiconducting material (Germanium crystal).",
+      "apparatus": [
+        {
+          "id": "exp-11-app-1",
+          "name": "Hall Probe (Ge Semiconductor Crystal)",
+          "purpose": "Thin rectangular Germanium wafer of thickness d (≈ 0.05 cm) fitted with four ohmic contacts: two lengthwise contacts for current I_x and two widthwise contacts for Hall voltage V_H. Handle gently; keep perpendicular to B_Z."
+        },
+        {
+          "id": "exp-11-app-2",
+          "name": "Electromagnet & Variable Constant-Current Supply",
+          "purpose": "Generates a uniform transverse magnetic field B_Z (in Gauss) across the air gap between its pole pieces. Do not pass high current through the coils for extended periods."
+        },
+        {
+          "id": "exp-11-app-3",
+          "name": "Hall Effect Digital Control Unit (I_x Source & V_H Millivoltmeter)",
+          "purpose": "Supplies constant current I_x (mA) along the X-axis of the crystal and measures transverse Hall voltage V_H (mV) across the Y-axis when toggled to the voltage side."
+        },
+        {
+          "id": "exp-11-app-4",
+          "name": "Digital Gaussmeter (or Field Calibration Table)",
+          "purpose": "Measures the magnetic flux density B_Z (Gauss) between the electromagnet pole pieces."
+        }
+      ],
+      "parameters": [],
+      "checks": [],
+      "formulas": [
+        {
+          "label": "Zero-Field Offset Correction",
+          "expression": "V_H = V₁ − V₀",
+          "unit": "mV",
+          "handbookSection": "Experiment 11, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Slope of (V_H vs I_x)",
+          "expression": "Slope = (V_H2 − V_H1) / (I_x2 − I_x1)",
+          "unit": "mV/mA = V/A = Ω",
+          "handbookSection": "Experiment 11, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Hall Coefficient (R_H)",
+          "expression": "R_H = (Slope × d / B_Z) × 10⁸",
+          "unit": "cm³/C (1 cm³/C = 10⁻⁶ m³/C)",
+          "handbookSection": "Experiment 11, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Carrier Concentration (n)",
+          "expression": "n = 1 / (e R_H)",
+          "unit": "cm⁻³",
+          "handbookSection": "Experiment 11, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Carrier Mobility (μ)",
+          "expression": "μ = σ R_H",
+          "unit": "cm²/(V·s) (σ = 0.1 Ω⁻¹cm⁻¹)",
+          "handbookSection": "Experiment 11, Section 7 (Formulas) & Appendix A"
+        }
+      ],
+      "precautions": [
+        "Perpendicular Sample Orientation (CBIT Manual): Keep the Hall probe semiconductor wafer strictly perpendicular to the magnetic field lines between the pole pieces.",
+        "Zero Knobs Before Power-On (CBIT Manual): Before switching on the Hall effect setup, see that all current knobs are set to read zero.",
+        "Fragile Crystal Handling (CBIT Manual): The Germanium Hall probe wafer is thin and brittle and must be handled very carefully.",
+        "Avoid Electromagnet Overheating (CBIT Manual): Do not send high currents through the electromagnet coils for prolonged periods."
+      ],
+      "viva": [
+        {
+          "id": "exp-11-vA1",
+          "part": "A",
+          "number": 1,
+          "question": "What is Hall effect?",
+          "answer": "When a magnetic field is applied perpendicular to a current-carrying conductor or semiconductor, a transverse voltage develops perpendicular to both current and magnetic field; this phenomenon is Hall effect."
+        },
+        {
+          "id": "exp-11-vA2",
+          "part": "A",
+          "number": 2,
+          "question": "What is Hall coefficient (RH )?",
+          "answer": "The Hall coefficient is defined as the transverse Hall electric field developed per unit longitudinal current density per unit transverse magnetic field: RH = EH JBZ = ±1 ne ."
+        },
+        {
+          "id": "exp-11-vA3",
+          "part": "A",
+          "number": 3,
+          "question": "What are the uses of Hall effect?",
+          "answer": "Hall effect is used to determine whether a semiconductor is n-type or p-type, calculate carrier concentration and mobility, measure magnetic flux density, and build contactless Hall-effect sensors."
+        },
+        {
+          "id": "exp-11-vA4",
+          "part": "A",
+          "number": 4,
+          "question": "What is mobility? What is the relation between mobility and Hall coefficient?",
+          "answer": "Mobility (μ) is the magnitude of charge carrier drift velocity per unit applied electric field (μ = vd/E). It relates to Hall coefficient via μ = σ|RH |."
+        },
+        {
+          "id": "exp-11-vA5",
+          "part": "A",
+          "number": 5,
+          "question": "What is current density?",
+          "answer": "Current density (J = I/A = nevd) is a vector quantity defined as the electric current flowing perpendicularly through a unit cross-sectional area of a conductor."
+        },
+        {
+          "id": "exp-11-vA6",
+          "part": "A",
+          "number": 6,
+          "question": "What is Lorentz force?",
+          "answer": "Lorentz force is the total electromagnetic force experienced by a charge q moving with velocity ⃗v in electric and magnetic fields, given by ⃗F = q( ⃗E + ⃗v × ⃗B)."
+        },
+        {
+          "id": "exp-11-vA7",
+          "part": "A",
+          "number": 7,
+          "question": "What is Hall voltage? How is it developed?",
+          "answer": "Hall voltage (VH ) is the transverse potential difference across opposite faces of a currentcarrying specimen in a magnetic field, developed by Lorentz-force deflection and surface accumulation of charges."
+        },
+        {
+          "id": "exp-11-vA8",
+          "part": "A",
+          "number": 8,
+          "question": "What are units of Hall coefficient?",
+          "answer": "The SI unit of Hall coefficient is cubic metre per coulomb (m3/C or Ω · m/Tesla), and the practical CGS unit used in laboratory manuals is cm3/C."
+        },
+        {
+          "id": "exp-11-vA9",
+          "part": "A",
+          "number": 9,
+          "question": "Where does the excess negative charge accumulate when current flows along X-direction?",
+          "answer": "When conventional current flows along +X (electrons drifting along −X) and magnetic field acts along +Z, the Lorentz force deflects both electrons and holes toward the −Y face."
+        },
+        {
+          "id": "exp-11-vA10",
+          "part": "A",
+          "number": 10,
+          "question": "Can Hall effect be used for only semiconductors, only conductors, or both?",
+          "answer": "Hall effect occurs in both conductors and semiconductors, but the Hall voltage is thousands of times larger and easier to measure in semiconductors because their carrier concentration is much smaller."
+        },
+        {
+          "id": "exp-11-vB11",
+          "part": "B",
+          "number": 11,
+          "question": "How does the sign of the Hall coefficient distinguish an n-type semiconductor from a p-type semiconductor?",
+          "answer": "Because opposite carriers drifting in opposite directions deflect toward the same surface, the Hall voltage and Hall coefficient RH are negative for n-type and positive for p-type semiconductors."
+        },
+        {
+          "id": "exp-11-vB12",
+          "part": "B",
+          "number": 12,
+          "question": "Why does a small zero-field voltage (V0) appear even when the magnetic field is zero?",
+          "answer": "The two transverse Hall voltage contacts on the semiconductor wafer are never aligned on the exact same equipotential line, producing a small longitudinal ohmic voltage drop (V0) when current flows."
+        },
+        {
+          "id": "exp-11-vB13",
+          "part": "B",
+          "number": 13,
+          "question": "Why is the Hall voltage inversely proportional to the thickness (d) of the semiconductor slab?",
+          "answer": "For a constant current Ix, reducing wafer thickness d concentrates current density and increases carrier drift velocity, making Hall voltage inversely proportional to thickness (VH = RH IxBZ d )."
+        },
+        {
+          "id": "exp-11-vB14",
+          "part": "B",
+          "number": 14,
+          "question": "Why is the Hall coefficient sometimes multiplied by a scattering factor 3π/8 ≈ 1.18 in advanced theory?",
+          "answer": "Because charge carriers in a non-degenerate semiconductor have a Maxwell-Boltzmann thermal velocity distribution rather than identical drift speeds, lattice phonon scattering introduces the statistical correction factor RH = − 3π 8ne ."
+        },
+        {
+          "id": "exp-11-vB15",
+          "part": "B",
+          "number": 15,
+          "question": "What happens to the Hall voltage if the direction of the magnetic field BZ is reversed?",
+          "answer": "Reversing the magnetic field reverses the direction of the magnetic Lorentz force ⃗FL = q(⃗vd × ⃗BZ ), causing the polarity of the true Hall voltage VH to invert."
+        },
+        {
+          "id": "exp-11-vB16",
+          "part": "B",
+          "number": 16,
+          "question": "What is the Hall angle (θH )?",
+          "answer": "The Hall angle is the angle through which the net electric field vector inside the specimen tilts away from the longitudinal X-axis, given by tan θH = EH Ex = μBZ ."
+        }
+      ],
+      "theorySections": [
+        {
+          "heading": "3.1 The Hall Effect, Lorentz Force, and Hall Electric Field",
+          "body": "When a rectangular semiconductor specimen carrying a steady current Ix along the positive X-axis is placed in a uniform transverse magnetic field BZ directed along the Z-axis, the moving charge carriers experience a magnetic Lorentz force ⃗FL = q(⃗vd × ⃗BZ ) along the Y-axis, perpendicular to both the current and the magnetic field (Amrita Virtual Labs – Hall Effect). For an N-type semiconductor, majority electrons (charge q = −e) drift with velocity vd in the negative X-direction, so the Lorentz force deflects them toward one transverse Y-face, while the opposite Y-face acquires a net positive charge. This transverse charge accumulation establishes an internal electrostatic Hall electric field EH along the Y-axis that opposes further lateral deflection. At steady state, the electrostatic Hall force exactly balances the magnetic Lorentz force: eEH = e(vdBZ ) =⇒ EH = vdBZ (11.1) Since the longitudinal current density is J = −nevd, dividing EH by J gives: EH J = −BZ ne =⇒ RH = EH J BZ = −1 ne (11.2) where RH is the Hall Coefficient (negative for n-type electrons, positive for p-type holes). For a specimen of width w and thickness d (cross-sectional area A = wd), the Hall electric field is EH = VH w and current density is J = Ix wd . Substituting these into RH = EH JBZ eliminates the width w: RH = (VH /w) (Ix/wd)BZ = VH d BZ Ix = ( VH Ix ) d BZ = (Slope) d BZ (11.3)"
+        },
+        {
+          "heading": "3.2 Carrier Concentration (n), Mobility (μ), and Zero-Offset Correction (V0)",
+          "body": "Once the magnitude of the Hall coefficient RH is determined in cm3/C, the carrier concentration n and carrier mobility μ (given specimen conductivity σ = neμ = 0.1 Ω−1cm−1 for the Ge crystal) are obtained from: n = 1 eRH (cm−3), μ = σ ne = σRH (cm2V−1sec−1) (11.4) Zero-Voltage Correction (V0): Because the two widthwise voltage contacts on a real semiconductor wafer are never perfectly on the same equipotential line, a small offset voltage V0 appears on the millivoltmeter even when BZ = 0 Gauss. When the magnetic field BZ is applied, the observed voltage is V1 = VH + V0. Therefore, the true corrected Hall voltage is VH = V1 − V0."
+        }
+      ],
+      "manualDiscrepancy": {
+        "title": "CBIT Manual Discrepancy & Unit Conversion Explanation",
+        "body": "Two vital clarifications on Pages 41–43 of the CBIT manual: (1) Formula vs Graph Consistency: On Page 41, the text mentions a graph between V_H and B_Z with slope [V_H/B_Z], followed by the misprinted formula R_H = (Slope) d/B_Z (which would divide by B_Z twice if Slope = V_H/B_Z). However, on Pages 42–43 (Observation Table, Graph, and Results), the manual actually keeps B_Z (in Gauss) constant, varies specimen current I_x (in mA), and plots V_H (in mV) on the Y-axis vs I_x (in mA) on the X-axis! Thus Slope = ΔV_H/ΔI_x (in mV/mA = V/A), making R_H = (Slope × d)/B_Z on Page 43 100% mathematically exact! (2) Why Page 43 Multiplies by 10⁸: Since 1 Gauss = 10⁻⁴ T = 10⁻⁸ V·s/cm², 1 (V·cm)/(A·Gauss) = 10⁸ cm³/C."
+      },
+      "samplePeriods": [],
+      "sampleResult": "0 1 2 3 4 5 Hall Specimen Current Ix (mA) 0 10 20 30 40 50 Corrected Hall Voltage VH (mV) A (1.0 mA, 9.5 mV) B (4.0 mA, 38.0 mV) Slope = 38.0 9.5 4.0 1.0 = 9.50 V/A RH = 9.50 × 0.05 1500 × 108 = 3.167 × 104 cm3/C n = 1 eRH = 1.972 × 1014 cm 3 = RH = 0.1 × 3.167 × 104 = 3167 cm2V 1s 1 Experiment 11: Hall Voltage (VH) vs Specimen Current (Ix) at BZ = 1500 Gauss Corrected Hall Voltage VH = V1 V0 Best-Fit Straight Line (Slope = 9.50 mV/mA = 9.50 V/A) Figure 11.2: Linear plot of corrected Hall voltage VH (mV) versus specimen Hall current Ix (mA) at constant magnetic field BZ = 1500 Gauss. 1. Hall Coefficient RH = 3.167 × 10−4 V·cm A·Gauss = 3.167 × 104 cm3 C (Illustrative Sample Result). 2. Carrier concentration n = 1.971 × 1014 1 cm3 (Illustrative Sample Result). 3. Mobility (μ) = 3167 cm2 V·sec (Illustrative Sample Result)."
+    },
+    {
+      "id": "exp-12",
+      "number": 12,
+      "title": "LED Characteristics",
+      "subtitle": "Forward-Bias I-V Characteristics of Red, Green, and Blue Light Emitting Diodes and Threshold Voltage Determi-",
+      "category": "Optoelectronics (Radiative Recombination)",
+      "manualPage": 46,
+      "status": "planned",
+      "aim": "To plot the current-voltage (I-V ) characteristics of Light Emitting Diodes (Blue, Green, and Red LEDs) and determine their threshold (knee) voltages (VThreshold).",
+      "apparatus": [
+        {
+          "id": "exp-12-app-1",
+          "name": "Light Emitting Diodes (Blue, Green, Red LEDs)",
+          "purpose": "Direct-bandgap III-V semiconductor p-n junction diodes that emit monochromatic light under forward bias. Long lead is Anode (+), short lead / flat rim is Cathode (−)."
+        },
+        {
+          "id": "exp-12-app-2",
+          "name": "Regulated DC Power Supply (0–5 V)",
+          "purpose": "Supplies smooth variable DC voltage across the LED branch."
+        },
+        {
+          "id": "exp-12-app-3",
+          "name": "Series Current-Limiting Resistor (R)",
+          "purpose": "Limits maximum forward current below 25–30 mA so the LED junction does not burn out."
+        },
+        {
+          "id": "exp-12-app-4",
+          "name": "DC Voltmeter (V) & Milliammeter (mA)",
+          "purpose": "Voltmeter in parallel measures LED voltage V_F (Volts); milliammeter in series measures LED current I_F (mA)."
+        }
+      ],
+      "parameters": [],
+      "checks": [],
+      "formulas": [
+        {
+          "label": "Threshold Voltage & Wavelength",
+          "expression": "V_Threshold = hc / (eλ)",
+          "unit": "V",
+          "handbookSection": "Experiment 12, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Bandgap & Emitted Wavelength",
+          "expression": "E_g ≈ e V_Threshold (eV), λ (Å) = 12400 / V_Threshold",
+          "unit": "eV, Å",
+          "handbookSection": "Experiment 12, Section 7 (Formulas) & Appendix A"
+        }
+      ],
+      "precautions": [
+        "Always Include the Series Limiting Resistor (R): Never connect an LED directly across a voltage supply without a series current-limiting resistor, or the exponential current surge above VThreshold will destroy the LED immediately.",
+        "Do Not Exceed Reverse Breakdown Voltage (∼ 5 V): Most commercial LEDs have a low peak inverse voltage rating around 5 V; keep reverse voltage below 4 V.",
+        "Identify Anode and Cathode Correctly: The longer lead (or smaller internal anvil electrode) is the positive Anode (A), and the shorter lead next to the flat casing rim is the negative Cathode (K)."
+      ],
+      "viva": [
+        {
+          "id": "exp-12-vA1",
+          "part": "A",
+          "number": 1,
+          "question": "What is LED?",
+          "answer": "A Light Emitting Diode (LED) is a heavily doped direct-bandgap p-n junction semiconductor device that emits spontaneous monochromatic light via electroluminescence when operated under forward bias."
+        },
+        {
+          "id": "exp-12-vA2",
+          "part": "A",
+          "number": 2,
+          "question": "How does a diode emit light?",
+          "answer": "Under forward bias, electrons injected from the n-region recombine directly with holes in the p-region across the band gap, releasing the energy difference as light photons (hν = Eg)."
+        },
+        {
+          "id": "exp-12-vA3",
+          "part": "A",
+          "number": 3,
+          "question": "What is a diode?",
+          "answer": "A diode is a two-terminal electronic component containing a p-n junction (anode and cathode) that conducts electric current easily in forward bias and blocks current in reverse bias."
+        },
+        {
+          "id": "exp-12-vA4",
+          "part": "A",
+          "number": 4,
+          "question": "Explain the phenomenon of electron-hole recombination.",
+          "answer": "Electron-hole recombination occurs when a mobile conduction-band electron drops into a vacant valence-band hole, neutralizing both charge carriers and releasing the band-gap energy as photons or lattice phonons."
+        },
+        {
+          "id": "exp-12-vB5",
+          "part": "B",
+          "number": 5,
+          "question": "Why are Silicon and Germanium diodes not used to manufacture LEDs?",
+          "answer": "Silicon and Germanium are indirect-bandgap semiconductors where electron-hole recombination requires momentum-conserving lattice phonons, releasing energy almost entirely as nonradiative heat rather than visible light photons."
+        },
+        {
+          "id": "exp-12-vB6",
+          "part": "B",
+          "number": 6,
+          "question": "Which compound semiconductor materials are used for Red, Green, and Blue LEDs?",
+          "answer": "Gallium Arsenide Phosphide (GaAsP) is used for Red and Amber LEDs, Gallium Phosphide (GaP) for Green LEDs, and Indium Gallium Nitride (InGaN) for high-brightness Blue LEDs."
+        },
+        {
+          "id": "exp-12-vB7",
+          "part": "B",
+          "number": 7,
+          "question": "Why does a Blue LED have a higher threshold voltage than a Red LED?",
+          "answer": "Blue light has a shorter wavelength and higher photon energy (≈ 2.68 eV) than red light (≈ 1.80 eV), requiring a wider-bandgap semiconductor and higher forward barrier voltage."
+        },
+        {
+          "id": "exp-12-vB8",
+          "part": "B",
+          "number": 8,
+          "question": "How can Planck’s constant h be estimated from the LED threshold voltages?",
+          "answer": "Since eVThreshold = hc λ , plotting threshold voltage VThreshold against inverse wavelength 1/λ for Red, Green, and Blue LEDs gives a straight line of slope hc/e."
+        },
+        {
+          "id": "exp-12-vB9",
+          "part": "B",
+          "number": 9,
+          "question": "Why does an LED not emit any light when connected in reverse bias?",
+          "answer": "In reverse bias, majority electrons and holes are pulled away from the depletion region toward the terminals, preventing carrier injection and radiative electron-hole recombination across the junction."
+        },
+        {
+          "id": "exp-12-vB10",
+          "part": "B",
+          "number": 10,
+          "question": "How is white light produced using semiconductor LEDs in modern lighting?",
+          "answer": "White LEDs are produced either by mixing discrete Red, Green, and Blue LED chips or by coating a Blue InGaN LED chip with yellow Cerium-doped YAG phosphor."
+        }
+      ],
+      "theorySections": [
+        {
+          "heading": "3.1 Electroluminescence and Direct-Bandgap Radiative Recombination",
+          "body": "A Light Emitting Diode (LED) is a heavily doped p-n junction diode fabricated from a direct-bandgap compound semiconductor such as Gallium Arsenide Phosphide (GaAs1−xPx for Red/Orange/Yellow), Gallium Phosphide (GaP for Green), or Indium Gallium Nitride (InGaN for Blue). In a direct-bandgap semiconductor, the minimum of the conduction band and the maximum of the valence band occur at the exact same crystal momentum (⃗k = 0), so electrons and holes can recombine directly by emitting a light photon without requiring a lattice phonon. When the LED is forward biased (anode connected to +, cathode connected to −) beyond its threshold (knee) voltage VThreshold, electrons injected from the N-region into the active junction recombine radiatively with holes injected from the P-region. Each recombination event releases an energy quantum Eg ≈ eVThreshold in the form of an emitted photon of energy E = hν = hc λ . Equating electrical injection energy eVThreshold to photon energy hc λ yields the CBIT manual formula: eVThreshold = hc λ =⇒ VThreshold = hc eλ (12.1) Because shorter wavelengths carry higher photon energy (λBlue < λGreen < λRed), the threshold voltage increases from Red (≈ 1.80 V) to Green (≈ 2.10 V) to Blue (≈ 2.68 V). Under reverse bias, majority carriers are pulled away from the junction, no recombination occurs, and no light is emitted."
+        }
+      ],
+      "manualDiscrepancy": null,
+      "samplePeriods": [],
+      "sampleResult": "Color of LED Threshold Voltage VThreshold (V) Calculated Wavelength λ = hc eVThreshold (Å) Blue 2.68 V 4629 Å Green 2.10 V 5908 Å Red 1.80 V 6893 Å Thus, the I-V characteristics of the LEDs were studied (Illustrative Sample Result)."
+    },
+    {
+      "id": "exp-13",
+      "number": 13,
+      "title": "Single Slit Diffraction",
+      "subtitle": "Determination of the Slit Width (e) of a Narrow Single Slit by Fraunhofer Diffraction Using Sodium Light",
+      "category": "Wave Optics (Fraunhofer Diffraction)",
+      "manualPage": 50,
+      "status": "planned",
+      "aim": "To determine the slit width (e) of a given single slit by the Fraunhofer diffraction method using monochromatic sodium light (λ = 5893 Å).",
+      "apparatus": [
+        {
+          "id": "exp-13-app-1",
+          "name": "Monochromatic Light Source (Sodium Vapour Lamp)",
+          "purpose": "Emits yellow monochromatic light of mean wavelength λ = 5893 Å (5.893 × 10⁻⁵ cm)."
+        },
+        {
+          "id": "exp-13-app-2",
+          "name": "Adjustable Single Slit",
+          "purpose": "Precision micrometer-controlled vertical aperture of narrow width e (≈ 0.015 cm) mounted on the spectrometer prism table. Adjust width gently so at least three diffraction orders are visible."
+        },
+        {
+          "id": "exp-13-app-3",
+          "name": "Spectrometer (LC = 1')",
+          "purpose": "Collimates incident sodium light into a plane wavefront and measures the angular positions (L and R) of secondary dark fringes on either side of the central maximum."
+        },
+        {
+          "id": "exp-13-app-4",
+          "name": "Spirit Level, Magnifying Lens & Travelling Microscope / Micrometer",
+          "purpose": "Spirit level levels the spectrometer; travelling microscope / micrometer measures the physical slit width e directly in Step 7 for comparison."
+        }
+      ],
+      "parameters": [],
+      "checks": [],
+      "formulas": [
+        {
+          "label": "nth Dark Minimum Condition",
+          "expression": "e sin θ_n = nλ  (n = 1, 2, 3, …)",
+          "unit": "cm",
+          "handbookSection": "Experiment 13, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Double Angle & Half-Angle",
+          "expression": "2θ_n = |L_n − R_n|, θ_n = 2θ_n / 2",
+          "unit": "deg, min",
+          "handbookSection": "Experiment 13, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Slit Width (e)",
+          "expression": "e = nλ / sin θ_n",
+          "unit": "cm (λ = 5.893 × 10⁻⁵ cm)",
+          "handbookSection": "Experiment 13, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Sodium Wavelength Verification",
+          "expression": "λ = (e sin θ_n / n) × 10⁸",
+          "unit": "Å",
+          "handbookSection": "Experiment 13, Section 7 (Formulas) & Appendix A"
+        }
+      ],
+      "precautions": [
+        "Careful Preliminary Spectrometer Adjustments (CBIT Manual): Ensure the collimator and telescope are properly focused for parallel rays so true Fraunhofer diffraction occurs.",
+        "Avoid Backlash Error (CBIT Manual): Rotate the telescope fine tangential screw in one single direction while sweeping across all dark fringes from left to right.",
+        "Observe at Least Three Orders (CBIT Manual): Adjust the width of the single slit slightly until at least three dark orders are clearly visible in the field of view.",
+        "Center on the Dark Fringe (CBIT Manual): Always set the vertical cross-wire at the exact center of each dark minimum (where intensity is zero), never on the secondary bright maxima!"
+      ],
+      "viva": [
+        {
+          "id": "exp-13-vA1",
+          "part": "A",
+          "number": 1,
+          "question": "What is diffraction of light?",
+          "answer": "Diffraction of light is the phenomenon of bending and spreading of light waves around the sharp edges of an obstacle or through a narrow aperture into the geometrical shadow."
+        },
+        {
+          "id": "exp-13-vA2",
+          "part": "A",
+          "number": 2,
+          "question": "What is the difference between interference and diffraction of light.",
+          "answer": "Interference results from the superposition of two separate coherent wavefronts producing equally spaced fringes, whereas diffraction arises from secondary wavelets of the same wavefront producing a dominant central maximum."
+        },
+        {
+          "id": "exp-13-vA3",
+          "part": "A",
+          "number": 3,
+          "question": "Mention a few differences between Fresnel & Fraunhofer diffractions.",
+          "answer": "In Fresnel diffraction, the source and screen are at finite distances with spherical/cylindrical wavefronts and no lenses; in Fraunhofer diffraction, parallel plane wavefronts are focused using converging lenses."
+        },
+        {
+          "id": "exp-13-vA4",
+          "part": "A",
+          "number": 4,
+          "question": "What is wavefront?",
+          "answer": "A wavefront is the continuous locus of all medium particles or points in space that are vibrating in the exact same phase of oscillation at a given instant."
+        },
+        {
+          "id": "exp-13-vA5",
+          "part": "A",
+          "number": 5,
+          "question": "Which phenomenon proves the wave nature of light.",
+          "answer": "Interference, diffraction, and polarization of light conclusively prove the transverse electromagnetic wave nature of light, as they require wave superposition and phase relationships to occur."
+        },
+        {
+          "id": "exp-13-vA6",
+          "part": "A",
+          "number": 6,
+          "question": "Which phenomenon proves the particle nature of light.",
+          "answer": "The photoelectric effect, Compton scattering, and blackbody radiation spectrum prove the quantum particle (photon) nature of light, where electromagnetic energy is absorbed or emitted in discrete quanta hν."
+        },
+        {
+          "id": "exp-13-vA7",
+          "part": "A",
+          "number": 7,
+          "question": "What are the main parts of a spectrometer, adjustments of them.",
+          "answer": "The three main parts are the collimator, prism table, and telescope. Adjustments include levelling the prism table, focusing the telescope for parallel rays, and adjusting the collimator slit."
+        },
+        {
+          "id": "exp-13-vA8",
+          "part": "A",
+          "number": 8,
+          "question": "What is the least count of spectrometer?",
+          "answer": "The least count of a standard laboratory spectrometer is one minute of arc (1′), calculated by dividing one main scale division (30′) by thirty vernier scale divisions."
+        },
+        {
+          "id": "exp-13-vB9",
+          "part": "B",
+          "number": 9,
+          "question": "Why is the central maximum in single-slit diffraction twice as wide as any secondary maximum?",
+          "answer": "The central maximum extends between the two first-order minima on both sides (θ = −λ/e to +λ/e, angular width 2λ/e), whereas each secondary maximum spans only λ/e."
+        },
+        {
+          "id": "exp-13-vB10",
+          "part": "B",
+          "number": 10,
+          "question": "What happens to the single-slit diffraction pattern if the slit is made narrower?",
+          "answer": "Since sin θn = nλ/e is inversely proportional to slit width e, narrowing the slit causes the diffraction fringes to spread wider apart while reducing overall brightness."
+        },
+        {
+          "id": "exp-13-vB11",
+          "part": "B",
+          "number": 11,
+          "question": "Why do we measure the positions of dark minima instead of secondary bright maxima?",
+          "answer": "Dark minima are sharp, narrow zero-intensity lines that follow the exact formula e sin θn = nλ, whereas secondary bright maxima are broad, dim, and shifted slightly from midpoints."
+        },
+        {
+          "id": "exp-13-vB12",
+          "part": "B",
+          "number": 12,
+          "question": "State Huygens’ principle of secondary wavelets.",
+          "answer": "Huygens’ principle states that every point on a primary wavefront acts as a centre of disturbance emitting spherical secondary wavelets, and their forward envelope gives the new wavefront."
+        },
+        {
+          "id": "exp-13-vB13",
+          "part": "B",
+          "number": 13,
+          "question": "Why is diffraction of sound waves noticed easily in daily life whereas light diffraction is not?",
+          "answer": "Audible sound wavelengths (0.1 m to 1 m) match everyday doorways and obstacles, whereas visible light wavelengths (∼ 5 × 10−7 m) are tiny compared to ordinary objects."
+        },
+        {
+          "id": "exp-13-vB14",
+          "part": "B",
+          "number": 14,
+          "question": "What are the relative intensities of the first and second secondary maxima compared to the central maximum?",
+          "answer": "Evaluating I/I0 = (sin β/β)2 at β ≈ 3π/2 and 5π/2 gives 4 9π2 ≈ 1 22.2 (4.5%) for the first and 4 25π2 ≈ 1 61.7 (1.6%) for the second maximum."
+        }
+      ],
+      "theorySections": [
+        {
+          "heading": "3.1 Fraunhofer Diffraction at a Single Narrow Slit",
+          "body": "When a plane wavefront of monochromatic light of wavelength λ passes through a narrow vertical slit of width e comparable to λ, the light bends into the geometrical shadow region. According to the HuygensFresnel principle, every point across the slit aperture acts as a source of coherent secondary spherical wavelets. When these parallel diffracted rays are brought to focus by the spectrometer telescope objective at diffraction angle θ, the resultant intensity distribution is given by: I(θ) = I0 ( sin β β )2 , where β = πe sin θ λ (13.1) • Central Principal Maximum (θ = 0°): All secondary wavelets travel normal to the slit with zero optical path difference and reinforce constructively, producing an intense central bright band (limβ→0 sin β β = 1 =⇒ I = I0). • Secondary Dark Minima (I = 0): Intensity vanishes whenever sin β = 0 with β ̸= 0, i.e., β = ±nπ (n = 1, 2, 3, . . . ). Physically, the slit divides into 2n equal zones whose wavelets cancel pairwise with path difference λ/2, giving the condition for the nth dark fringe (minimum): e sin θn = nλ, n = 1, 2, 3, · · · =⇒ e = nλ sin θn (13.2) • Weak Secondary Maxima: Between consecutive dark minima, weak secondary bright fringes appear approximately at β ≈ ±(2n + 1) π 2 with rapidly decaying intensities (I0/22.2, I0/61.7, . . . )."
+        }
+      ],
+      "manualDiscrepancy": {
+        "title": "CBIT Manual Result Statement Clarification",
+        "body": "On Page 50 of the CBIT manual, the Aim, Procedure Step 7, and Table column e = nλ / sin θ_n clearly specify determining the slit width e using the known wavelength of sodium light (λ = 5893 Å = 5.893 × 10⁻⁵ cm). However, on Page 51, the Result line is printed as: “The wavelength (λ) of the sodium light by diffraction at single slit is found to be ___ Å.” Both the mean slit width e (cm) and the corresponding verified sodium wavelength λ (Å) should be reported so your record is 100% complete."
+      },
+      "samplePeriods": [],
+      "sampleResult": "1. The slit width (e) of the given single slit by Fraunhofer diffraction is found to be 0.01501 cm (0.1501 mm) (Illustrative Sample Result). 2. The verified wavelength (λ) of the sodium light by diffraction at the single slit is found to be 5891 Å (matching the Page 51 Result line)."
+    },
+    {
+      "id": "exp-14",
+      "number": 14,
+      "title": "Double Slit Diffraction",
+      "subtitle": "Verification of Combined Interference and Diffraction Using a Double-Slit Arrangement and Laser Source",
+      "category": "Wave Optics (Interference + Diffraction)",
+      "manualPage": 54,
+      "status": "planned",
+      "aim": "To verify interference, diffraction, and their combined effect (including fringe width βf , central diffraction envelope width, and missing orders) using a double-slit arrangement illuminated by a monochromatic laser source.",
+      "apparatus": [
+        {
+          "id": "exp-14-app-1",
+          "name": "Monochromatic Laser Source (He-Ne or Diode Laser)",
+          "purpose": "Provides an intense, spatially coherent beam (λ = 650 nm for red diode laser or 632.8 nm for He-Ne laser) capable of illuminating both slits with locked phase."
+        },
+        {
+          "id": "exp-14-app-2",
+          "name": "Double-Slit Slide (Finite Slit Width a, Separation d)",
+          "purpose": "Precision slide containing two parallel slits each of width a (e.g., 0.10 mm) separated center-to-center by distance d (e.g., 0.40 mm). Mount firmly in the slit holder."
+        },
+        {
+          "id": "exp-14-app-3",
+          "name": "Optical Bench & Viewing Screen",
+          "purpose": "Supports the laser, double-slit mount, and screen along a straight line at distance D (cm / mm)."
+        },
+        {
+          "id": "exp-14-app-4",
+          "name": "Meter Scale & Travelling Microscope / Fine Scale",
+          "purpose": "Meter scale measures slit-to-screen distance D; fine millimeter scale or travelling microscope measures bright fringe spacing β and central envelope width."
+        }
+      ],
+      "parameters": [],
+      "checks": [],
+      "formulas": [
+        {
+          "label": "Theoretical Fringe Width",
+          "expression": "β_f = λ D / d",
+          "unit": "mm",
+          "handbookSection": "Experiment 14, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Interference Maxima & Diffraction Minima",
+          "expression": "d sin θ = mλ;  a sin θ = nλ;  W_c = 2λD / a",
+          "unit": "mm",
+          "handbookSection": "Experiment 14, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Combined Intensity Distribution",
+          "expression": "I = I₀ cos²(γ) (sin β / β)²",
+          "unit": "β = πa sin θ/λ, γ = πd sin θ/λ",
+          "handbookSection": "Experiment 14, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Missing Orders & % Error",
+          "expression": "m = n (d / a);  %Error = |β_exp − β_theo| / β_theo × 100%",
+          "unit": "integer, %",
+          "handbookSection": "Experiment 14, Section 7 (Formulas) & Appendix A"
+        }
+      ],
+      "precautions": [
+        "Symmetrical Laser Illumination (CBIT Manual): Ensure proper alignment of the laser beam with the double slit so both slits receive equal intensity.",
+        "Fine Scale Measurement across Multiple Fringes (CBIT Manual): Measure the span across 3 to 5 consecutive bright fringes using a fine scale and divide by the number of intervals to reduce reading error.",
+        "Dark Room & Laser Safety (CBIT Manual): Perform the experiment in a dark room for better visibility of outer fringes, do not look directly into the laser beam, and avoid disturbing the slit arrangement."
+      ],
+      "viva": [
+        {
+          "id": "exp-14-vA1",
+          "part": "A",
+          "number": 1,
+          "question": "What is the difference between interference and diffraction?",
+          "answer": "Interference is the superposition of waves coming from two distinct coherent sources producing equally spaced fringes, whereas diffraction is the superposition of secondary wavelets from parts of one single aperture."
+        },
+        {
+          "id": "exp-14-vA2",
+          "part": "A",
+          "number": 2,
+          "question": "How does the double-slit pattern actually combine both phenomena?",
+          "answer": "Each slit individually produces a broad Fraunhofer diffraction envelope (sin β/β)2, while coherent waves from the two slits interfere to form rapid cos2 γ fringes modulated inside that diffraction envelope."
+        },
+        {
+          "id": "exp-14-vA3",
+          "part": "A",
+          "number": 3,
+          "question": "What happens to the fringe width if the distance between the slits is increased, keeping all other parameters constant? Why?",
+          "answer": "Since fringe width is inversely proportional to slit separation (βf = λD/d), increasing the distance d between the two slits makes the interference fringes narrower and closer together."
+        },
+        {
+          "id": "exp-14-vA4",
+          "part": "A",
+          "number": 4,
+          "question": "Why is a LASER used instead of an ordinary light source?",
+          "answer": "A laser provides high intensity, strict monochromaticity, and large spatial coherence across both slits simultaneously, producing a bright, sharp, stationary double-slit pattern visible on a distant screen."
+        },
+        {
+          "id": "exp-14-vA5",
+          "part": "A",
+          "number": 5,
+          "question": "What is the role of coherent sources in obtaining a sustained interference pattern?",
+          "answer": "Coherent sources maintain a constant phase difference over time; without coherence, phase differences fluctuate billions of times per second and fringes wash out into uniform illumination."
+        },
+        {
+          "id": "exp-14-vA6",
+          "part": "A",
+          "number": 6,
+          "question": "Why does the intensity of the fringes decrease as we move away from the central maximum?",
+          "answer": "Because each slit has a finite width a, the single-slit diffraction factor (sin β/β)2 decreases away from the center, progressively attenuating the peak heights of outer interference fringes."
+        },
+        {
+          "id": "exp-14-vA7",
+          "part": "A",
+          "number": 7,
+          "question": "How does change in the slit width affect the pattern?",
+          "answer": "Narrowing the individual slit width a widens the outer diffraction envelope (Wc = 2λD/a) without changing interference fringe spacing βf , allowing more interference fringes inside the central lobe."
+        },
+        {
+          "id": "exp-14-vB8",
+          "part": "B",
+          "number": 8,
+          "question": "What is meant by a “missing order” in double-slit diffraction?",
+          "answer": "A missing order occurs when the angular position of an mth-order interference maximum coincides exactly with an nth-order single-slit diffraction minimum (m = nd/a), extinguishing that bright fringe."
+        },
+        {
+          "id": "exp-14-vB9",
+          "part": "B",
+          "number": 9,
+          "question": "How many bright interference fringes appear inside the central diffraction envelope if d/a = 4?",
+          "answer": "When d/a = 4, the fourth-order interference maxima (m = ±4) coincide with the first diffraction minima and vanish, leaving 2(4) − 1 = 7 bright fringes inside the central diffraction envelope."
+        },
+        {
+          "id": "exp-14-vB10",
+          "part": "B",
+          "number": 10,
+          "question": "What happens to the double-slit pattern if one of the two slits is completely covered?",
+          "answer": "Covering one slit eliminates two-slit interference completely, causing the rapid internal fringes to vanish and leaving only a dimmer single-slit Fraunhofer diffraction pattern on the screen."
+        },
+        {
+          "id": "exp-14-vB11",
+          "part": "B",
+          "number": 11,
+          "question": "What is the ratio of maximum to minimum intensity in pure two-slit interference of equal amplitudes?",
+          "answer": "When two coherent waves of equal amplitude A interfere, maximum intensity is (A+A)2 = 4A2 and minimum intensity is (A − A)2 = 0, giving an ideal contrast from 4I0 to zero."
+        },
+        {
+          "id": "exp-14-vB12",
+          "part": "B",
+          "number": 12,
+          "question": "Why cannot two independent light bulbs placed side by side produce an interference pattern?",
+          "answer": "Two independent light bulbs emit light via random spontaneous atomic emissions whose relative phases change every 10−8 seconds, making them mutually incoherent and incapable of sustained interference."
+        },
+        {
+          "id": "exp-14-vB13",
+          "part": "B",
+          "number": 13,
+          "question": "How does increasing the screen distance D affect both fringe width and central diffraction width?",
+          "answer": "Both interference fringe width (βf = λD/d) and central diffraction maximum width (Wc = 2λD/a) scale linearly with D, expanding the entire pattern proportionally."
+        }
+      ],
+      "theorySections": [
+        {
+          "heading": "3.1 Combined Two-Slit Interference and Single-Slit Diffraction",
+          "body": "In an idealized Young’s double-slit experiment with infinitely narrow slits (a → 0), all interference fringes have equal intensity. However, when each of the two slits has a finite width a and their centers are separated by distance d, secondary wavelets from within each individual slit undergo Fraunhofer diffraction while wavelets from the two separate slits interfere with each other. Consequently, the resultant intensity I(θ) on a screen at distance D is the product of the two-slit interference factor (cos2 γ) and the single-slit diffraction envelope factor ((sin β/β)2): I = I0 cos2 γ ( sin β β )2 , where β = πa sin θ λ , γ = πd sin θ λ (14.1) • Interference Maxima and Fringe Width (βf ): Constructive interference maxima occur when γ = mπ, i.e.: d sin θ = mλ, m = 0, ±1, ±2, ±3, . . . For small angles (sin θ ≈ tan θ = y/D), the linear spacing between two successive bright interference fringes is the fringe width: βf = λD d • Diffraction Minima and Central Envelope Width (Wc): The overarching diffraction envelope vanishes (sin β = 0) at: a sin θ = nλ, n = 1, 2, 3, . . . Thus, the linear width of the central diffraction maximum between the two first-order diffraction minima (n = ±1) is Wc = 2λD a . • Missing Orders: Whenever the angular position of an mth-order interference maximum coincides exactly with an nth-order diffraction minimum, the envelope factor (sin β/β)2 becomes zero and that interference bright fringe is suppressed (Missing Order): d sin θ a sin θ = mλ nλ =⇒ d a = m n =⇒ m = n ( d a ) For example, if d = 0.40 mm and a = 0.10 mm, then d/a = 4, so interference orders m = ±4, ±8, ±12, . . . are missing (leaving 7 bright interference fringes m = −3, −2, −1, 0, +1, +2, +3 inside the central diffraction envelope!)."
+        }
+      ],
+      "manualDiscrepancy": null,
+      "samplePeriods": [],
+      "sampleResult": "Quantity Formula Value (Illustrative Sample Result) Experimental Fringe Width βexp 1.630 mm Theoretical Fringe Width λD/d 1.625 mm Percentage Error |βexp − βtheo| βtheo × 100% 0.31% Inferences: 1. The observed double-slit pattern consists of equally spaced bright and dark interference fringes (βexp = 1.630 mm) enclosed within a broad single-slit diffraction envelope (Wc = 13.00 mm). 2. Because d/a = 4, the m = ±4th interference maxima coincide with the n = ±1st diffraction minima and disappear as missing orders, leaving 7 bright fringes inside the central envelope."
+    },
+    {
+      "id": "exp-15",
+      "number": 15,
+      "title": "Particle in a Potential Box",
+      "subtitle": "Numerical Evaluation of Quantum Energy Eigenvalues (En) and Eigenfunctions (ψn) in a 1D Infinite Potential",
+      "category": "Computational Quantum Mechanics",
+      "manualPage": 58,
+      "status": "planned",
+      "aim": "To numerically evaluate the energy eigenvalues (En) and the corresponding normalized eigenfunctions (ψn(x)) and probability densities (|ψn(x)|2) of a quantum particle (electron) confined in a one-dimensional infinite potential well using Python, and verify them against exact analytical solutions.",
+      "apparatus": [
+        {
+          "id": "exp-15-app-1",
+          "name": "Personal Computer with Python 3.x / Jupyter Notebook",
+          "purpose": "Executes the finite-difference quantum Hamiltonian diagonalization script."
+        },
+        {
+          "id": "exp-15-app-2",
+          "name": "numpy Library",
+          "purpose": "Creates the 1D spatial discretization grid (np.linspace), diagonal arrays (np.full, np.diag), and trapezoidal normalization (np.trapz / np.trapezoid)."
+        },
+        {
+          "id": "exp-15-app-3",
+          "name": "scipy.linalg (eigh)",
+          "purpose": "Solves the real symmetric (Hermitian) matrix eigenvalue problem Hψ = Eψ, returning eigenvalues sorted in ascending order and orthogonal eigenvectors."
+        },
+        {
+          "id": "exp-15-app-4",
+          "name": "matplotlib.pyplot Library",
+          "purpose": "Plots and exports high-resolution graphs of the normalized eigenfunctions ψ_n(x), probability densities |ψ_n(x)|², and energy levels E_n."
+        }
+      ],
+      "parameters": [],
+      "checks": [],
+      "formulas": [
+        {
+          "label": "Analytical Energy Eigenvalues",
+          "expression": "E_n = n²h² / (8mL²) = n²π²ℏ² / (2mL²)",
+          "unit": "J (÷ 1.602176634×10⁻¹⁹ for eV)",
+          "handbookSection": "Experiment 15, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Normalized Eigenfunctions & Density",
+          "expression": "ψ_n(x) = √(2/L) sin(nπx/L),  P_n(x) = |ψ_n(x)|²",
+          "unit": "m⁻¹/², m⁻¹",
+          "handbookSection": "Experiment 15, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Finite-Difference Hamiltonian",
+          "expression": "Δx = L/(N+1), H_ii = ℏ²/(mΔx²), H_(i,i±1) = −ℏ²/(2mΔx²)",
+          "unit": "J",
+          "handbookSection": "Experiment 15, Section 7 (Formulas) & Appendix A"
+        },
+        {
+          "label": "Percentage Error",
+          "expression": "%Error = |E_num − E_ana| / E_ana × 100%",
+          "unit": "%",
+          "handbookSection": "Experiment 15, Section 7 (Formulas) & Appendix A"
+        }
+      ],
+      "precautions": [
+        "Apply Boundary Conditions Properly (CBIT Manual): Slice the grid as np.linspace(0, L, N + 2)[1:-1] so the two zero-wavefunction walls (x = 0, L) are excluded from the interior matrix.",
+        "Verify Program Constants and Units Before Execution (CBIT Manual): Compute the Hamiltonian in consistent SI units (Joules, metres, kilograms) and divide by e = 1.602176634 × 10−19 J/eV only when displaying energies in eV.",
+        "Normalize Wavefunctions Before Plotting (CBIT Manual): Raw eigenvectors from eigh(H) satisfy ∑ ψ2 i = 1 rather than ∫ L 0 |ψ(x)|2dx = 1; always divide by np.sqrt(np.trapz(psi n**2, x)) (or np.trapezoid)."
+      ],
+      "viva": [
+        {
+          "id": "exp-15-vA1",
+          "part": "A",
+          "number": 1,
+          "question": "Why is the potential energy taken as zero inside and infinite outside the box?",
+          "answer": "Taking V (x) = 0 inside models a completely free particle within the well, while V (x) = ∞ outside models impenetrable walls that strictly prevent the particle from escaping the box."
+        },
+        {
+          "id": "exp-15-vA2",
+          "part": "A",
+          "number": 2,
+          "question": "Why must the wavefunction vanish at the walls of the box?",
+          "answer": "Outside the box, infinite potential makes the wavefunction zero; since a physical quantum wavefunction must be continuous everywhere, ψ(x) must vanish at both boundaries x = 0 and x = L."
+        },
+        {
+          "id": "exp-15-vA3",
+          "part": "A",
+          "number": 3,
+          "question": "Why are the energy eigenvalues discrete rather than continuous?",
+          "answer": "Because the de Broglie wave must vanish at both rigid walls, only standing waves with an integral number of half-wavelengths (L = nλ/2) fit inside, quantizing energy."
+        },
+        {
+          "id": "exp-15-vA4",
+          "part": "A",
+          "number": 4,
+          "question": "What is the physical significance of wave function?",
+          "answer": "According to Max Born’s interpretation, the wavefunction ψ(x) itself is a complex probability amplitude, while its squared modulus |ψ(x)|2dx gives the probability of finding the particle."
+        },
+        {
+          "id": "exp-15-vA5",
+          "part": "A",
+          "number": 5,
+          "question": "How many nodes does the nth eigenfunction have inside the box?",
+          "answer": "The nth eigenfunction ψn(x) = √ 2/L sin(nπx/L) has (n − 1) interior nodes strictly inside the box (excluding the two boundary endpoints at x = 0 and x = L)."
+        },
+        {
+          "id": "exp-15-vA6",
+          "part": "A",
+          "number": 6,
+          "question": "How does the ground-state energy E1 change if the width of the box L is halved?",
+          "answer": "Since energy eigenvalues are inversely proportional to the square of the box width (E1 = h2 8mL2 ∝ 1 L2 ), halving the width L increases the ground-state energy fourfold."
+        },
+        {
+          "id": "exp-15-vA7",
+          "part": "A",
+          "number": 7,
+          "question": "Why can the particle never have zero energy inside the box (zero-point energy)?",
+          "answer": "Zero energy (n = 0) would make ψ(x) = 0 everywhere (no particle) and violate Heisenberg’s uncertainty principle (∆x∆p ≥ ℏ/2), since a localized particle cannot have zero momentum uncertainty."
+        },
+        {
+          "id": "exp-15-vA8",
+          "part": "A",
+          "number": 8,
+          "question": "Why is the time-independent Schr¨odinger equation equivalent to a matrix eigenvalue problem in the numerical approach used here?",
+          "answer": "Discretizing space into N grid points replaces the second-derivative differential operator with a three-point finite-difference linear combination, transforming − ℏ2 2m d2ψ dx2 = Eψ into the tridiagonal matrix equation H ⃗ψ = E ⃗ψ."
+        },
+        {
+          "id": "exp-15-vB9",
+          "part": "B",
+          "number": 9,
+          "question": "Why does the percentage error between numerical and analytical eigenvalues increase slightly from n = 1 to n = 5?",
+          "answer": "Higher quantum states (n = 5) oscillate more rapidly with shorter wavelengths, making the finite-difference step ∆x slightly coarser relative to the wave period and increasing truncation error as n2."
+        },
+        {
+          "id": "exp-15-vB10",
+          "part": "B",
+          "number": 10,
+          "question": "What is meant by normalization of a wavefunction and why is it necessary?",
+          "answer": "Normalization scales the wavefunction so that total probability over the entire box equals unity ( ∫ L 0 |ψn(x)|2dx = 1), since the trapped particle exists somewhere inside with certainty."
+        },
+        {
+          "id": "exp-15-vB11",
+          "part": "B",
+          "number": 11,
+          "question": "Where is the particle most likely and least likely to be found in the first excited state (n = 2)?",
+          "answer": "In the n = 2 state, the particle is most likely found at x = L/4 and x = 3L/4 (antinodes) and has zero probability at the center x = L/2 (node)."
+        },
+        {
+          "id": "exp-15-vB12",
+          "part": "B",
+          "number": 12,
+          "question": "Why do we use scipy.linalg.eigh(H) instead of general eig(H) in the Python program?",
+          "answer": "Because the quantum Hamiltonian matrix H is real, symmetric, and Hermitian, eigh(H) is faster, numerically stable, guarantees real eigenvalues, and automatically sorts them in ascending order."
+        },
+        {
+          "id": "exp-15-vB13",
+          "part": "B",
+          "number": 13,
+          "question": "What does the orthogonality of quantum eigenfunctions ( ∫ L 0 ψ∗ m(x)ψn(x) dx = 0 for m ̸= n) mean?",
+          "answer": "Orthogonality means distinct energy eigenstates of a Hermitian Hamiltonian are mutually independent stationary states, so a particle definitely in state n has zero probability amplitude for state m."
+        },
+        {
+          "id": "exp-15-vB14",
+          "part": "B",
+          "number": 14,
+          "question": "Why are energy quantization effects negligible for a macroscopic baseball inside a 1 m box?",
+          "answer": "For a macroscopic mass (m ∼ 0.1 kg) and width (L ∼ 1 m), the ground-state energy E1 = h2 8mL2 is around 10−66 J, making energy levels appear completely continuous."
+        }
+      ],
+      "theorySections": [
+        {
+          "heading": "3.1 Analytical Solution of the 1D Infinite Potential Well (“Particle in a Box”)",
+          "body": "Consider a quantum particle of mass m (an electron, m = 9.10938356 × 10−31 kg) confined strictly along the X-axis between rigid, impenetrable walls at x = 0 and x = L, where the potential energy is (University of York Quantum Mechanics Notes): V (x) = { 0, 0 < x < L ∞, x ≤ 0 or x ≥ L (15.1) Outside the box (V = ∞), the probability of finding the particle is zero, so ψ(x) = 0. By continuity of the wavefunction, ψ(x) must satisfy the Dirichlet boundary conditions ψ(0) = 0 and ψ(L) = 0. Inside the box (0 < x < L, where V (x) = 0), the time-independent Schr¨odinger equation is: − ℏ2 2m d2ψ(x) dx2 = Eψ(x) =⇒ d2ψ dx2 + k2ψ = 0, where k = √ 2mE ℏ (15.2) Applying ψ(0) = 0 selects ψ(x) = A sin(kx), and applying ψ(L) = 0 requires sin(kL) = 0 =⇒ knL = nπ (n = 1, 2, 3, . . . ). Note that n = 0 gives ψ ≡ 0 everywhere (no particle), so the lowest allowed state is n = 1 (zero-point energy E1 > 0). Thus, the allowed analytical energy eigenvalues and normalized eigenfunctions ( ∫ L 0 |ψn(x)|2dx = 1) are: En = n2h2 8mL2 = n2π2ℏ2 2mL2 , ψn(x) = √ 2 L sin ( nπx L ) , n = 1, 2, 3, . . . (15.3) Key quantum features: (1) Energy is quantized as En = n2E1 (E1 : E2 : E3 : E4 : E5 = 1 : 4 : 9 : 16 : 25), so level spacing En+1 − En = (2n + 1)E1 grows with n; (2) ψn(x) has (n − 1) interior nodes (zero crossings); and (3) En ∝ 1/L2, so halving the box width L quadruples every energy level!"
+        },
+        {
+          "heading": "3.2 Numerical Finite-Difference Hamiltonian Matrix Method",
+          "body": "To solve − ℏ2 2m d2ψ dx2 = Eψ numerically on a computer, we divide the interval [0, L] into N + 1 equal sub-intervals of step size ∆x = L N +1 , yielding N interior grid points xj = j∆x (j = 1, 2, . . . , N ) with boundary points ψ0 = ψ(0) = 0 and ψN +1 = ψ(L) = 0. Using the three-point central finite-difference approximation for the second derivative: d2ψ dx2 ⏐⏐⏐⏐ xj ≈ ψj+1 − 2ψj + ψj−1 (∆x)2 (15.4) the Schr¨odinger equation at interior point j becomes: − ℏ2 2m(∆x)2 ψj−1 + ℏ2 m(∆x)2 ψj − ℏ2 2m(∆x)2 ψj+1 = Eψj (15.5) Assembling all j = 1, . . . , N equations yields an N × N symmetric tridiagonal matrix eigenvalue problem H ⃗ψ = E ⃗ψ, where the main diagonal has N entries equal to + ℏ2 m(∆x)2 and the first super-diagonal and sub-diagonal have N − 1 entries equal to − ℏ2 2m(∆x)2 ."
+        }
+      ],
+      "manualDiscrepancy": null,
+      "samplePeriods": [],
+      "sampleResult": "1. The energy eigenvalues and eigenfunctions of a particle confined in a one-dimensional infinite potential well were successfully computed and plotted using Python. 2. Inference: The allowed energy levels are discrete and scale quadratically with quantum number (En = n2E1, with E1 = 0.3760 eV for an electron in a 1.0 nm box), the nth eigenfunction exhibits (n − 1) interior nodes, and halving the box width to 0.5 nm quadruples all energy eigenvalues (E1 = 1.5041 eV), demonstrating quantum confinement."
+    }
+  ]
+}
