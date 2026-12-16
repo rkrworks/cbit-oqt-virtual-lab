@@ -1,13 +1,19 @@
 # Changelog
 
-All notable changes to the CBIT OQT Virtual Lab foundation platform are documented here.
+All notable changes to the CBIT OQT Virtual Lab (`oqt-lab`) are documented here.
+
+## [1.1.0] - 2026-12-16
+### Added
+- **Shared 3D Apparatus Kit (`src/core/scene3d/`):** Shared PBR palette, instanced dial/digital meters & rotary knobs (`InstancedMesh`), orbit/pinch camera presets (`BENCH_CAMERA_PRESETS`), raycast + accessible billboard label registry (`LabelRegistry`), and full GPU disposal (`dispose()` + `forceContextLoss()`).
+- **Full 3D Apparatus Implementations (`exp-02` to `exp-15`):** Replaced all 14 planned stubs with pure physics modules (`physics.ts` + handbook worked-example `physics.test.ts`), lazy-loaded 3D apparatus scenes (`scene.ts`), parts checklists (`APPARATUS.md`), interactive SVG plots + OLS regression + PNG export (`ChartStub.ts`), CSV export, and shared workbench (`sharedWorkbench.ts`).
+- **Experiment 15 Computational Visualiser:** Implemented real symmetric tridiagonal finite-difference Hamiltonian Jacobi solver and 3D potential well + wavefunction/probability ribbons with prominent non-physical disclosure.
+- **Home UI Rebuild & Polish (`design-taste-frontend`):** Rebuilt landing layout, shell routing, and styles passing `copy-lint.mjs` and `gate.mjs` (`GATE: PASS`) cleanly with zero external runtime URLs.
+- **Expanded Verification Suite:** Added `tests/unit/scenes-structural.test.ts` (all 15 label/disposal checks), `tests/e2e/experiments-all.spec.ts` (15-lab functional, export & 1280px/390px screenshots), `tests/e2e/memory.spec.ts` (20-switch Chromium heap leak guard), full 17-route `axe-core` checks (`tests/e2e/a11y.spec.ts`), `vercel.json`, and `docs/DEPLOY.md`.
+
+### Changed
+- Upgraded `data/experiments.json` status from `"planned"` to `"beta"` with validated parameter definitions for `exp-02`..`exp-15` without modifying any handbook formulas, viva answers, precautions, sample results, or discrepancy notices.
+- Fixed operator precedence and bias-mode fallback in `exp-08/definition.ts` so loading the forward handbook sample always plots and computes `R_F.B`.
 
 ## [1.0.0] - 2026-12-16
 ### Added
-- Strict TypeScript + Vite + Three.js + Workbox PWA foundation shell (`src/app/`, `src/ui/`).
-- Pure physics core (`src/core/physics/`: `units.ts`, `uncertainty.ts`, `regression.ts`).
-- `Reading` & provenance contract (`src/core/readings/`) enforcing `SIMULATED`, `ILLUSTRATIVE SAMPLE DATA`, and `REAL MEASUREMENT` labels on screen and in CSV exports.
-- Versioned `localStorage` store (`oqt-lab`, schema v1) with all 8 feature namespaces, `0 -> 1` migration, corruption quarantine, and memory fallback.
-- Zod-validated `data/experiments.json` extracted from the 2026–27 CBIT 26PYC02 Handbook (all 15 experiments, 214 Viva Q&As, 10 Manual Discrepancy boxes).
-- Full reference implementation of Experiment 01 (Torsional Pendulum) + 14 registered planned experiment stubs (`exp-02`..`exp-15`).
-- End-to-end quality gate (`npm run verify`) covering TypeScript, ESLint, Prettier, Vitest coverage, data/link validation, Vite PWA build, Playwright E2E, offline reload, and axe-core accessibility checks.
+- Initial Vite + Strict TypeScript + Workbox PWA foundation platform, `core/` pure physics/provenance/storage, Zod-validated `data/experiments.json` (15 experiments, 214 Viva Q&As), and reference implementation of Experiment 01 (Torsional Pendulum).

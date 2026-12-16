@@ -1,18 +1,1270 @@
 <!doctype html>
-<html lang="en">
+<html
+  lang="en"
+  data-type="software"
+  data-radius="soft"
+  data-ground="sage"
+  data-buttons="pill"
+  data-motion
+>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>OQT Lab: 3D physics workbench for CBIT 26PYC02</title>
     <meta
       name="description"
-      content="CBIT Optics & Quantum Technology 3D Virtual Physics Lab (Course 26PYC02, R26)"
+      content="Offline 3D virtual physics workbench covering all 15 Optics and Quantum Technology experiments with handbook formulas and reading provenance."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="OQT Lab: 3D physics workbench for CBIT 26PYC02" />
+    <meta
+      property="og:description"
+      content="Run all 15 CBIT Optics and Quantum Technology experiments offline in 3D with verified handbook formulas."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
-    <title>CBIT OQT Virtual Lab (26PYC02, R26)</title>
+    <meta name="theme-color" content="#161c1a" />
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
+
+    <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="./assets/system.css" />
+    <link rel="stylesheet" href="./assets/ui/cards.css" />
+    <link rel="stylesheet" href="./assets/motion/motion.css" />
+    <link rel="stylesheet" href="./assets/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="./assets/layout/layout.css" />
+    <link rel="stylesheet" href="./assets/icons/icon.css" />
+    <style>
+      :root {
+        --p-bg: #161c1a;
+        --p-surface: #1f2725;
+        --p-ink: #e3e2da;
+        --p-muted: #8e948d;
+        --p-accent: #9fc7b8;
+        --p-accent-ink: #161c1a;
+        --p-action: #9fc7b8;
+        --p-action-ink: #161c1a;
+        --p-inv-bg: #e3e2da;
+        --p-inv-surface: #d3d2cb;
+        --p-inv-ink: #161c1a;
+        --p-inv-muted: #555a55;
+        --p-inv-accent: #161c1a;
+        --p-inv-accent-ink: #e3e2da;
+        --p-inv-action: #161c1a;
+        --p-inv-action-ink: #e3e2da;
+        --font-display: 'Gabarito', system-ui, sans-serif;
+        --font-text: 'Figtree', system-ui, sans-serif;
+        --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+        --display-weight: 400;
+        --display-tracking: -0.03em;
+        --display-tracking-xl: -0.04em;
+        --ly-scale: 0.85;
+      }
+    </style>
+
+    <link rel="stylesheet" href="./assets/ui/base.css" />
+    <link rel="stylesheet" href="./assets/ui/window/fragment.css" />
+    <link rel="stylesheet" href="./assets/ui/terminal-run/fragment.css" />
+    <link rel="stylesheet" href="./assets/ui/stat/fragment.css" />
+    <link rel="stylesheet" href="./assets/ui/diff-review/fragment.css" />
+    <link rel="stylesheet" href="./assets/ui/files/fragment.css" />
+    <link rel="stylesheet" href="./assets/diagrams/diagram.css" />
+
+    <script>
+      document.documentElement.classList.add('m-enter');
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+    </script>
+    <script src="./assets/backgrounds/backgrounds.js"></script>
+    <script>
+      document.documentElement.classList.add('mo-js');
+      setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500);
+    </script>
+    <link rel="modulepreload" href="./assets/moments/moments.js" />
+    <link rel="modulepreload" href="./assets/moments/lib.js" />
+    <link rel="modulepreload" href="./assets/moments/letters-assemble/moment.js" />
+    <link rel="modulepreload" href="./assets/moments/iris-opens/moment.js" />
+
+    <style>
+      #workbench .app.ui {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        margin-top: var(--s-7);
+        background: var(--u-bg);
+        border: 1px solid var(--u-border);
+        border-radius: var(--u-r);
+        box-shadow: var(--u-shadow);
+      }
+      #workbench .app > .app__pane {
+        position: relative;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+      }
+      #workbench .app > .app__pane + .app__pane {
+        border-left: 1px solid var(--u-line);
+      }
+      #workbench .app > .app__pane > .ui-panel {
+        width: 100%;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      #workbench .app > .app__pane::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 64px;
+        background: linear-gradient(transparent, var(--u-bg));
+        pointer-events: none;
+      }
+      #capabilities .panel {
+        --p-h: 320px;
+      }
+      @media (min-width: 1024px) and (max-width: 1279px) {
+        #workbench .app.ui {
+          grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        }
+      }
+      @media (max-width: 1023px) {
+        #workbench .app.ui {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: auto minmax(0, 1fr);
+        }
+        #workbench .app > .app__pane--list {
+          max-height: 252px;
+        }
+        #workbench .app > .app__pane--list::after {
+          display: none;
+        }
+        #workbench .app .ui-win__side {
+          display: none;
+        }
+        #workbench .app .ui-win__body {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #workbench .app > .app__pane + .app__pane {
+          border-left: 0;
+          border-top: 1px solid var(--u-line);
+        }
+      }
+      @media (max-width: 639px) {
+        #capabilities .panel {
+          --p-h: 96px;
+        }
+        #capabilities .card--row {
+          gap: 6px;
+        }
+        #capabilities .section-head {
+          margin-bottom: 10px;
+        }
+        #capabilities .group > .grid {
+          row-gap: 12px;
+        }
+        #faq .panel {
+          --p-h: 120px;
+          margin-top: 12px !important;
+        }
+        #faq .faq__item {
+          padding-block: 10px;
+        }
+        #faq .faq__item p {
+          margin-top: 4px;
+        }
+        #workbench .app.ui {
+          grid-template-rows: minmax(0, 1fr);
+        }
+        #workbench .app > .app__pane--list {
+          display: none;
+        }
+        #workbench .app > .app__pane + .app__pane {
+          border-top: 0;
+        }
+      }
+      @media (min-width: 1024px) {
+        #syllabus .rows > li {
+          padding-block: 47px;
+        }
+        #faq .panel {
+          --p-h: 530px !important;
+        }
+        #faq .faq__item {
+          padding-block: 28px;
+        }
+      }
+      .menu-card .panel {
+        --p-h: 176px;
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <!-- type: software
+         deal: hero split, nav nav-cards, close close-type, footer footer-columns, rhythm surface-pairs, buttons pill, mark wordmark, grounds bg-dots/bg-band
+         moments: letters-assemble (#statement), iris-opens (#syllabus) -->
+    <div id="banner-host" class="banner-host"></div>
+
+    <header class="nav">
+      <div class="wrap nav__bar">
+        <a class="skip-link" href="#top">Skip to content</a>
+        <a class="nav__logo" href="?lab=home" data-route="#/">OQT Lab</a>
+        <nav class="nav__links" aria-label="Main">
+          <div class="nav__item">
+            <a class="nav__link" href="?lab=catalog" data-route="#/experiments"
+              >Experiments
+              <svg class="chev" viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M3 4.5l3 3 3-3"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+            ></a>
+            <div class="nav__menu">
+              <div class="wrap grid">
+                <a class="menu-card span-4" href="?lab=exp-01" data-route="#/experiments/exp-01">
+                  <div class="panel">
+                    <div class="stage stage--fade-br">
+                      <div class="at-corner fit" style="--fit-max: 360px">
+                        <div
+                          class="ui ui-panel ui-stat"
+                          data-ui="stat"
+                          data-to="2.45"
+                          data-suffix="s"
+                        >
+                          <div class="ui-stat__head">
+                            <div class="ui-stat__top">
+                              <span class="ui-stat__label">Exp 01 · Torsional Pendulum</span>
+                            </div>
+                            <div class="ui-stat__line">
+                              <span class="ui-stat__num" data-stat-num>2.451 s</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="t-card">Torsional Pendulum</span>
+                  <span class="t-small muted">Gaussian error analysis and rigidity modulus</span>
+                </a>
+                <a class="menu-card span-4" href="?lab=exp-05" data-route="#/experiments/exp-05">
+                  <div class="panel">
+                    <div class="stage stage--fade-br">
+                      <div class="at-corner fit" style="--fit-max: 360px">
+                        <div
+                          class="ui ui-panel ui-stat"
+                          data-ui="stat"
+                          data-to="577"
+                          data-suffix="nm"
+                        >
+                          <div class="ui-stat__head">
+                            <div class="ui-stat__top">
+                              <span class="ui-stat__label">Exp 02–05 · Wave Optics</span>
+                            </div>
+                            <div class="ui-stat__line">
+                              <span class="ui-stat__num" data-stat-num>576.9 nm</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="t-card">Spectrometer &amp; Rings</span>
+                  <span class="t-small muted">Newton's rings, laser and grating spectra</span>
+                </a>
+                <a class="menu-card span-4" href="?lab=exp-15" data-route="#/experiments/exp-15">
+                  <div class="panel">
+                    <div class="stage stage--fade-br">
+                      <div class="at-corner fit" style="--fit-max: 360px">
+                        <div
+                          class="ui ui-panel ui-stat"
+                          data-ui="stat"
+                          data-to="0.376"
+                          data-suffix="eV"
+                        >
+                          <div class="ui-stat__head">
+                            <div class="ui-stat__top">
+                              <span class="ui-stat__label">Exp 08–15 · Quantum</span>
+                            </div>
+                            <div class="ui-stat__line">
+                              <span class="ui-stat__num" data-stat-num>0.376 eV</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="t-card">Quantum &amp; Solid State</span>
+                  <span class="t-small muted">Planck constant, Hall effect, potential well</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="nav__item"><a class="nav__link" href="#workbench">Workbench</a></div>
+          <div class="nav__item"><a class="nav__link" href="#capabilities">Verification</a></div>
+          <div class="nav__item"><a class="nav__link" href="#faq">Handbook</a></div>
+        </nav>
+        <div class="nav__actions">
+          <a class="nav__link" href="?lab=catalog" data-route="#/experiments">Catalog</a>
+          <a class="btn btn--primary" href="?lab=exp-01" data-route="#/experiments/exp-01"
+            >Start Lab Bench</a
+          >
+        </div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path
+              d="M2 5h14M2 13h14"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top" tabindex="-1">
+      <section class="hero hero--split bg-dots" id="hero" data-enter aria-labelledby="hero-h">
+        <div class="wrap">
+          <div class="hero-text grid hero__grid">
+            <div class="hero__text span-5">
+              <p class="hero__kicker">
+                <span class="dot" aria-hidden="true"></span>CBIT Course 26PYC02 · Regulation R26
+              </p>
+              <h1 id="hero-h">Physics workbench for CBIT labs</h1>
+              <p class="hero__lead">
+                Run all 15 Optics and Quantum Technology experiments offline in 3D, with live
+                handbook formulas and uncertainty tracking.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn--primary" href="?lab=exp-01" data-route="#/experiments/exp-01"
+                  >Start Lab Bench<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                    <path class="m-arrow__stem" d="M1 6h8" />
+                    <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg
+                ></a>
+                <a class="btn btn--secondary" href="?lab=catalog" data-route="#/experiments"
+                  >See 15 Experiments</a
+                >
+              </div>
+            </div>
+            <div class="hero__media frame frame--lit span-6 start-7">
+              <div class="stage stage--fade-br">
+                <div class="at-corner to-edge" style="--ax: 32px; --ay: 32px">
+                  <div
+                    class="ui ui-panel ui-win"
+                    data-ui="window"
+                    data-open="Ready"
+                    data-work="Running"
+                    data-done="Verified"
+                  >
+                    <div class="ui-win__bar">
+                      <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span class="ui-win__crumb">OQT <i>/</i> <b>26PYC02</b></span>
+                      <span class="ui-spacer"></span>
+                      <span class="ui-win__search" aria-hidden="true"
+                        ><span class="ui-win__ph">Find</span><span class="ui-kbd">/</span></span
+                      >
+                    </div>
+                    <div class="ui-win__body">
+                      <nav class="ui-win__side" aria-hidden="true">
+                        <span class="ui-win__nav is-on">All setups<em>15</em></span>
+                        <span class="ui-win__nav">Optics<em>7</em></span>
+                        <span class="ui-win__nav">Quantum<em>8</em></span>
+                        <span class="ui-win__label">Modules</span>
+                        <span class="ui-win__nav"><span class="ui-win__hash">#</span>Physics</span>
+                        <span class="ui-win__nav"><span class="ui-win__hash">#</span>Viva 214</span>
+                      </nav>
+                      <div class="ui-win__main">
+                        <div class="ui-win__cols" aria-hidden="true">
+                          <span>Code</span><span>Experiment</span><span>State</span
+                          ><span>Page</span>
+                        </div>
+                        <ul class="ui-win__rows">
+                          <li class="ui-win__row" data-row>
+                            <span class="ui-avatar" data-tone="1">01</span>
+                            <span class="ui-win__who">Torsional</span>
+                            <span class="ui-win__sub">T = 2.451 s · CGS/SI</span>
+                            <span class="ui-win__st" data-st>Ready</span>
+                            <span class="ui-win__age">p.1</span>
+                          </li>
+                          <li class="ui-win__row" data-row>
+                            <span class="ui-avatar" data-tone="2">02</span>
+                            <span class="ui-win__who">Newton Rings</span>
+                            <span class="ui-win__sub">R = 100.12 cm · 5893 Å</span>
+                            <span class="ui-win__st" data-st>Ready</span>
+                            <span class="ui-win__age">p.6</span>
+                          </li>
+                          <li class="ui-win__row" data-row>
+                            <span class="ui-avatar" data-tone="3">03</span>
+                            <span class="ui-win__who">Laser Grating</span>
+                            <span class="ui-win__sub">λ = 6536 Å · Bench</span>
+                            <span class="ui-win__st" data-st>Ready</span>
+                            <span class="ui-win__age">p.10</span>
+                          </li>
+                          <li class="ui-win__row" data-row>
+                            <span class="ui-avatar" data-tone="4">04</span>
+                            <span class="ui-win__who">Energy Gap</span>
+                            <span class="ui-win__sub">Eg = 0.693 eV · Ge</span>
+                            <span class="ui-win__st" data-st>Ready</span>
+                            <span class="ui-win__age">p.14</span>
+                          </li>
+                          <li class="ui-win__row" data-row>
+                            <span class="ui-avatar" data-tone="5">05</span>
+                            <span class="ui-win__who">Hg Grating</span>
+                            <span class="ui-win__sub">Spectrometer · 1' LC</span>
+                            <span class="ui-win__st" data-st>Verified</span>
+                            <span class="ui-win__age">p.18</span>
+                          </li>
+                          <li class="ui-win__row" data-row>
+                            <span class="ui-avatar" data-tone="1">09</span>
+                            <span class="ui-win__who">Solar Cell</span>
+                            <span class="ui-win__sub">FF = 0.6327 · η = 11.7%</span>
+                            <span class="ui-win__st" data-st>Verified</span>
+                            <span class="ui-win__age">p.33</span>
+                          </li>
+                          <li class="ui-win__row" data-row>
+                            <span class="ui-avatar" data-tone="2">11</span>
+                            <span class="ui-win__who">Hall Effect</span>
+                            <span class="ui-win__sub">RH = 3.167e4 cm³/C</span>
+                            <span class="ui-win__st" data-st>Verified</span>
+                            <span class="ui-win__age">p.41</span>
+                          </li>
+                          <li class="ui-win__row" data-row>
+                            <span class="ui-avatar" data-tone="3">15</span>
+                            <span class="ui-win__who">Potential Box</span>
+                            <span class="ui-win__sub">E1 = 0.3760 eV · 1 nm</span>
+                            <span class="ui-win__st" data-st>Verified</span>
+                            <span class="ui-win__age">p.58</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="workbench" aria-labelledby="workbench-h">
+        <div class="wrap">
+          <div class="grid">
+            <div class="span-5">
+              <div class="section-head">
+                <h2 id="workbench-h">
+                  Every apparatus part on screen.
+                  <span class="muted">Physics separated from rendering.</span>
+                </h2>
+              </div>
+            </div>
+            <div class="span-6 start-7">
+              <p>
+                Adjust micrometers, rheostats, wavelengths, and stops in 3D while pure TypeScript
+                physics computes each reading with its source tag and unit.
+              </p>
+              <p>
+                <a class="link" href="?lab=catalog" data-route="#/experiments"
+                  >Browse all 15 experiments</a
+                >
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="ui app fill"
+            role="img"
+            aria-label="OQT Lab workbench showing all fifteen experiments beside pure TypeScript formula verification"
+            data-ui-pause-host
+          >
+            <div class="app__pane app__pane--list">
+              <div
+                class="ui ui-panel ui-win"
+                data-ui="window"
+                data-open="Ready"
+                data-work="Active"
+                data-done="Checked"
+              >
+                <div class="ui-win__bar">
+                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-win__crumb">CBIT 26PYC02 <i>/</i> <b>Lab Queue</b></span>
+                  <span class="ui-spacer"></span>
+                </div>
+                <div class="ui-win__body">
+                  <nav class="ui-win__side" aria-hidden="true">
+                    <span class="ui-win__nav is-on">Prescribed<em>15</em></span>
+                    <span class="ui-win__nav">Optics<em>7</em></span>
+                    <span class="ui-win__nav">Fibre<em>2</em></span>
+                    <span class="ui-win__nav">Solid State<em>6</em></span>
+                  </nav>
+                  <div class="ui-win__main">
+                    <ul class="ui-win__rows">
+                      <li class="ui-win__row" data-row>
+                        <span class="ui-avatar" data-tone="1">01</span>
+                        <span class="ui-win__who">Torsional</span>
+                        <span class="ui-win__sub">Wire η = 2.102e12 Dyn/cm²</span>
+                        <span class="ui-win__st" data-st>Ready</span>
+                        <span class="ui-win__age">6</span>
+                      </li>
+                      <li class="ui-win__row" data-row>
+                        <span class="ui-avatar" data-tone="2">02</span>
+                        <span class="ui-win__who">Newton Rings</span>
+                        <span class="ui-win__sub">Microscope backlash &amp; R</span>
+                        <span class="ui-win__st" data-st>Ready</span>
+                        <span class="ui-win__age">5</span>
+                      </li>
+                      <li class="ui-win__row" data-row>
+                        <span class="ui-avatar" data-tone="3">03</span>
+                        <span class="ui-win__who">Laser Grating</span>
+                        <span class="ui-win__sub">6536 Å orders n = ±1, ±2</span>
+                        <span class="ui-win__st" data-st>Ready</span>
+                        <span class="ui-win__age">5</span>
+                      </li>
+                      <li class="ui-win__row" data-row>
+                        <span class="ui-avatar" data-tone="4">06</span>
+                        <span class="ui-win__who">Num Aperture</span>
+                        <span class="ui-win__sub">PMMA fibre NA = 0.4988</span>
+                        <span class="ui-win__st" data-st>Ready</span>
+                        <span class="ui-win__age">5</span>
+                      </li>
+                      <li class="ui-win__row" data-row>
+                        <span class="ui-avatar" data-tone="5">08</span>
+                        <span class="ui-win__who">PN Diode</span>
+                        <span class="ui-win__sub">Forward 6.45 Ω · Reverse MΩ</span>
+                        <span class="ui-win__st" data-st>Checked</span>
+                        <span class="ui-win__age">4</span>
+                      </li>
+                      <li class="ui-win__row" data-row>
+                        <span class="ui-avatar" data-tone="1">10</span>
+                        <span class="ui-win__who">Planck h</span>
+                        <span class="ui-win__sub">Photocell V0 &amp; colour filters</span>
+                        <span class="ui-win__st" data-st>Checked</span>
+                        <span class="ui-win__age">5</span>
+                      </li>
+                      <li class="ui-win__row" data-row>
+                        <span class="ui-avatar" data-tone="2">11</span>
+                        <span class="ui-win__who">Hall Effect</span>
+                        <span class="ui-win__sub">Ge wafer · Gaussmeter Bz</span>
+                        <span class="ui-win__st" data-st>Checked</span>
+                        <span class="ui-win__age">4</span>
+                      </li>
+                      <li class="ui-win__row" data-row>
+                        <span class="ui-avatar" data-tone="3">14</span>
+                        <span class="ui-win__who">Double Slit</span>
+                        <span class="ui-win__sub">Fringes inside diffraction</span>
+                        <span class="ui-win__st" data-st>Checked</span>
+                        <span class="ui-win__age">4</span>
+                      </li>
+                      <li class="ui-win__row" data-row>
+                        <span class="ui-avatar" data-tone="4">15</span>
+                        <span class="ui-win__who">Potential Box</span>
+                        <span class="ui-win__sub">Matrix eigh eigenvalues ψ_n</span>
+                        <span class="ui-win__st" data-st>Checked</span>
+                        <span class="ui-win__age">4</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="app__pane app__pane--open" data-ui-loop>
+              <div class="ui ui-panel ui-diff" data-ui="diff-review">
+                <div class="ui-diff__head">
+                  <svg class="ui-icon ui-diff__fold" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="m4.5 6.25 3.5 3.5 3.5-3.5" />
+                  </svg>
+                  <span class="ui-diff__tool" aria-hidden="true"
+                    ><img src="./assets/icons/typescript.svg" alt=""
+                  /></span>
+                  <span class="ui-diff__repo">oqt-lab</span><i class="ui-diff__slash">/</i>
+                  <span class="ui-diff__path"
+                    ><span class="ui-diff__dir">exp-01/</span><b>physics.ts</b></span
+                  >
+                  <span class="ui-spacer"></span>
+                  <span class="ui-diff__stat"
+                    ><b class="is-add"
+                      ><span class="ui-diff__was">+4</span><span class="ui-diff__now">+5</span></b
+                    ><b class="is-del"
+                      ><span class="ui-diff__was">&minus;1</span
+                      ><span class="ui-diff__now">&minus;2</span></b
+                    ></span
+                  >
+                </div>
+                <div class="ui-diff__hunk">
+                  <span>@@ -117,12 +117,13 @@</span>
+                  <em class="ui-diff__sig">computeRigidityModulusCGS(I, l, a, T)</em>
+                </div>
+                <div class="ui-diff__lines">
+                  <div class="ui-diff__ln">
+                    <i>117</i><i>117</i>
+                    <span class="ui-diff__code"
+                      ><span class="k">const</span> I = <span class="f">inertia</span>(M, R);</span
+                    >
+                  </div>
+                  <div class="ui-diff__ln is-add">
+                    <i></i><i>118</i>
+                    <span class="ui-diff__code"
+                      ><span class="k">const</span> k = (<span class="n">8</span> * Math.PI * I) / a
+                      ** <span class="n">4</span>;</span
+                    >
+                  </div>
+                  <div class="ui-diff__ln is-target" data-diff-target>
+                    <i>119</i><i>119</i>
+                    <span class="ui-diff__code"
+                      ><span class="k">return</span>
+                      <mark class="ui-diff__w">k * (l / T)</mark>;</span
+                    >
+                  </div>
+                  <div class="ui-diff__sug" data-diff-sug>
+                    <div class="ui-diff__ln is-add">
+                      <i></i><i>119</i>
+                      <span class="ui-diff__code"
+                        ><span class="k">return</span>
+                        <mark class="ui-diff__w">k * (l / (T * T))</mark>;</span
+                      >
+                    </div>
+                  </div>
+                  <div class="ui-diff__thread">
+                    <div class="ui-diff__by">
+                      <span class="ui-avatar" data-tone="4">CB</span>
+                      <span class="ui-diff__name">Appendix A</span>
+                      <span class="ui-diff__time">p.10</span>
+                      <span class="ui-spacer"></span>
+                      <span class="ui-diff__act" data-diff-act>
+                        <button
+                          class="ui-btn ui-btn--sm ui-diff__apply"
+                          type="button"
+                          tabindex="-1"
+                          data-diff-apply
+                        >
+                          <span class="ui-diff__lbl">Apply T² fix</span
+                          ><i class="ui-diff__spin" aria-hidden="true"></i>
+                        </button>
+                        <span class="ui-chip ui-diff__done">Verified</span>
+                      </span>
+                    </div>
+                    <div class="ui-diff__msg">Square T per Appendix A η = k·(l/T²).</div>
+                  </div>
+                  <div class="ui-diff__ln">
+                    <i>120</i><i>120</i>
+                    <span class="ui-diff__code"
+                      ><span class="k">const</span> si = eta * <span class="n">0.1</span>;</span
+                    >
+                  </div>
+                  <div class="ui-diff__ln">
+                    <i>121</i><i>121</i>
+                    <span class="ui-diff__code"
+                      ><span class="k">return</span> <span class="f">reading</span>(eta);</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section g2 g2m" id="capabilities" aria-labelledby="capabilities-h">
+        <div class="wrap">
+          <div class="group">
+            <div class="section-head">
+              <h2 id="capabilities-h">
+                Physics workbench features.
+                <span class="muted">Provenance, error curves, and offline cache.</span>
+              </h2>
+            </div>
+            <div class="grid">
+              <article class="card card--row card--open span-6">
+                <h3>Physics measurement specifications</h3>
+                <p>
+                  Typed readings tag model calculations, manual stopwatch timing, and handbook
+                  datasets on screen and inside exported CSV sheets.
+                </p>
+                <div class="panel" data-fx="gradient-mesh" data-fx-seed="17">
+                  <div class="stage stage--fade-b">
+                    <div class="at-rise fit" style="--fit-max: 420px; --ay: 28px">
+                      <div
+                        class="ui ui-panel ui-files"
+                        data-ui="files"
+                        data-reading="Checking {n} of {total} records"
+                      >
+                        <div class="ui-files__status">
+                          <span class="ui-dot"></span
+                          ><span data-files-status>6 provenance records verified</span>
+                        </div>
+                        <ul class="ui-files__grid">
+                          <li class="ui-file is-done">
+                            <span class="ui-file__icon"
+                              ><img src="./assets/icons/ui-sliders-horizontal.svg" alt=""
+                            /></span>
+                            <span class="ui-file__name">Model Period</span>
+                            <span class="ui-file__kind">SIMULATED</span>
+                            <span class="ui-file__bar"><i></i></span>
+                            <span class="ui-file__check"
+                              ><svg viewBox="0 0 16 16" aria-hidden="true">
+                                <path
+                                  d="m4.5 8.2 2.3 2.3 4.7-5"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="2"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                /></svg
+                            ></span>
+                          </li>
+                          <li class="ui-file is-done">
+                            <span class="ui-file__icon"
+                              ><img src="./assets/icons/ui-book-open.svg" alt=""
+                            /></span>
+                            <span class="ui-file__name">50-Trial Set</span>
+                            <span class="ui-file__kind">Handbook</span>
+                            <span class="ui-file__bar"><i></i></span>
+                            <span class="ui-file__check"
+                              ><svg viewBox="0 0 16 16" aria-hidden="true">
+                                <path
+                                  d="m4.5 8.2 2.3 2.3 4.7-5"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="2"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                /></svg
+                            ></span>
+                          </li>
+                          <li class="ui-file is-done">
+                            <span class="ui-file__icon"
+                              ><img src="./assets/icons/ui-activity.svg" alt=""
+                            /></span>
+                            <span class="ui-file__name">Manual Timer</span>
+                            <span class="ui-file__kind">REAL</span>
+                            <span class="ui-file__bar"><i></i></span>
+                            <span class="ui-file__check"
+                              ><svg viewBox="0 0 16 16" aria-hidden="true">
+                                <path
+                                  d="m4.5 8.2 2.3 2.3 4.7-5"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="2"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                /></svg
+                            ></span>
+                          </li>
+                          <li class="ui-file is-done">
+                            <span class="ui-file__icon"
+                              ><img src="./assets/icons/ui-file-spreadsheet.svg" alt=""
+                            /></span>
+                            <span class="ui-file__name">exp-01.csv</span>
+                            <span class="ui-file__kind">CSV Export</span>
+                            <span class="ui-file__bar"><i></i></span>
+                            <span class="ui-file__check"
+                              ><svg viewBox="0 0 16 16" aria-hidden="true">
+                                <path
+                                  d="m4.5 8.2 2.3 2.3 4.7-5"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="2"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                /></svg
+                            ></span>
+                          </li>
+                          <li class="ui-file is-done">
+                            <span class="ui-file__icon"
+                              ><img src="./assets/icons/ui-hard-drive.svg" alt=""
+                            /></span>
+                            <span class="ui-file__name">oqt-lab v1</span>
+                            <span class="ui-file__kind">Storage</span>
+                            <span class="ui-file__bar"><i></i></span>
+                            <span class="ui-file__check"
+                              ><svg viewBox="0 0 16 16" aria-hidden="true">
+                                <path
+                                  d="m4.5 8.2 2.3 2.3 4.7-5"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="2"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                /></svg
+                            ></span>
+                          </li>
+                          <li class="ui-file is-done">
+                            <span class="ui-file__icon"
+                              ><img src="./assets/icons/ui-compass.svg" alt=""
+                            /></span>
+                            <span class="ui-file__name">Workbox SW</span>
+                            <span class="ui-file__kind">Offline PWA</span>
+                            <span class="ui-file__bar"><i></i></span>
+                            <span class="ui-file__check"
+                              ><svg viewBox="0 0 16 16" aria-hidden="true">
+                                <path
+                                  d="m4.5 8.2 2.3 2.3 4.7-5"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="2"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                /></svg
+                            ></span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card card--row card--open span-6">
+                <h3>Gaussian physics error histograms</h3>
+                <p>
+                  Histogram bins, linear regressions, and propagated power-law uncertainties run
+                  deterministically against the CBIT manual worked numbers.
+                </p>
+                <div class="panel" data-fx="gradient-mesh" data-fx-seed="29">
+                  <div class="stage stage--fade-b">
+                    <div class="at-rise fit" style="--fit-max: 400px; --ay: 28px">
+                      <div
+                        class="ui ui-panel ui-stat"
+                        data-ui="stat"
+                        data-to="2.451"
+                        data-suffix=" s"
+                        data-values="12,24,48,88,52,26,14"
+                        data-prev="8,16,32,60,36,18,10"
+                      >
+                        <div class="ui-stat__head">
+                          <div class="ui-stat__top">
+                            <span class="ui-stat__label">Gaussian peak period T</span>
+                            <span class="ui-stat__range">50 trials</span>
+                          </div>
+                          <div class="ui-stat__line">
+                            <span class="ui-stat__num" data-stat-num>2.451 s</span>
+                            <span class="ui-chip ui-chip--plain ui-stat__delta">± 0.004 s</span>
+                            <span class="ui-stat__sub">7 error classes</span>
+                          </div>
+                        </div>
+                        <div class="ui-stat__chart">
+                          <svg
+                            class="ui-stat__svg"
+                            viewBox="0 0 400 120"
+                            preserveAspectRatio="none"
+                            aria-hidden="true"
+                          >
+                            <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400" />
+                            <path class="ui-stat__cover" fill-rule="evenodd" d="" />
+                            <g class="ui-stat__bars"></g>
+                          </svg>
+                          <div class="ui-stat__axis" aria-hidden="true">
+                            <span>Class I</span><span>Class IV</span><span>Class VII</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="grid">
+            <article class="card card--row card--open span-6">
+              <h3>Typed physics unit specs</h3>
+              <p>
+                Unit checks verify handbook equations, zero/NaN guards, and 3D apparatus label
+                coverage before any build ships.
+              </p>
+              <div class="panel" data-fx="gradient-mesh" data-fx-seed="43">
+                <div class="stage">
+                  <div class="at-rise fit" style="--fit-max: 440px; --ay: 24px" data-ui-loop>
+                    <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                      <div class="ui-term__head">
+                        <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="ui-term__title">oqt-lab</span>
+                        <span class="ui-meta">vitest</span>
+                        <span class="ui-spacer"></span>
+                        <span class="ui-chip ui-chip--plain ui-term__branch">main</span>
+                      </div>
+                      <div class="ui-term__screen" data-term-screen>
+                        <div class="ui-term__track" data-term-track>
+                          <div class="ui-term__ln ui-term__cmd">
+                            <span class="ui-term__cwd">~/oqt-lab</span
+                            ><span class="ui-term__sig">$</span
+                            ><span class="ui-term__typed" data-term-cmd>npm run verify</span>
+                          </div>
+                          <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter>
+                            <span class="ui-term__bar" style="--p: 1"><i></i></span
+                            ><span class="ui-term__count" data-term-count>4 of 4 suites</span>
+                          </div>
+                          <div class="ui-term__ln ui-term__log" data-term-out data-term-step>
+                            <svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true">
+                              <path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg
+                            ><span class="ui-term__path">core/physics.test.ts</span
+                            ><span class="ui-term__n">7 passed</span>
+                          </div>
+                          <div class="ui-term__ln ui-term__log" data-term-out data-term-step>
+                            <svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true">
+                              <path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg
+                            ><span class="ui-term__path">core/scene3d.test.ts</span
+                            ><span class="ui-term__n">7 passed</span>
+                          </div>
+                          <div class="ui-term__ln ui-term__log" data-term-out data-term-step>
+                            <svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true">
+                              <path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg
+                            ><span class="ui-term__path">exp-01..15/physics.test.ts</span
+                            ><span class="ui-term__n">verified</span>
+                          </div>
+                          <div class="ui-term__ln ui-term__log" data-term-out data-term-step>
+                            <svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true">
+                              <path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg
+                            ><span class="ui-term__path">scenes-structural.test.ts</span
+                            ><span class="ui-term__n">100%</span>
+                          </div>
+                          <div class="ui-term__ln ui-term__done" data-term-out data-term-done>
+                            <span class="ui-term__ok"
+                              ><svg viewBox="0 0 16 16" aria-hidden="true">
+                                <path d="m4.5 8.3 2.4 2.4 4.6-5" /></svg></span
+                            ><b>Ready</b>
+                          </div>
+                          <div class="ui-term__ln ui-term__cmd" data-term-next>
+                            <span class="ui-term__cwd">~/oqt-lab</span
+                            ><span class="ui-term__sig">$</span><span class="ui-term__typed"></span
+                            ><i class="ui-term__caret"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card--row card--open span-6">
+              <h3>Modular physics workbench core</h3>
+              <p>
+                Pure physics modules feed the shared Three.js kit, Zod storage, and CSV export with
+                zero cross-feature imports.
+              </p>
+              <div class="panel" data-fx="gradient-mesh" data-fx-seed="59">
+                <div class="dg" data-diagram data-icon-base="./assets/icons/">
+                  <script type="application/json">
+                    {
+                      "layout": "hub",
+                      "alt": "OQT Core connects Controls, Three.js 3D, Physics, CSV Export, Storage, and Handbook data.",
+                      "center": { "label": "OQT Core", "icon": "ui:cpu" },
+                      "spokes": [
+                        { "label": "3D Scene", "icon": "ui:box" },
+                        { "label": "Physics", "icon": "ui:activity" },
+                        { "label": "Controls", "icon": "ui:sliders-horizontal" },
+                        { "label": "CSV Export", "icon": "ui:file-spreadsheet" },
+                        { "label": "Storage", "icon": "ui:hard-drive" },
+                        { "label": "Handbook", "icon": "ui:book-open" }
+                      ]
+                    }
+                  </script>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section"
+        id="statement"
+        data-moment="letters-assemble"
+        aria-labelledby="statement-h"
+      >
+        <div class="wrap">
+          <h2 id="statement-h" class="mo-la__type">All 15 physics setups.</h2>
+          <p class="mo-la__sub">
+            Sixty-one handbook formulas and 214 viva questions validated against the 2026–27 CBIT
+            Optics and Quantum Technology manual.
+          </p>
+          <ul class="rows statement-rows">
+            <li>
+              <span class="rows__name">Prescribed lab experiments</span
+              ><span class="rows__value">15 interactive stations</span>
+            </li>
+            <li>
+              <span class="rows__name">Handbook equations checked</span
+              ><span class="rows__value">61 Appendix A formulas</span>
+            </li>
+            <li>
+              <span class="rows__name">Oral examination preparation</span
+              ><span class="rows__value">214 viva questions &amp; answers</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section
+        class="section ground-inverse"
+        id="syllabus"
+        data-moment="iris-opens"
+        data-moment-opts='{"from":"base"}'
+        aria-labelledby="syllabus-h"
+      >
+        <div class="wrap">
+          <div class="grid grid--top fill">
+            <div class="span-5">
+              <div class="section-head">
+                <h2 id="syllabus-h">
+                  Course 26PYC02 syllabus.
+                  <span class="muted">Fifteen prescribed experiments in manual order.</span>
+                </h2>
+              </div>
+              <p>
+                Open any experiment to inspect its handbook apparatus in 3D, adjust controls, and
+                export readings.
+              </p>
+              <p>
+                <a class="link" href="?lab=catalog" data-route="#/experiments"
+                  >Open full 15-experiment catalog</a
+                >
+              </p>
+            </div>
+            <div class="span-6 start-7">
+              <ul class="rows">
+                <li>
+                  <a class="rows__name" href="?lab=exp-01&src=syl" data-route="#/experiments/exp-01"
+                    >01 · Error Analysis – Torsional Pendulum</a
+                  ><span class="rows__value">Pages 1–5</span>
+                </li>
+                <li>
+                  <a class="rows__name" href="?lab=exp-02" data-route="#/experiments/exp-02"
+                    >02–03 · Newton’s Rings &amp; Laser Wavelength</a
+                  ><span class="rows__value">Pages 6–13</span>
+                </li>
+                <li>
+                  <a class="rows__name" href="?lab=exp-04" data-route="#/experiments/exp-04"
+                    >04–05 · Band Gap &amp; Mercury Grating</a
+                  ><span class="rows__value">Pages 14–21</span>
+                </li>
+                <li>
+                  <a class="rows__name" href="?lab=exp-06" data-route="#/experiments/exp-06"
+                    >06–07 · Fibre NA &amp; Power Losses</a
+                  ><span class="rows__value">Pages 22–28</span>
+                </li>
+                <li>
+                  <a class="rows__name" href="?lab=exp-08" data-route="#/experiments/exp-08"
+                    >08–12 · Diode, Solar, Planck, Hall &amp; LED</a
+                  ><span class="rows__value">Pages 29–49</span>
+                </li>
+                <li>
+                  <a class="rows__name" href="?lab=exp-13" data-route="#/experiments/exp-13"
+                    >13–15 · Slits &amp; 1D Potential Box</a
+                  ><span class="rows__value">Pages 50–61</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq" aria-labelledby="faq-h">
+        <div class="wrap">
+          <div class="grid grid--top">
+            <div class="span-5">
+              <div class="section-head">
+                <h2 id="faq-h">Questions about the OQT bench</h2>
+              </div>
+              <div class="panel" style="--p-h: 340px; margin-top: var(--s-5)">
+                <div class="stage stage--fade-b">
+                  <div class="at-rise fit" style="--fit-max: 420px; --ax: 32px; --ay: 24px">
+                    <div
+                      class="ui ui-panel ui-files"
+                      data-ui="files"
+                      data-reading="Checking {n} of {total} modules"
+                    >
+                      <div class="ui-files__status">
+                        <span class="ui-dot"></span
+                        ><span data-files-status>Offline bundle ready</span>
+                      </div>
+                      <ul class="ui-files__grid">
+                        <li class="ui-file is-done">
+                          <span class="ui-file__icon"
+                            ><img src="./assets/icons/ui-sliders-horizontal.svg" alt=""
+                          /></span>
+                          <span class="ui-file__name">Configure 3D Bench</span>
+                          <span class="ui-file__kind">Controls</span>
+                          <span class="ui-file__bar"><i></i></span>
+                          <span class="ui-file__check"
+                            ><svg viewBox="0 0 16 16" aria-hidden="true">
+                              <path
+                                d="m4.5 8.2 2.3 2.3 4.7-5"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              /></svg
+                          ></span>
+                        </li>
+                        <li class="ui-file is-done">
+                          <span class="ui-file__icon"
+                            ><img src="./assets/icons/ui-activity.svg" alt=""
+                          /></span>
+                          <span class="ui-file__name">Plot Regression Curve</span>
+                          <span class="ui-file__kind">Appendix A</span>
+                          <span class="ui-file__bar"><i></i></span>
+                          <span class="ui-file__check"
+                            ><svg viewBox="0 0 16 16" aria-hidden="true">
+                              <path
+                                d="m4.5 8.2 2.3 2.3 4.7-5"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              /></svg
+                          ></span>
+                        </li>
+                        <li class="ui-file is-done">
+                          <span class="ui-file__icon"
+                            ><img src="./assets/icons/ui-file-spreadsheet.svg" alt=""
+                          /></span>
+                          <span class="ui-file__name">Export CSV &amp; PNG</span>
+                          <span class="ui-file__kind">Offline</span>
+                          <span class="ui-file__bar"><i></i></span>
+                          <span class="ui-file__check"
+                            ><svg viewBox="0 0 16 16" aria-hidden="true">
+                              <path
+                                d="m4.5 8.2 2.3 2.3 4.7-5"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              /></svg
+                          ></span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="span-6 start-7">
+              <div class="faq">
+                <details class="faq__item" open>
+                  <summary>Does the virtual lab work without internet access?</summary>
+                  <p>
+                    Yes. Workbox precaches the app, fonts, and all 15 3D labs after one online
+                    visit.
+                  </p>
+                </details>
+                <details class="faq__item" open>
+                  <summary>How are model calculations separated from manual timings?</summary>
+                  <p>
+                    Every value displays its exact source—model, handbook dataset, or manual
+                    timing—with units and error.
+                  </p>
+                </details>
+                <details class="faq__item" open>
+                  <summary>Why do some experiments show a Manual Discrepancy notice?</summary>
+                  <p>
+                    Where the CBIT printed manual has a unit slip, the bench shows the verbatim note
+                    beside exact formula math.
+                  </p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer closing" id="contact" aria-labelledby="close-h">
+      <div class="wrap">
+        <div class="closing__cta close--type">
+          <div class="section-head">
+            <h2 id="close-h">Start Experiment 01</h2>
+          </div>
+          <a class="btn btn--primary btn--xl" href="?lab=exp-01" data-route="#/experiments/exp-01"
+            >Start Lab Bench<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+              <path class="m-arrow__stem" d="M1 6h8" />
+              <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg
+          ></a>
+        </div>
+        <div class="closing__links">
+          <div class="grid">
+            <div class="span-6 stack-5">
+              <a class="nav__logo" href="?lab=home" data-route="#/">OQT Lab</a>
+              <p class="footer__lede">
+                Department of Physics · Chaitanya Bharathi Institute of Technology, Gandipet,
+                Hyderabad.
+              </p>
+            </div>
+            <div class="span-3 start-7 footer__col">
+              <h4>Experiments</h4>
+              <ul>
+                <li>
+                  <a href="?lab=exp-01&ref=foot" data-route="#/experiments/exp-01"
+                    >01 Torsional Pendulum</a
+                  >
+                </li>
+                <li>
+                  <a href="?lab=exp-02" data-route="#/experiments/exp-02">02 Newton's Rings</a>
+                </li>
+                <li>
+                  <a href="?lab=exp-05" data-route="#/experiments/exp-05">05 Diffraction Grating</a>
+                </li>
+                <li>
+                  <a href="?lab=exp-15" data-route="#/experiments/exp-15">15 Potential Box</a>
+                </li>
+              </ul>
+            </div>
+            <div class="span-3 footer__col">
+              <h4>Platform</h4>
+              <ul>
+                <li><a href="?lab=catalog" data-route="#/experiments">All 15 Setups</a></li>
+                <li><a href="#workbench">3D Workbench</a></li>
+                <li><a href="#capabilities">Measurement Rules</a></li>
+                <li><a href="#faq">Questions</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer__legal">
+            <span>© 2026 CBIT OQT Virtual Lab (26PYC02, R26)</span>
+            <div class="footer-tools">
+              <span id="offline-status-badge" class="badge badge--success" aria-live="polite"
+                >Online</span
+              >
+              <button
+                id="theme-toggle-btn"
+                type="button"
+                class="footer-theme-btn"
+                aria-label="Switch colour theme between dark and light"
+              >
+                Theme: dark
+              </button>
+            </div>
+            <details class="credits">
+              <summary>Icons via Gil Barbara SVG Logos &amp; Lucide</summary>
+              <p>
+                Local SVG icons bundled from SVG Logos (CC0-1.0) and Lucide (ISC). Fonts Gabarito,
+                Figtree, and DM Mono bundled locally under SIL Open Font License.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="actionbar" aria-label="Primary actions">
+      <a class="btn btn--primary" href="?lab=exp-01" data-route="#/experiments/exp-01"
+        >Start Lab Bench</a
+      >
+    </nav>
+
     <script type="module" src="/src/main.ts"></script>
+    <script type="module">
+      const loadKit = (p) => import(/* @vite-ignore */ new URL(p, document.baseURI).href);
+      await loadKit('assets/system.js');
+      await Promise.all([
+        loadKit('assets/motion/motion.js'),
+        loadKit('assets/layout/layout.js'),
+        loadKit('assets/diagrams/mount.js')
+      ]);
+    </script>
   </body>
 </html>

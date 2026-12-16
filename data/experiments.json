@@ -61,7 +61,7 @@
           "min": 40,
           "max": 100,
           "step": 1,
-          "defaultValue": 80.0
+          "defaultValue": 80
         },
         {
           "key": "discMassG",
@@ -70,14 +70,14 @@
           "min": 500,
           "max": 2000,
           "step": 50,
-          "defaultValue": 1000.0
+          "defaultValue": 1000
         },
         {
           "key": "discRadiusCm",
           "label": "Disc Radius (R)",
           "unit": "cm",
-          "min": 4.0,
-          "max": 12.0,
+          "min": 4,
+          "max": 12,
           "step": 0.25,
           "defaultValue": 7.5
         },
@@ -115,8 +115,8 @@
         },
         {
           "parameterKey": "discRadiusCm",
-          "min": 3.0,
-          "max": 15.0,
+          "min": 3,
+          "max": 15,
           "message": "Disc radius R must be in cm (3–15 cm)."
         }
       ],
@@ -338,7 +338,7 @@
       "subtitle": "Determination of the Radius of Curvature (R) of a Plano-Convex Lens by Thin-Film Interference",
       "category": "Wave Optics (Interference)",
       "manualPage": 6,
-      "status": "planned",
+      "status": "beta",
       "aim": "To determine the radius of curvature (R) of a given plano-convex lens by forming Newton’s Rings using monochromatic sodium light.",
       "apparatus": [
         {
@@ -367,7 +367,44 @@
           "purpose": "Reading lens magnifies the vernier divisions of the travelling microscope; spherometer provides an optional mechanical check of R."
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "key": "radiusOfCurvatureCm",
+          "label": "Lens Radius of Curvature (R)",
+          "unit": "cm",
+          "min": 60,
+          "max": 150,
+          "step": 0.5,
+          "defaultValue": 100.12
+        },
+        {
+          "key": "wavelengthA",
+          "label": "Monochromatic Wavelength (λ)",
+          "unit": "Å",
+          "min": 4000,
+          "max": 7000,
+          "step": 1,
+          "defaultValue": 5893
+        },
+        {
+          "key": "ringOrder",
+          "label": "Selected Dark Ring Order (n)",
+          "unit": "",
+          "min": 1,
+          "max": 18,
+          "step": 1,
+          "defaultValue": 10
+        },
+        {
+          "key": "microscopeOffsetCm",
+          "label": "Travelling Microscope Sweep",
+          "unit": "cm",
+          "min": -0.8,
+          "max": 0.8,
+          "step": 0.001,
+          "defaultValue": 0
+        }
+      ],
       "checks": [],
       "formulas": [
         {
@@ -539,7 +576,7 @@
       "subtitle": "Determination of the Wavelength (λ) of a Semiconductor Red Laser Using a Transmission Diffraction Grating",
       "category": "Laser Optics & Diffraction",
       "manualPage": 10,
-      "status": "planned",
+      "status": "beta",
       "aim": "To determine the wavelength (λ) of the given semiconductor red laser using a plane transmission diffraction grating.",
       "apparatus": [
         {
@@ -568,7 +605,44 @@
           "purpose": "Measures the grating-to-screen distance y (cm) and the distance 2x (cm) between symmetric nth-order maxima (LC = 0.1 cm)."
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "key": "wavelengthA",
+          "label": "Laser Wavelength (λ)",
+          "unit": "Å",
+          "min": 4000,
+          "max": 7000,
+          "step": 1,
+          "defaultValue": 6536.1
+        },
+        {
+          "key": "gratingLinesPerCm",
+          "label": "Grating Ruling (N)",
+          "unit": "lines/cm",
+          "min": 500,
+          "max": 6000,
+          "step": 100,
+          "defaultValue": 1000
+        },
+        {
+          "key": "screenDistanceYCm",
+          "label": "Grating-to-Screen Distance (y)",
+          "unit": "cm",
+          "min": 20,
+          "max": 150,
+          "step": 1,
+          "defaultValue": 60
+        },
+        {
+          "key": "orderN",
+          "label": "Diffraction Order (n)",
+          "unit": "",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "defaultValue": 1
+        }
+      ],
       "checks": [],
       "formulas": [
         {
@@ -740,7 +814,7 @@
       "subtitle": "Determination of the Forbidden Energy Band Gap (Eg ) of a Reverse-Biased P-N Junction Diode",
       "category": "Semiconductor Physics",
       "manualPage": 14,
-      "status": "planned",
+      "status": "beta",
       "aim": "To determine the forbidden energy gap (Eg) of a given semiconductor (Germanium or Silicon P-N junction diode) by studying the variation of reverse saturation current/resistance with temperature.",
       "apparatus": [
         {
@@ -769,7 +843,35 @@
           "purpose": "Heats the diode up to 70°C and measures its instantaneous temperature T (°C) during natural cooling. Read temperature and current simultaneously without parallax."
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "key": "tempC",
+          "label": "Bath Temperature (t)",
+          "unit": "°C",
+          "min": 25,
+          "max": 75,
+          "step": 0.5,
+          "defaultValue": 55
+        },
+        {
+          "key": "reverseVoltageV",
+          "label": "Reverse Bias Voltage (V)",
+          "unit": "V",
+          "min": 1,
+          "max": 15,
+          "step": 0.5,
+          "defaultValue": 2
+        },
+        {
+          "key": "trueEgEv",
+          "label": "Diode Energy Gap Preset (Eg)",
+          "unit": "eV",
+          "min": 0.6,
+          "max": 1.15,
+          "step": 0.01,
+          "defaultValue": 0.693
+        }
+      ],
       "checks": [],
       "formulas": [
         {
@@ -940,7 +1042,7 @@
       "subtitle": "Determination of Mercury Yellow Doublet Wavelengths (y1, y2) Using a Spectrometer",
       "category": "Grating Spectroscopy",
       "manualPage": 18,
-      "status": "planned",
+      "status": "beta",
       "aim": "To determine the wavelengths of the mercury yellow spectral doublet lines (y1, y2) by the normal incidence method using a plane transmission diffraction grating and spectrometer.",
       "apparatus": [
         {
@@ -964,7 +1066,35 @@
           "purpose": "Spirit level levels the prism table horizontally; magnifying lens reads the fine 1' vernier divisions on V₁ and V₂."
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "key": "linesPerInch",
+          "label": "Grating Ruling (LPI)",
+          "unit": "LPI",
+          "min": 5000,
+          "max": 20000,
+          "step": 500,
+          "defaultValue": 15000
+        },
+        {
+          "key": "orderN",
+          "label": "Spectral Order (n)",
+          "unit": "",
+          "min": 1,
+          "max": 2,
+          "step": 1,
+          "defaultValue": 1
+        },
+        {
+          "key": "wavelengthNm",
+          "label": "Inspect Spectral Line (λ)",
+          "unit": "nm",
+          "min": 404.7,
+          "max": 579.2,
+          "step": 0.1,
+          "defaultValue": 577
+        }
+      ],
       "checks": [],
       "formulas": [
         {
@@ -1108,7 +1238,7 @@
       "subtitle": "Determination of Numerical Aperture (NA) and Acceptance Angle (imax) of an Optical Fibre",
       "category": "Fiber Optics",
       "manualPage": 22,
-      "status": "planned",
+      "status": "beta",
       "aim": "To determine the numerical aperture (NA) and acceptance angle (imax) of a given step-index plastic optical fibre.",
       "apparatus": [
         {
@@ -1137,7 +1267,35 @@
           "purpose": "Monitors input drive / power level when required and couples fibre segments."
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "key": "nCore",
+          "label": "Core Refractive Index (n_core)",
+          "unit": "",
+          "min": 1.44,
+          "max": 1.56,
+          "step": 0.005,
+          "defaultValue": 1.49
+        },
+        {
+          "key": "nClad",
+          "label": "Cladding Refractive Index (n_clad)",
+          "unit": "",
+          "min": 1.36,
+          "max": 1.46,
+          "step": 0.005,
+          "defaultValue": 1.404
+        },
+        {
+          "key": "distanceLMm",
+          "label": "Fibre-to-Screen Distance (L)",
+          "unit": "mm",
+          "min": 5,
+          "max": 40,
+          "step": 1,
+          "defaultValue": 20
+        }
+      ],
       "checks": [],
       "formulas": [
         {
@@ -1289,7 +1447,7 @@
       "subtitle": "Determination of Optical Power Losses Due to Macro-Bending, Cable Length, and In-Line Adaptor",
       "category": "Fiber Optics Attenuation",
       "manualPage": 25,
-      "status": "planned",
+      "status": "beta",
       "aim": "To determine the optical power losses due to macro-bending (1, 2, and 3 turns on a mandrel), unit cable length (1 m), and an in-line splice adaptor in a given optical fibre.",
       "apparatus": [
         {
@@ -1318,7 +1476,44 @@
           "purpose": "Couples the 1 m and 3 m fibre cables end-to-end; ensure both fibre tips meet squarely at the center of the adaptor."
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "key": "launchPowerUw",
+          "label": "Launch Power P_o0",
+          "unit": "μW",
+          "min": 10,
+          "max": 50,
+          "step": 0.5,
+          "defaultValue": 24.2
+        },
+        {
+          "key": "bendTurns",
+          "label": "Mandrel Wrap Turns (n)",
+          "unit": "turns",
+          "min": 0,
+          "max": 3,
+          "step": 1,
+          "defaultValue": 1
+        },
+        {
+          "key": "mandrelRadiusMm",
+          "label": "Mandrel Radius (r)",
+          "unit": "mm",
+          "min": 6,
+          "max": 20,
+          "step": 1,
+          "defaultValue": 10
+        },
+        {
+          "key": "cableLengthM",
+          "label": "Test Cable Length (L)",
+          "unit": "m",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "defaultValue": 1
+        }
+      ],
       "checks": [],
       "formulas": [
         {
@@ -1485,7 +1680,7 @@
       "subtitle": "Study of Forward and Reverse Bias I-V Characteristics and Calculation of Diode Resistance",
       "category": "Semiconductor Devices",
       "manualPage": 29,
-      "status": "planned",
+      "status": "beta",
       "aim": "To study the current-voltage (I-V ) characteristics of a P-N junction diode and to calculate the resistance of the diode in forward bias (RF.B ) and reverse bias (RR.B ).",
       "apparatus": [
         {
@@ -1514,7 +1709,35 @@
           "purpose": "Protects the diode from excessive forward current thermal burnout."
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "key": "biasMode",
+          "label": "Bias Polarity (0=Fwd, 1=Rev)",
+          "unit": "",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "defaultValue": 0
+        },
+        {
+          "key": "voltageV",
+          "label": "Applied DC Voltage |V|",
+          "unit": "V",
+          "min": 0,
+          "max": 15,
+          "step": 0.05,
+          "defaultValue": 0.75
+        },
+        {
+          "key": "diodeType",
+          "label": "Diode Material (0=Si, 1=Ge)",
+          "unit": "",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "defaultValue": 0
+        }
+      ],
       "checks": [],
       "formulas": [
         {
@@ -1661,7 +1884,7 @@
       "subtitle": "Photovoltaic I-V Characteristics, Fill Factor (FF), Efficiency (η), and Series Resistance (Rs)",
       "category": "Optoelectronics / Photovoltaics",
       "manualPage": 33,
-      "status": "planned",
+      "status": "beta",
       "aim": "To draw the I-V characteristics of a solar cell under two illumination distances and calculate (a) Fill factor (FF), (b) Efficiency (η), and (c) Series resistance (Rs).",
       "apparatus": [
         {
@@ -1685,7 +1908,35 @@
           "purpose": "Measure the output terminal voltage V (mV) in parallel and output current I (mA) in series."
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "key": "lampDistanceCm",
+          "label": "Illuminator Distance (d)",
+          "unit": "cm",
+          "min": 12,
+          "max": 35,
+          "step": 1,
+          "defaultValue": 15
+        },
+        {
+          "key": "loadResistanceOhm",
+          "label": "Variable Load Resistance (R_L)",
+          "unit": "Ω",
+          "min": 1,
+          "max": 500,
+          "step": 1,
+          "defaultValue": 20
+        },
+        {
+          "key": "cellAreaCm2",
+          "label": "Active Cell Area (A)",
+          "unit": "cm²",
+          "min": 2,
+          "max": 12,
+          "step": 0.5,
+          "defaultValue": 4
+        }
+      ],
       "checks": [],
       "formulas": [
         {
@@ -1862,7 +2113,7 @@
       "subtitle": "Photoelectric I-V Characteristics of a Vacuum Photocell and Determination of Planck’s Constant (h)",
       "category": "Quantum Mechanics (Photoelectric)",
       "manualPage": 37,
-      "status": "planned",
+      "status": "beta",
       "aim": "(i) To draw the I-V characteristics of a given vacuum photocell under white light of different intensities, and (ii) to determine Planck’s constant (h) by measuring the stopping potential for optical filters of different wavelengths.",
       "apparatus": [
         {
@@ -1891,7 +2142,44 @@
           "purpose": "Detects the small photoelectric current and identifies the exact retarding voltage where current reduces to zero."
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "key": "filterIndex",
+          "label": "Optical Filter (1:Blue 4725Å, 2:Green 5290Å, 3:Orange 6150Å)",
+          "unit": "idx",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "defaultValue": 1
+        },
+        {
+          "key": "biasVoltageV",
+          "label": "Collector Bias Voltage (V)",
+          "unit": "V",
+          "min": -1.5,
+          "max": 3,
+          "step": 0.02,
+          "defaultValue": 0.5
+        },
+        {
+          "key": "lampDistanceCm",
+          "label": "Lamp House Distance (d)",
+          "unit": "cm",
+          "min": 15,
+          "max": 30,
+          "step": 1,
+          "defaultValue": 15
+        },
+        {
+          "key": "workFunctionEv",
+          "label": "Cathode Work Function (φ₀)",
+          "unit": "eV",
+          "min": 1.6,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 1.85
+        }
+      ],
       "checks": [],
       "formulas": [
         {
@@ -2040,7 +2328,7 @@
       "subtitle": "Determination of Hall Coefficient (RH ), Carrier Concentration (n), and Carrier Mobility (μ)",
       "category": "Solid State Carrier Transport",
       "manualPage": 41,
-      "status": "planned",
+      "status": "beta",
       "aim": "To determine the Hall coefficient (Hall Constant, RH ), carrier concentration (n), and mobility of charge carriers (μ) of a given semiconducting material (Germanium crystal).",
       "apparatus": [
         {
@@ -2064,7 +2352,44 @@
           "purpose": "Measures the magnetic flux density B_Z (Gauss) between the electromagnet pole pieces."
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "key": "specimenCurrentMa",
+          "label": "Specimen Current (I_x)",
+          "unit": "mA",
+          "min": 0.5,
+          "max": 6,
+          "step": 0.5,
+          "defaultValue": 2.5
+        },
+        {
+          "key": "magneticFieldGauss",
+          "label": "Magnetic Flux Density (B_Z)",
+          "unit": "Gauss",
+          "min": 500,
+          "max": 3000,
+          "step": 100,
+          "defaultValue": 1500
+        },
+        {
+          "key": "waferThicknessCm",
+          "label": "Crystal Thickness (d)",
+          "unit": "cm",
+          "min": 0.02,
+          "max": 0.1,
+          "step": 0.01,
+          "defaultValue": 0.05
+        },
+        {
+          "key": "offsetVoltageMv",
+          "label": "Zero-Field Offset (V₀)",
+          "unit": "mV",
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "defaultValue": 0.4
+        }
+      ],
       "checks": [],
       "formulas": [
         {
@@ -2242,7 +2567,7 @@
       "subtitle": "Forward-Bias I-V Characteristics of Red, Green, and Blue Light Emitting Diodes and Threshold Voltage Determi-",
       "category": "Optoelectronics (Radiative Recombination)",
       "manualPage": 46,
-      "status": "planned",
+      "status": "beta",
       "aim": "To plot the current-voltage (I-V ) characteristics of Light Emitting Diodes (Blue, Green, and Red LEDs) and determine their threshold (knee) voltages (VThreshold).",
       "apparatus": [
         {
@@ -2266,7 +2591,35 @@
           "purpose": "Voltmeter in parallel measures LED voltage V_F (Volts); milliammeter in series measures LED current I_F (mA)."
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "key": "ledColourIndex",
+          "label": "LED Colour (1:Red, 2:Green, 3:Blue)",
+          "unit": "idx",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "defaultValue": 1
+        },
+        {
+          "key": "supplyVoltageV",
+          "label": "DC Supply Voltage (V_s)",
+          "unit": "V",
+          "min": 0,
+          "max": 4.5,
+          "step": 0.1,
+          "defaultValue": 2.4
+        },
+        {
+          "key": "seriesResistanceOhm",
+          "label": "Series Resistor (R)",
+          "unit": "Ω",
+          "min": 47,
+          "max": 330,
+          "step": 10,
+          "defaultValue": 100
+        }
+      ],
       "checks": [],
       "formulas": [
         {
@@ -2376,7 +2729,7 @@
       "subtitle": "Determination of the Slit Width (e) of a Narrow Single Slit by Fraunhofer Diffraction Using Sodium Light",
       "category": "Wave Optics (Fraunhofer Diffraction)",
       "manualPage": 50,
-      "status": "planned",
+      "status": "beta",
       "aim": "To determine the slit width (e) of a given single slit by the Fraunhofer diffraction method using monochromatic sodium light (λ = 5893 Å).",
       "apparatus": [
         {
@@ -2400,7 +2753,35 @@
           "purpose": "Spirit level levels the spectrometer; travelling microscope / micrometer measures the physical slit width e directly in Step 7 for comparison."
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "key": "slitWidthMm",
+          "label": "Single Slit Width (e)",
+          "unit": "mm",
+          "min": 0.08,
+          "max": 0.3,
+          "step": 0.005,
+          "defaultValue": 0.15
+        },
+        {
+          "key": "wavelengthA",
+          "label": "Sodium Light Wavelength (λ)",
+          "unit": "Å",
+          "min": 5461,
+          "max": 6328,
+          "step": 1,
+          "defaultValue": 5893
+        },
+        {
+          "key": "diffractionOrderN",
+          "label": "Dark Minimum Order (n)",
+          "unit": "order",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "defaultValue": 1
+        }
+      ],
       "checks": [],
       "formulas": [
         {
@@ -2554,7 +2935,7 @@
       "subtitle": "Verification of Combined Interference and Diffraction Using a Double-Slit Arrangement and Laser Source",
       "category": "Wave Optics (Interference + Diffraction)",
       "manualPage": 54,
-      "status": "planned",
+      "status": "beta",
       "aim": "To verify interference, diffraction, and their combined effect (including fringe width βf , central diffraction envelope width, and missing orders) using a double-slit arrangement illuminated by a monochromatic laser source.",
       "apparatus": [
         {
@@ -2578,7 +2959,44 @@
           "purpose": "Meter scale measures slit-to-screen distance D; fine millimeter scale or travelling microscope measures bright fringe spacing β and central envelope width."
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "key": "wavelengthNm",
+          "label": "Laser Wavelength (λ)",
+          "unit": "nm",
+          "min": 532,
+          "max": 650,
+          "step": 1,
+          "defaultValue": 650
+        },
+        {
+          "key": "slitSeparationMm",
+          "label": "Slit Separation (d)",
+          "unit": "mm",
+          "min": 0.2,
+          "max": 0.8,
+          "step": 0.02,
+          "defaultValue": 0.4
+        },
+        {
+          "key": "slitWidthMm",
+          "label": "Single Slit Width (a)",
+          "unit": "mm",
+          "min": 0.05,
+          "max": 0.2,
+          "step": 0.01,
+          "defaultValue": 0.1
+        },
+        {
+          "key": "screenDistanceMm",
+          "label": "Screen Distance (D)",
+          "unit": "mm",
+          "min": 500,
+          "max": 1500,
+          "step": 50,
+          "defaultValue": 1000
+        }
+      ],
       "checks": [],
       "formulas": [
         {
@@ -2721,7 +3139,7 @@
       "subtitle": "Numerical Evaluation of Quantum Energy Eigenvalues (En) and Eigenfunctions (ψn) in a 1D Infinite Potential",
       "category": "Computational Quantum Mechanics",
       "manualPage": 58,
-      "status": "planned",
+      "status": "beta",
       "aim": "To numerically evaluate the energy eigenvalues (En) and the corresponding normalized eigenfunctions (ψn(x)) and probability densities (|ψn(x)|2) of a quantum particle (electron) confined in a one-dimensional infinite potential well using Python, and verify them against exact analytical solutions.",
       "apparatus": [
         {
@@ -2745,7 +3163,44 @@
           "purpose": "Plots and exports high-resolution graphs of the normalized eigenfunctions ψ_n(x), probability densities |ψ_n(x)|², and energy levels E_n."
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "key": "boxWidthNm",
+          "label": "Potential Well Width (L)",
+          "unit": "nm",
+          "min": 0.4,
+          "max": 2,
+          "step": 0.1,
+          "defaultValue": 1
+        },
+        {
+          "key": "quantumNumberN",
+          "label": "Quantum State Number (n)",
+          "unit": "state",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "defaultValue": 1
+        },
+        {
+          "key": "gridPointsN",
+          "label": "Finite-Difference Grid Points (N)",
+          "unit": "pts",
+          "min": 20,
+          "max": 60,
+          "step": 4,
+          "defaultValue": 40
+        },
+        {
+          "key": "massMultiplier",
+          "label": "Particle Mass (m / mₑ)",
+          "unit": "mₑ",
+          "min": 0.5,
+          "max": 4,
+          "step": 0.5,
+          "defaultValue": 1
+        }
+      ],
       "checks": [],
       "formulas": [
         {

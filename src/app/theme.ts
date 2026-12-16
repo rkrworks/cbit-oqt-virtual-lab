@@ -1,75 +1,56 @@
 /**
- * Theme manager supporting light / dark / system modes and respecting prefers-color-scheme.
+ * Theme Controller aligned with tasteskill green-black-bone palette:
+ * 'dark' (#161c1a / #e3e2da) default, plus high-contrast 'light' (#e3e2da / #161c1a).
  */
-export type ThemeMode = 'system' | 'light' | 'dark';
+export type ThemeMode = 'system' | 'dark' | 'light';
 
 const THEME_STORAGE_KEY = 'oqt-lab-theme';
 
 export interface ThemeController {
   getMode(): ThemeMode;
-  getResolvedTheme(): 'light' | 'dark';
   setMode(mode: ThemeMode): void;
   cycle(): ThemeMode;
-  subscribe(listener: (resolved: 'light' | 'dark', mode: ThemeMode) => void): () => void;
 }
 
 export function createThemeController(): ThemeController {
-  let mode: ThemeMode = 'system';
+  let mode: ThemeMode = 'dark';
   try {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === 'light' || saved === 'dark' || saved === 'system') {
       mode = saved;
     }
   } catch {
-    // Ignore storage access errors
+    /* ignore storage disabled */
   }
 
-  const listeners = new Set<(resolved: 'light' | 'dark', m: ThemeMode) => void>();
-
-  const mediaQuery =
-    typeof window.matchMedia === 'function'
-      ? window.matchMedia('(prefers-color-scheme: light)')
-      : null;
-
-  const resolve = (m: ThemeMode): 'light' | 'dark' => {
-    if (m === 'light' || m === 'dark') return m;
-    return mediaQuery?.matches ? 'light' : 'dark';
+  const apply = (m: ThemeMode) => {
+    const root = document.documentElement;
+    const prefersLight =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-color-scheme: light)').matches;
+    const resolved = m === 'system' ? (prefersLight ? 'light' : 'dark') : m;
+    root.setAttribute('data-theme', resolved);
+    root.dataset.tone = resolved;
   };
 
-  const apply = () => {
-    const resolved = resolve(mode);
-    document.documentElement.setAttribute('data-theme', resolved);
-    document.documentElement.setAttribute('data-theme-mode', mode);
-    listeners.forEach((fn) => fn(resolved, mode));
-  };
-
-  mediaQuery?.addEventListener('change', () => {
-    if (mode === 'system') apply();
-  });
-
-  apply();
+  apply(mode);
 
   return {
     getMode: () => mode,
-    getResolvedTheme: () => resolve(mode),
     setMode(next: ThemeMode) {
       mode = next;
+      apply(next);
       try {
-        window.localStorage.setItem(THEME_STORAGE_KEY, mode);
+        window.localStorage.setItem(THEME_STORAGE_KEY, next);
       } catch {
-        // Ignore storage errors
+        /* ignore */
       }
-      apply();
     },
     cycle() {
-      const order: readonly ThemeMode[] = ['system', 'dark', 'light'];
-      const next = order[(order.indexOf(mode) + 1) % order.length] ?? 'system';
+      const order: readonly ThemeMode[] = ['dark', 'light', 'system'];
+      const next = order[(order.indexOf(mode) + 1) % order.length] ?? 'dark';
       this.setMode(next);
       return next;
-    },
-    subscribe(listener) {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
     }
   };
 }

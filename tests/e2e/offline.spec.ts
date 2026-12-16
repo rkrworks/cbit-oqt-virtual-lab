@@ -45,7 +45,7 @@ test.describe('Offline PWA load after first visit', () => {
     // Reload completely from Workbox precache (zero network responses allowed)
     await page.reload();
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
-      'Optics & Quantum Technology Virtual Lab'
+      'Physics workbench for CBIT labs'
     );
 
     // Navigate to Exp 01 while offline

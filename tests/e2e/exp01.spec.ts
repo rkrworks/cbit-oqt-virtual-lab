@@ -1,16 +1,37 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Experiment 01 (Torsional Pendulum) end-to-end flow', () => {
-  test('adjusts parameter, takes simulated & real readings, loads sample data, and shows badges', async ({
+  test('adjusts parameter, verifies 3D apparatus labels/draw-calls, takes readings, and saves screenshots', async ({
     page
   }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/#/experiments/exp-01');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Torsional Pendulum');
 
     // Manual Discrepancy box from handbook must be visible
     await expect(page.getByLabel('Handbook manual discrepancy notice')).toBeVisible();
 
-    // Adjust wire length slider
+    // Wait for lazy 3D scene mount and verify WebGL draw calls budget (< 350)
+    const canvas = page.locator('canvas.scene-canvas');
+    await expect(canvas).toHaveAttribute('data-webgl', 'true', { timeout: 10000 });
+    const drawCalls = Number(await canvas.getAttribute('data-draw-calls'));
+    expect(drawCalls).toBeGreaterThan(0);
+    expect(drawCalls).toBeLessThan(350);
+
+    // Click an accessible apparatus chip and confirm handbook purpose opens
+    await page.getByRole('button', { name: 'Screw Gauge' }).click();
+    await expect(page.locator('.part-inspector')).toContainText('Screw Gauge:');
+
+    // Test camera preset & label toggle controls
+    await page.getByRole('button', { name: 'Set camera view to Close-up' }).click();
+    await page.getByRole('button', { name: 'Set camera view to Reset View' }).click();
+    const labelToggle = page.getByRole('button', { name: /Toggle 3D apparatus labels/i });
+    await labelToggle.click();
+    await expect(labelToggle).toHaveText('Labels: Off');
+    await labelToggle.click();
+    await expect(labelToggle).toHaveText('Labels: On');
+
+    // Adjust wire length slider and see reading change
     const lenSlider = page.locator('#param-lengthCm');
     await lenSlider.fill('90');
     await lenSlider.dispatchEvent('input');
@@ -32,5 +53,19 @@ test.describe('Experiment 01 (Torsional Pendulum) end-to-end flow', () => {
     await expect(page.locator('[data-provenance="sample"]').first()).toContainText(
       'ILLUSTRATIVE SAMPLE DATA'
     );
+
+    // Save 1280px desktop screenshot
+    await page.screenshot({
+      path: 'tests/e2e/screenshots/exp-01-1280.png',
+      fullPage: true
+    });
+
+    // Save 390px mobile screenshot
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(200);
+    await page.screenshot({
+      path: 'tests/e2e/screenshots/exp-01-390.png',
+      fullPage: true
+    });
   });
 });

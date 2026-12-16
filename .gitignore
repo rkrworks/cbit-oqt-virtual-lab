@@ -4,4 +4,5 @@ coverage/
 test-results/
 playwright-report/
 .vercel/
+.taste-skill/
 *.log

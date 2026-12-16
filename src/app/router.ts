@@ -59,6 +59,18 @@ export function createHashRouter(
 
   return {
     start() {
+      const labParam = new URLSearchParams(window.location.search).get('lab');
+      if (labParam && !window.location.hash) {
+        const target =
+          labParam === 'catalog'
+            ? '#/experiments'
+            : labParam === 'home'
+              ? '#/'
+              : /^exp-\d{2}$/.test(labParam)
+                ? `#/experiments/${labParam}`
+                : '#/';
+        window.history.replaceState(null, '', `${window.location.pathname}${target}`);
+      }
       window.addEventListener('hashchange', handleRouteChange);
       handleRouteChange();
     },

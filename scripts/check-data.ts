@@ -22,9 +22,6 @@ for (const exp of catalog.experiments) {
   if (exp.number === 1 && exp.status === 'planned') {
     throw new Error('exp-01 must not have status "planned"');
   }
-  if (exp.number >= 2 && exp.status !== 'planned') {
-    throw new Error(`${exp.id} must have status "planned" in foundation release`);
-  }
 }
 
 console.log(

@@ -15,10 +15,7 @@ import { LabStore } from './core/storage/store.js';
 import { registerAllExperiments } from './experiments/index.js';
 
 function boot(): void {
-  const root = document.getElementById('app');
-  if (!root) {
-    throw new Error('Root element #app not found');
-  }
+  const root = document.getElementById('app') ?? document.body;
 
   let shell: ShellHandle | null = null;
 

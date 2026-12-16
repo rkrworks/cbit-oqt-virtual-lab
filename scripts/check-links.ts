@@ -19,6 +19,18 @@ for (const m of assetMatches) {
     errors.push(`External URL forbidden in index.html: ${ref}`);
     continue;
   }
+  if (ref.startsWith('?')) {
+    continue;
+  }
+  if (ref.startsWith('#')) {
+    if (!ref.startsWith('#/')) {
+      const targetId = ref.slice(1);
+      if (targetId && !indexHtml.includes(`id="${targetId}"`)) {
+        errors.push(`Missing fragment target id="${targetId}" in index.html`);
+      }
+    }
+    continue;
+  }
   const clean = ref.replace(/^\.\//, '').replace(/^\//, '');
   const inRoot = existsSync(resolve(root, clean));
   const inPublic = existsSync(resolve(root, 'public', clean));

@@ -1,16 +1,18 @@
 /**
  * Experiment 01: Torsional Pendulum — Accessible Experiment View
- * Every numerical reading displayed or exported passes through Reading + ReadingDisplay / ProvenanceBadge.
+ * Lazy-loads Three.js scene via dynamic import('./scene.js'), hosts SceneViewport
+ * with camera presets, 3D label toggle, WebGL fallback, and enforces Reading provenance.
  */
 import { serializeReadingsToCSV } from '../../core/readings/provenance.js';
 import { createReading, type Reading, type ReadingSource } from '../../core/readings/reading.js';
+import type { LabSceneHandle } from '../../core/scene3d/index.js';
 import {
   Button,
   Card,
   ChartStub,
   Field,
-  ProvenanceBadge,
   ReadingDisplay,
+  SceneViewport,
   StatusBadge,
   Table,
   Tabs
@@ -23,7 +25,6 @@ import {
   computePeriodFromTimedOscillations,
   type TorsionalParams
 } from './physics.js';
-import { createTorsionalPendulumScene, type TorsionalSceneHandle } from './scene.js';
 
 interface RecordedTrial {
   readonly totalTimeSec: number;
@@ -46,7 +47,8 @@ export function mountExp01View(
 
   let trials: RecordedTrial[] = [];
   let activeSource: ReadingSource = 'simulated';
-  let sceneHandle: TorsionalSceneHandle | null = null;
+  let sceneHandle: LabSceneHandle<TorsionalParams> | null = null;
+  let disposed = false;
 
   const root = document.createElement('div');
   root.className = 'exp-page';
@@ -66,7 +68,7 @@ export function mountExp01View(
   h1.textContent = def.title;
   const aimP = document.createElement('p');
   aimP.className = 'aim-box';
-  aimP.innerHTML = `<strong>Aim:</strong> `;
+  aimP.innerHTML = '<strong>Aim:</strong> ';
   aimP.append(document.createTextNode(def.aim));
   header.append(badges, h1, aimP);
   root.append(header);
@@ -88,36 +90,14 @@ export function mountExp01View(
   const labTab = document.createElement('div');
   labTab.className = 'exp-lab-grid';
 
-  // Left: 3D Apparatus + Text Alternative
-  const sceneCard = document.createElement('section');
-  sceneCard.className = 'card';
-  const sceneTitleRow = document.createElement('div');
-  sceneTitleRow.className = 'row-between';
-  const sceneH2 = document.createElement('h2');
-  sceneH2.className = 'card__title';
-  sceneH2.textContent = '3D Torsional Pendulum Apparatus';
-  sceneTitleRow.append(sceneH2, ProvenanceBadge('simulated'));
-
-  const canvas = document.createElement('canvas');
-  canvas.className = 'scene-canvas';
-  canvas.width = 560;
-  canvas.height = 340;
-  canvas.tabIndex = 0;
-  canvas.setAttribute(
-    'aria-label',
-    'Interactive 3D Torsional Pendulum showing rigid wall clamp, steel suspension wire, circular metallic disc, stop clock, meter scale, and screw gauge. Drag to orbit, scroll to zoom, click any part to inspect.'
-  );
-
-  const partInspector = document.createElement('p');
-  partInspector.className = 'part-inspector';
-  partInspector.setAttribute('aria-live', 'polite');
-  partInspector.textContent = 'Click any 3D apparatus part to inspect its handbook purpose.';
-
-  const sceneAlt = document.createElement('p');
-  sceneAlt.className = 'muted-text';
-  sceneAlt.id = 'exp01-scene-alt';
-
-  sceneCard.append(sceneTitleRow, canvas, partInspector, sceneAlt);
+  const viewport = SceneViewport({
+    title: '3D Torsional Pendulum Apparatus',
+    apparatus: def.apparatus,
+    badgeSource: 'simulated',
+    altId: 'exp01-scene-alt',
+    canvasAriaLabel:
+      'Interactive 3D Torsional Pendulum showing circular metallic disc with central chuck nut, steel suspension wire, wall clamp with upper chuck nut, stop clock, meter scale, and screw gauge. Drag or touch to orbit, pinch or scroll to zoom, click any part to inspect.'
+  });
 
   // Right: Parameter Controls & Timing Entry
   const controlCard = document.createElement('section');
@@ -212,7 +192,7 @@ export function mountExp01View(
   actionRow.append(simBtn, sampleBtn, clearBtn, exportBtn);
 
   controlCard.append(ctrlH2, fieldsHost, livePeriodHost, manualForm, actionRow);
-  labTab.append(sceneCard, controlCard);
+  labTab.append(viewport.element, controlCard);
 
   // Results & Chart Area
   const resultsHost = document.createElement('div');
@@ -282,8 +262,10 @@ export function mountExp01View(
     livePeriodHost.innerHTML = '';
     livePeriodHost.append(ReadingDisplay(periodReading, 4), ReadingDisplay(fiveOscReading, 4));
 
-    sceneAlt.textContent = `Text alternative: Steel wire length ${params.lengthCm} cm suspending a ${params.discMassG} g circular disc of radius ${params.discRadiusCm} cm (wire radius ${params.wireRadiusCm} cm), oscillating torsionally with computed period ${modelT.toFixed(4)} s (SIMULATED).`;
-    sceneHandle?.updatePhysics(params.lengthCm, params.discRadiusCm, modelT);
+    viewport.setTextAlternative(
+      `Text alternative: Steel wire length ${params.lengthCm} cm suspending a ${params.discMassG} g circular disc of radius ${params.discRadiusCm} cm (wire radius ${params.wireRadiusCm} cm), oscillating torsionally with computed period ${modelT.toFixed(4)} s (SIMULATED).`
+    );
+    sceneHandle?.update(params);
   };
 
   const renderResults = () => {
@@ -383,8 +365,8 @@ export function mountExp01View(
       })
     ]);
 
-    // Placeholder ChartStub with accessible text table alternative
-    const chartCard = Card('Gaussian Error Distribution (Chart Placeholder)', [
+    // ChartStub with accessible text table alternative
+    const chartCard = Card('Gaussian Error Distribution', [
       ChartStub({
         title: 'Error Frequency Histogram (7 Handbook Classes)',
         xAxisLabel: 'Error Class Interval (x̄ − xᵢ)',
@@ -457,12 +439,6 @@ export function mountExp01View(
 
   ctx.container.append(root);
 
-  // Mount Three.js scene
-  sceneHandle = createTorsionalPendulumScene(canvas, def.apparatus, (part) => {
-    partInspector.textContent = `${part.name}: ${part.purpose}`;
-    ctx.announce(`Selected ${part.name}`);
-  });
-
   const setParameter = (key: string, value: number) => {
     if (key in params) {
       (params as Record<string, number>)[key] = value;
@@ -474,7 +450,6 @@ export function mountExp01View(
 
   const takeReading = (): Reading[] => {
     const modelT = computeModelPeriod(params);
-    // Deterministic-friendly tiny jitter around model period
     const jitter = (Math.random() - 0.5) * 0.04;
     const totalTimeSec = Number(((modelT + jitter) * params.nOscillations).toFixed(2));
     const period = Number((totalTimeSec / params.nOscillations).toFixed(4));
@@ -491,6 +466,40 @@ export function mountExp01View(
     return [reading];
   };
 
+  // Lazy-load Three.js scene chunk
+  void import('./scene.js').then(({ createTorsionalPendulumScene }) => {
+    if (disposed) return;
+    const handle = createTorsionalPendulumScene({
+      canvas: viewport.canvas,
+      apparatus: def.apparatus,
+      onSelectPart: (part) => {
+        viewport.showSelectedPart(part);
+        ctx.announce(`Selected ${part.name}`);
+      },
+      onParameterChange: (key, val) => {
+        setParameter(key, val);
+      },
+      onTriggerTiming: () => {
+        const readings = takeReading();
+        const first = readings[0];
+        if (first) {
+          ctx.announce(`Simulated period recorded: ${first.value.toFixed(4)} seconds`);
+          ctx.toast('Recorded SIMULATED timing trial via 3D Stop Clock.', 'info');
+        }
+      },
+      onWebGLUnavailable: () => {
+        viewport.showWebGLFallback();
+      }
+    });
+    if (disposed) {
+      handle.dispose();
+      return;
+    }
+    sceneHandle = handle;
+    viewport.bindScene(handle);
+    handle.update(params);
+  });
+
   syncModelDisplay();
   renderResults();
 
@@ -499,6 +508,8 @@ export function mountExp01View(
     takeReading,
     getScene: () => sceneHandle,
     dispose() {
+      disposed = true;
+      viewport.dispose();
       sceneHandle?.dispose();
       sceneHandle = null;
     }

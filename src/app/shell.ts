@@ -1,11 +1,13 @@
 /**
- * Application Shell: Header, Navigation, Main Content, Footer, Online/Offline Badge,
- * PWA Update Banner, Memory-Fallback Banner, and Toast System.
+ * Application Shell:
+ * Preserves tasteskill Home landing page (header.nav, main#top sections, footer.closing)
+ * and dynamically renders Catalog (#/experiments), Experiment Workbenches (#/experiments/exp-NN),
+ * Features, and 404 routes inside <main id="top"> using the exact same design system.
  */
 import type { LabStore } from '../core/storage/store.js';
 import type { ExperimentDefinition } from '../experiments/types.js';
 import { createLiveAnnouncer, ShortcutManager } from '../ui/a11y.js';
-import { Button, Card, Ring, StatusBadge, createToastManager } from '../ui/components/index.js';
+import { Button, Card, StatusBadge, createToastManager } from '../ui/components/index.js';
 import { renderErrorPanel } from './errors.js';
 import { t } from './i18n.js';
 import type { AppRegistry } from './registry.js';
@@ -29,90 +31,77 @@ export interface ShellHandle {
 }
 
 export function mountAppShell(deps: ShellDependencies): ShellHandle {
-  const announcer = createLiveAnnouncer();
+  const footerHost = document.getElementById('contact') ?? undefined;
+  const announcer = createLiveAnnouncer(footerHost);
   const toasts = createToastManager();
   const shortcuts = new ShortcutManager();
 
-  deps.root.innerHTML = '';
+  const onRouteLinkClick = (e: MouseEvent) => {
+    const target = e.target instanceof Element ? e.target.closest('a[data-route]') : null;
+    if (!(target instanceof HTMLAnchorElement)) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const route = target.dataset.route;
+    if (!route) return;
+    e.preventDefault();
+    router.navigate(route);
+  };
+  document.addEventListener('click', onRouteLinkClick);
 
-  const skipLink = document.createElement('a');
-  skipLink.href = '#main-content';
-  skipLink.className = 'skip-link';
-  skipLink.textContent = 'Skip to main content';
+  // Locate tasteskill shell landmarks from index.html, or construct minimal fallback if tested isolated
+  let bannerHost = document.getElementById('banner-host');
+  if (!bannerHost) {
+    bannerHost = document.createElement('div');
+    bannerHost.id = 'banner-host';
+    bannerHost.className = 'banner-host';
+    deps.root.append(bannerHost);
+  }
 
-  const bannerHost = document.createElement('div');
-  bannerHost.className = 'banner-host';
+  let main = document.getElementById('top');
+  if (!main) {
+    main = document.createElement('main');
+    main.id = 'top';
+    main.tabIndex = -1;
+    deps.root.append(main);
+  }
 
-  const header = document.createElement('header');
-  header.className = 'app-header';
+  // Stash initial static tasteskill Home DOM nodes via move (not clone) so mounted diagrams/fx/moments survive route switches
+  const homeStash = document.createDocumentFragment();
+  let stashCaptured = main.childNodes.length === 0;
+  let showingHome = main.childNodes.length > 0;
+  let stashNeedsKitInit = false;
 
-  const brand = document.createElement('a');
-  brand.href = '#/';
-  brand.className = 'app-brand';
-  brand.textContent = t('app.title');
+  const offlineBadge =
+    document.getElementById('offline-status-badge') ??
+    (() => {
+      const b = StatusBadge(
+        navigator.onLine ? t('status.online') : t('status.offline'),
+        navigator.onLine ? 'success' : 'warning'
+      );
+      b.id = 'offline-status-badge';
+      return b;
+    })();
 
-  const nav = document.createElement('nav');
-  nav.className = 'app-nav';
-  nav.setAttribute('aria-label', 'Primary navigation');
-
-  const homeLink = document.createElement('a');
-  homeLink.href = '#/';
-  homeLink.className = 'nav-item';
-  homeLink.textContent = t('nav.home');
-
-  const expsLink = document.createElement('a');
-  expsLink.href = '#/experiments';
-  expsLink.className = 'nav-item';
-  expsLink.textContent = `${t('nav.experiments')} (15)`;
-
-  nav.append(homeLink, expsLink);
-
-  const headerRight = document.createElement('div');
-  headerRight.className = 'header-controls';
-
-  const offlineBadge = StatusBadge(
-    navigator.onLine ? t('status.online') : t('status.offline'),
-    navigator.onLine ? 'success' : 'warning'
-  );
-  offlineBadge.id = 'offline-status-badge';
-  offlineBadge.setAttribute('aria-live', 'polite');
-
-  const themeBtn = Button({
-    label: `Theme: ${deps.theme.getMode()}`,
-    ariaLabel: 'Switch colour theme between system, dark, and light',
-    onClick: () => {
+  const themeBtn = document.getElementById('theme-toggle-btn');
+  if (themeBtn) {
+    themeBtn.textContent = `Theme: ${deps.theme.getMode()}`;
+    themeBtn.addEventListener('click', () => {
       const next = deps.theme.cycle();
       themeBtn.textContent = `Theme: ${next}`;
       announcer.announce(`Theme changed to ${next}`);
-    }
-  });
-
-  headerRight.append(offlineBadge, themeBtn);
-  header.append(brand, nav, headerRight);
-
-  const main = document.createElement('main');
-  main.id = 'main-content';
-  main.className = 'app-main';
-  main.tabIndex = -1;
-
-  const footer = document.createElement('footer');
-  footer.className = 'app-footer';
-  footer.innerHTML =
-    '<p>CBIT (Autonomous), Hyderabad · Dept. of Physics · Optics &amp; Quantum Technology Lab (26PYC02, R26) · Foundation v1.0.0</p>';
-
-  deps.root.append(skipLink, bannerHost, header, main, footer);
+    });
+  }
 
   const setOnlineStatus = (online: boolean) => {
     offlineBadge.textContent = online ? t('status.online') : t('status.offline');
     offlineBadge.className = `badge badge--${online ? 'success' : 'warning'}`;
     announcer.announce(online ? 'Connection online' : 'Working offline');
   };
+  setOnlineStatus(navigator.onLine);
   const onOnline = () => setOnlineStatus(true);
   const onOffline = () => setOnlineStatus(false);
   window.addEventListener('online', onOnline);
   window.addEventListener('offline', onOffline);
 
-  // Register global keyboard shortcuts (ignored while typing)
   shortcuts.register({
     key: 'h',
     altKey: true,
@@ -126,70 +115,84 @@ export function mountAppShell(deps: ShellDependencies): ShellHandle {
     handler: () => router.navigate('#/experiments')
   });
 
+  let firstBoot = true;
+
   const renderHome = () => {
-    const allExps = deps.registry.listExperiments();
-    const progress = deps.store.get('experiments');
-    const completed = Object.values(progress).filter((p) => p.status === 'completed').length;
-    const pct = allExps.length > 0 ? (completed / allExps.length) * 100 : 0;
-
+    delete document.documentElement.dataset.routeView;
+    if (firstBoot && showingHome) {
+      firstBoot = false;
+      return;
+    }
+    firstBoot = false;
+    if (showingHome) {
+      return;
+    }
     main.innerHTML = '';
-
-    const hero = document.createElement('section');
-    hero.className = 'hero-card card';
+    if (homeStash.childNodes.length > 0) {
+      main.append(homeStash);
+      showingHome = true;
+      window.scrollTo(0, 0);
+      window.dispatchEvent(new Event('resize'));
+      if (stashNeedsKitInit) {
+        stashNeedsKitInit = false;
+        const loadKit = (p: string) => import(/* @vite-ignore */ new URL(p, document.baseURI).href);
+        void loadKit('assets/system.js').then((m) =>
+          (m as { default?: { init?: () => void } }).default?.init?.()
+        );
+        void loadKit('assets/diagrams/diagram.js').then((m) =>
+          (m as { default?: { auto?: (root: Document) => void } }).default?.auto?.(document)
+        );
+      }
+      return;
+    }
+    showingHome = true;
+    // Isolated fallback when mounted without index.html
+    const wrap = document.createElement('div');
+    wrap.className = 'wrap';
     const h1 = document.createElement('h1');
-    h1.textContent = 'Optics & Quantum Technology Virtual Lab';
-    const lead = document.createElement('p');
-    lead.textContent =
-      'Chaitanya Bharathi Institute of Technology (CBIT), Hyderabad · Course 26PYC02 (R26). Foundation platform with Experiment 01 (Torsional Pendulum) live in 3D and all 15 prescribed handbook experiments registered.';
-    const ctaRow = document.createElement('div');
-    ctaRow.className = 'btn-row';
+    h1.textContent = 'Physics workbench for CBIT labs';
+    wrap.append(h1);
+    main.append(wrap);
+  };
 
-    const openExp1 = document.createElement('a');
-    openExp1.href = '#/experiments/exp-01';
-    openExp1.className = 'btn btn--primary';
-    openExp1.textContent = 'Launch Exp 01: Torsional Pendulum';
-
-    const browseAll = document.createElement('a');
-    browseAll.href = '#/experiments';
-    browseAll.className = 'btn';
-    browseAll.textContent = 'Browse All 15 Experiments';
-
-    ctaRow.append(openExp1, browseAll);
-    hero.append(h1, lead, ctaRow);
-
-    const statsRow = document.createElement('div');
-    statsRow.className = 'grid-3';
-
-    const progCard = Card('Lab Completion', [Ring(pct, 'Completed experiments')]);
-    const expCountCard = Card('Handbook Coverage', [
-      (() => {
-        const p = document.createElement('p');
-        p.textContent = `${allExps.length} prescribed experiments extracted verbatim from the 2026–27 CBIT Handbook (1 active reference experiment, 14 planned stubs).`;
-        return p;
-      })()
-    ]);
-    const provCard = Card('Measurement Integrity', [
-      (() => {
-        const p = document.createElement('p');
-        p.textContent =
-          'Every displayed and exported numerical value is typed as a Reading with explicit SIMULATED, ILLUSTRATIVE SAMPLE DATA, or REAL MEASUREMENT provenance.';
-        return p;
-      })()
-    ]);
-
-    statsRow.append(progCard, expCountCard, provCard);
-    main.append(hero, statsRow);
+  const makeAppContainer = (): HTMLDivElement => {
+    document.documentElement.dataset.routeView = 'app';
+    if (showingHome || !stashCaptured) {
+      if (document.documentElement.dataset.ready !== '1') {
+        stashNeedsKitInit = true;
+      }
+      while (main.firstChild) {
+        homeStash.append(main.firstChild);
+      }
+      stashCaptured = true;
+      showingHome = false;
+    } else {
+      main.innerHTML = '';
+    }
+    const outer = document.createElement('div');
+    outer.className = 'app-view';
+    const wrap = document.createElement('div');
+    wrap.className = 'wrap';
+    outer.append(wrap);
+    main.append(outer);
+    window.scrollTo(0, 0);
+    return wrap;
   };
 
   const renderExperimentList = () => {
+    firstBoot = false;
     const allExps = deps.registry.listExperiments();
-    main.innerHTML = '';
+    const wrap = makeAppContainer();
 
+    const header = document.createElement('header');
+    header.className = 'exp-header';
     const h1 = document.createElement('h1');
     h1.textContent = 'Prescribed Experiments (1–15)';
     const sub = document.createElement('p');
-    sub.className = 'muted-text';
-    sub.textContent = 'Manual order from CBIT 26PYC02 (R26) Handbook.';
+    sub.className = 'aim-box';
+    sub.textContent =
+      'All fifteen setups in exact CBIT 26PYC02 (R26) Handbook order with 3D apparatus, physics calculations, and viva questions.';
+    header.append(h1, sub);
 
     const list = document.createElement('div');
     list.className = 'grid-3';
@@ -220,15 +223,24 @@ export function mountAppShell(deps: ShellDependencies): ShellHandle {
       meta.className = 'muted-text';
       meta.textContent = `${exp.category} · ${exp.apparatus.length} apparatus · ${exp.viva.length} viva Q&As`;
 
-      card.append(top, title, aim, meta);
+      const actionWrap = document.createElement('div');
+      actionWrap.className = 'btn-row';
+      const launch = document.createElement('a');
+      launch.href = `#/experiments/${exp.id}`;
+      launch.className = 'btn btn--primary';
+      launch.textContent = 'Open Experiment';
+      actionWrap.append(launch);
+
+      card.append(top, title, aim, meta, actionWrap);
       list.append(card);
     }
 
-    main.append(h1, sub, list);
+    wrap.append(header, list);
   };
 
   const renderNotFound = (badPath: string) => {
-    main.innerHTML = '';
+    firstBoot = false;
+    const wrap = makeAppContainer();
     const h1 = document.createElement('h1');
     h1.textContent = t('notFound.title');
     const p = document.createElement('p');
@@ -237,16 +249,16 @@ export function mountAppShell(deps: ShellDependencies): ShellHandle {
     home.href = '#/';
     home.className = 'btn btn--primary';
     home.textContent = t('notFound.home');
-    main.append(Card(undefined, [h1, p, home]));
+    wrap.append(Card(undefined, [h1, p, home]));
   };
 
   const mountExperimentSafe = (exp: ExperimentDefinition): (() => void) => {
-    main.innerHTML = '';
+    firstBoot = false;
+    const wrap = makeAppContainer();
     const host = document.createElement('div');
     host.className = 'experiment-host';
-    main.append(host);
+    wrap.append(host);
 
-    // Record visit in store
     deps.store.update('experiments', (current) => {
       const prev = current[exp.id] ?? {
         status: 'not_started' as const,
@@ -285,12 +297,16 @@ export function mountAppShell(deps: ShellDependencies): ShellHandle {
     }
   };
 
+  const updateNavCurrent = (route: RouteMatch) => {
+    const expNav = document.querySelector('header.nav a[href="#/experiments"]');
+    const catNav = document.querySelector('header.nav .nav__actions a[href="#/experiments"]');
+    const isExp = route.view === 'experiments' || route.view === 'experiment';
+    expNav?.setAttribute('aria-current', isExp ? 'page' : 'false');
+    catNav?.setAttribute('aria-current', route.view === 'experiments' ? 'page' : 'false');
+  };
+
   const router = createHashRouter((route: RouteMatch) => {
-    homeLink.setAttribute('aria-current', route.view === 'home' ? 'page' : 'false');
-    expsLink.setAttribute(
-      'aria-current',
-      route.view === 'experiments' || route.view === 'experiment' ? 'page' : 'false'
-    );
+    updateNavCurrent(route);
 
     if (route.view === 'home') {
       renderHome();
@@ -309,14 +325,15 @@ export function mountAppShell(deps: ShellDependencies): ShellHandle {
       return mountExperimentSafe(exp);
     }
     if (route.view === 'feature') {
+      firstBoot = false;
       const feat = deps.registry.getFeatureByRoute(route.route);
       if (!feat) {
         renderNotFound(route.route);
         return;
       }
-      main.innerHTML = '';
+      const wrap = makeAppContainer();
       const cleanup = feat.mount({
-        container: main,
+        container: wrap,
         store: deps.store,
         announce: (msg) => announcer.announce(msg),
         toast: (msg, kind) => toasts.show(msg, kind),
@@ -360,7 +377,8 @@ export function mountAppShell(deps: ShellDependencies): ShellHandle {
     showUpdateBanner,
     showMemoryFallbackBanner,
     showFatalError(message: string, stack?: string) {
-      renderErrorPanel(main, { message, stack, timestamp: new Date().toISOString() });
+      const wrap = makeAppContainer();
+      renderErrorPanel(wrap, { message, stack, timestamp: new Date().toISOString() });
     },
     dispose() {
       router.dispose();
@@ -369,6 +387,7 @@ export function mountAppShell(deps: ShellDependencies): ShellHandle {
       toasts.dispose();
       window.removeEventListener('online', onOnline);
       window.removeEventListener('offline', onOffline);
+      document.removeEventListener('click', onRouteLinkClick);
     }
   };
 }

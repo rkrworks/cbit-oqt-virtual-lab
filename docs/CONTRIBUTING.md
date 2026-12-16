@@ -1,55 +1,47 @@
 # Contributing Guide (`oqt-lab`)
 
-This guide lets any developer add a new **Experiment** or **Feature** on top of the foundation without needing to ask anyone.
+This guide lets any developer add, maintain, or extend an **Experiment** or **Feature** while preserving handbook fidelity, strict TypeScript hygiene, 3D resource safety, and accessibility.
 
-## 1. How to Add a New Experiment (e.g., Upgrading `exp-02` from `"planned"` to `"beta"`)
+## 1. How to Add or Upgrade an Experiment (Using `sharedWorkbench` & `core/scene3d`)
 
-1. **Verify Handbook Source:** Open `data/experiments.json` and review the `exp-02` entry against `CBIT_OQT_LAB_ULTIMATE_INTERNAL_EXAM_HANDBOOK_2026_27.pdf`. Add `parameters` and `checks`, and set `"status": "beta"`. Never invent formulas or results; if a page is unclear, put `"[Check against handbook]"` and note it in [QA_CHECKLIST.md](QA_CHECKLIST.md).
-2. **Write Pure Physics (`src/experiments/exp-02/physics.ts`):**
-   - Import ONLY from `../../core/physics/index.js`.
-   - Implement exact handbook formulas and uncertainty propagation.
-3. **Write Worked-Example Unit Tests (`src/experiments/exp-02/physics.test.ts`):**
-   - Recompute the handbook's Section 8 worked example by hand in a comment and assert the calculation.
-   - Test edge cases: `0`, negative numbers, `NaN`, division by zero, and parameter boundaries.
-4. **Build 3D Scene (`src/experiments/exp-02/scene.ts`):**
-   - Label every component from the handbook's apparatus list.
-   - Implement `dispose()` to cancel `requestAnimationFrame`, remove event listeners, and call `.dispose()` on every geometry, material, texture, and `WebGLRenderer`.
-5. **Build Accessible View (`src/experiments/exp-02/view.ts`):**
-   - Render every displayed number via `Reading` + `ReadingDisplay` / `ProvenanceBadge`.
-   - Display `def.manualDiscrepancy` whenever present.
-   - Provide a text alternative for the 3D scene and a text table alternative for any chart.
-6. **Wire Definition (`src/experiments/exp-02/definition.ts`):**
-   - Replace `createPlannedExperimentDefinition` with your `mount(ctx)` returning an `ExperimentInstance`.
+1. **Verify Handbook Source:** Open `data/experiments.json` and review the entry against `CBIT_OQT_LAB_ULTIMATE_INTERNAL_EXAM_HANDBOOK_2026_27.pdf`. Add `parameters` and `checks`, and set `"status": "beta"`. Never invent formulas or results; if a manual formula contains a discrepancy, preserve the handbook text verbatim and record a `manualDiscrepancy` object + note in [QA_CHECKLIST.md](QA_CHECKLIST.md).
+2. **Write Pure Physics (`src/experiments/exp-NN/physics.ts`):**
+   - Import ONLY from `../../core/physics/index.js` (no DOM, no Three.js).
+   - Implement exact handbook formulas, forward simulation, and trial summary helpers.
+3. **Write Worked-Example Unit Tests (`src/experiments/exp-NN/physics.test.ts`):**
+   - Recompute the handbook's Section 8 worked example and assert formula outputs, units, and edge cases (`0`, negative values, `NaN`, boundary inputs).
+4. **Build Lazy 3D Apparatus Scene (`src/experiments/exp-NN/scene.ts`):**
+   - Import shared builders from `../../core/scene3d/index.js` (`createLabScene`, `BENCH_CAMERA_PRESETS`, `createAnalogMeter`, `createDigitalMeter`, `createRotaryKnob`).
+   - Build primitive geometry (`Box`, `Cylinder`, `Torus`, `Lathe`, `Tube`, `BufferGeometry`) — reuse `InstancedMesh` for repeated ticks/bolts/pins to keep draw calls well under `350`.
+   - Call `ctx.registerPart({ item: ctx.getPartByIndex(k), object, codePartName, anchorOffset: [x, y, z] })` for **every** item in `data/experiments.json`'s `apparatus` array.
+   - Register every manually created `BufferGeometry`, `Material`, `CanvasTexture`, and meter handle via `ctx.registerDisposable(...)` so `dispose()` returns WebGL geometries and textures to zero baseline.
+   - Wire `ctx.setUpdater(p => ...)` so changing parameters updates physical animation/meshes/meters dynamically, and wire `ctx.setReadingsProvider(...)` to emit typed `Reading` objects.
+5. **Document Parts Checklist (`src/experiments/exp-NN/APPARATUS.md`):**
+   - List each JSON apparatus ID, handbook name, 3D code object/group name, label text, and status.
+6. **Wire Definition (`src/experiments/exp-NN/definition.ts`):**
+   - Call `mountSharedWorkbench(def, ctx, { defaultParams, ..., loadScene: () => import('./scene.js').then(...) })` so the scene bundle loads lazily via Vite code-splitting.
+   - Supply explicit accessible `altText`, `sampleDataset` (handbook sample data), `manualEntry` (real measurement input where applicable), `analyzeTrials` (including `ChartStub` configuration with OLS regression when linear), and set `isComputational: true` for non-physical computational modules (e.g., `exp-15`).
+7. **Register Structural & E2E Tests:**
+   - Add the scene creator to `tests/unit/scenes-structural.test.ts` so structural apparatus-label and disposal tests automatically enforce parity with `data/experiments.json`.
 
-## 2. How to Add a New Feature (e.g., `src/features/exam-simulator/`)
+## 2. How to Add a New Feature (`src/features/<name>/`)
 
-1. Create a folder `src/features/<feature-name>/index.ts`.
-2. Export a `FeatureDefinition`:
-   ```ts
-   import type { FeatureDefinition } from '../../app/registry.js';
+1. Create `src/features/<feature-name>/index.ts` exporting a `FeatureDefinition`.
+2. Register the feature in `src/main.ts` via `registry.registerFeature(...)`.
+3. **Never import another feature directly** — communicate exclusively via `ctx.store` namespaces or `ctx.experiments`.
 
-   export const examSimulatorFeature: FeatureDefinition = {
-     id: 'exam-simulator',
-     title: 'Exam Simulator',
-     route: '/features/exam-simulator',
-     mount(ctx) {
-       // Use ctx.store, ctx.experiments, ctx.announce, ctx.toast, ctx.theme
-       return { dispose() { /* cleanup */ } };
-     }
-   };
-   ```
-3. Register the feature in `src/main.ts` via `registry.registerFeature(examSimulatorFeature)`.
-4. **Never import another feature directly** — communicate exclusively via `ctx.store` namespaces (`examAttempts`, `vivaCards`, `notebooks`, etc.) or `ctx.experiments`.
+## 3. Pre-PR Verification Gate
 
-## 3. Pre-PR Checklist (Required Before Opening a Change)
-Run the full verification gate:
+Run from `site/`:
+
 ```bash
 npm run verify
 ```
+
 Confirm:
-- [ ] `npm run typecheck` passes with zero errors (strict mode).
+- [ ] `npm run typecheck` passes with zero errors (`strict` + `noUncheckedIndexedAccess`).
 - [ ] `npm run lint` passes with zero warnings (`--max-warnings=0`).
 - [ ] `npm run format:check` passes.
-- [ ] `npm run test` passes with >= 90% coverage on `src/core` and `exp-01`.
+- [ ] `npm run test` passes (`physics.test.ts` + `scenes-structural.test.ts` + core coverage thresholds).
 - [ ] `npm run check:data` and `npm run check:links` pass (0 external runtime URLs).
-- [ ] `npm run test:e2e` passes including `a11y.spec.ts` (0 serious/critical axe issues) and `offline.spec.ts`.
+- [ ] `npm run test:e2e` passes across all 15 experiments (`a11y.spec.ts`, `experiments-all.spec.ts`, `memory.spec.ts`, `offline.spec.ts`, `smoke.spec.ts`).

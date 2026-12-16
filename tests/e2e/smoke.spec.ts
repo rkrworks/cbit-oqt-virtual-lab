@@ -6,7 +6,7 @@ test.describe('Smoke & Navigation across all 15 experiments + 404', () => {
   }) => {
     await page.goto('/#/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
-      'Optics & Quantum Technology Virtual Lab'
+      'Physics workbench for CBIT labs'
     );
 
     await page.goto('/#/experiments');
@@ -19,9 +19,7 @@ test.describe('Smoke & Navigation across all 15 experiments + 404', () => {
       const id = `exp-${String(n).padStart(2, '0')}`;
       await page.goto(`/#/experiments/${id}`);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      if (n >= 2) {
-        await expect(page.getByText('PLANNED', { exact: true }).first()).toBeVisible();
-      }
+      await expect(page.getByText('BETA', { exact: true }).first()).toBeVisible();
     }
 
     // 404 route
