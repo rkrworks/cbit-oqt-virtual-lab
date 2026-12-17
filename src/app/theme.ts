@@ -1,6 +1,6 @@
 /**
- * Theme Controller aligned with tasteskill green-black-bone palette:
- * 'dark' (#161c1a / #e3e2da) default, plus high-contrast 'light' (#e3e2da / #161c1a).
+ * Theme Controller for the academic-lab token system (src/styles/tokens.css):
+ * Supports 'dark' (default), 'light', and 'system' modes persisted in localStorage.
  */
 export type ThemeMode = 'system' | 'dark' | 'light';
 

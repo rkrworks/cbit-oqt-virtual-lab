@@ -40,8 +40,15 @@ describe('H2: Rendered Link Integrity across all core routes', () => {
     shell = mountAppShell({ root: appRoot, registry, store, theme });
     shell.router.start();
 
-    const routesToAudit = ['#/', '#/workbench', '#/experiments', '#/experiments/exp-01', '#/404'];
     const validExpIds = new Set(registry.listExperiments().map((e) => e.id));
+    const routesToAudit = [
+      '#/',
+      '#/workbench',
+      '#/workbench/exp-05',
+      '#/experiments',
+      ...Array.from(validExpIds, (id) => `#/experiments/${id}`),
+      '#/404'
+    ];
 
     for (const route of routesToAudit) {
       shell.router.navigate(route);

@@ -10,8 +10,8 @@ test.describe('Smoke, Navigation, Deep Links & Light/Dark Screenshots', () => {
       'Optics & Quantum Technology Virtual Lab'
     );
 
-    // Click every link in sidebar and footer
-    const navLinks = page.locator('#lab-sidebar a[href], .lab-footer a[href]');
+    // Click every link in header, sidebar, and footer
+    const navLinks = page.locator('.lab-header a[href], #lab-sidebar a[href], .lab-footer a[href]');
     const count = await navLinks.count();
     expect(count).toBeGreaterThanOrEqual(18);
 
@@ -99,13 +99,21 @@ test.describe('Smoke, Navigation, Deep Links & Light/Dark Screenshots', () => {
         await page.goto(target.url);
         await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
         if (target.name !== 'home') {
-          await expect(page.locator('canvas.scene-canvas')).toBeVisible({ timeout: 10000 });
+          await expect(page.locator('canvas.scene-canvas')).toHaveAttribute(
+            'data-engine',
+            /three\.js/,
+            {
+              timeout: 10000
+            }
+          );
         }
         for (const theme of themes) {
           await page.evaluate((t) => {
             document.documentElement.setAttribute('data-theme', t);
+            const btn = document.getElementById('theme-toggle-btn');
+            if (btn) btn.textContent = `Theme: ${t}`;
           }, theme);
-          await page.waitForTimeout(80);
+          await page.waitForTimeout(220);
           await page.screenshot({
             path: `tests/e2e/screenshots/${target.name}-${vp.label}-${theme}.png`,
             fullPage: true

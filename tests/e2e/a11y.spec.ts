@@ -20,12 +20,19 @@ test.describe('Accessibility (axe-core WCAG 2.2 AA in light and dark themes)', (
         await page.goto(route.hash);
         await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
         if (route.name === 'Workbench' || route.name === 'Experiment 01') {
-          await expect(page.locator('canvas.scene-canvas')).toBeVisible({ timeout: 10000 });
+          await expect(page.locator('canvas.scene-canvas')).toHaveAttribute(
+            'data-engine',
+            /three\.js/,
+            {
+              timeout: 10000
+            }
+          );
         }
 
         await page.evaluate((t) => {
           document.documentElement.setAttribute('data-theme', t);
         }, theme);
+        await page.waitForTimeout(250);
 
         const results = await new AxeBuilder({
           page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]['page']

@@ -18,6 +18,16 @@ import { createHashRouter, type RouteMatch, type RouterHandle } from './router.j
 import type { ThemeController } from './theme.js';
 import { mountWorkbenchView } from './workbenchView.js';
 
+function statusBadgeMeta(status: ExperimentDefinition['status']): {
+  readonly label: string;
+  readonly variant: 'neutral' | 'success' | 'warning';
+} {
+  if (status === 'planned') return { label: 'PLAN', variant: 'neutral' };
+  if (status === 'stable') return { label: 'LIVE', variant: 'success' };
+  if (status === 'alpha') return { label: 'ALPHA', variant: 'warning' };
+  return { label: 'BETA', variant: 'success' };
+}
+
 export interface ShellDependencies {
   readonly root: HTMLElement;
   readonly registry: AppRegistry;
@@ -133,10 +143,8 @@ export function mountAppShell(deps: ShellDependencies): ShellHandle {
       txt.className = 'sidebar-link__text';
       txt.textContent = exp.title;
 
-      const badge = StatusBadge(
-        exp.status === 'planned' ? 'PLAN' : 'LIVE',
-        exp.status === 'planned' ? 'neutral' : 'success'
-      );
+      const meta = statusBadgeMeta(exp.status);
+      const badge = StatusBadge(meta.label, meta.variant);
 
       a.append(num, txt, badge);
       expLinks.set(exp.id, a);
@@ -144,7 +152,19 @@ export function mountAppShell(deps: ShellDependencies): ShellHandle {
     }
   }
 
-  sidebar.append(brand, primarySection, expNav);
+  const sidebarStatus = document.createElement('div');
+  sidebarStatus.className = 'sidebar-status';
+  const sidebarStatusLbl = document.createElement('span');
+  sidebarStatusLbl.textContent = 'Cache status';
+  const offlineBadge = StatusBadge(
+    navigator.onLine ? t('status.online') : t('status.offline'),
+    navigator.onLine ? 'success' : 'warning'
+  );
+  offlineBadge.id = 'offline-status-badge';
+  offlineBadge.setAttribute('aria-live', 'polite');
+  sidebarStatus.append(sidebarStatusLbl, offlineBadge);
+
+  sidebar.append(brand, primarySection, expNav, sidebarStatus);
 
   // Right Body Column: Banner + Header + Main + Footer
   const bodyCol = document.createElement('div');
@@ -195,13 +215,6 @@ export function mountAppShell(deps: ShellDependencies): ShellHandle {
   const headerControls = document.createElement('div');
   headerControls.className = 'lab-header__controls';
 
-  const offlineBadge = StatusBadge(
-    navigator.onLine ? t('status.online') : t('status.offline'),
-    navigator.onLine ? 'success' : 'warning'
-  );
-  offlineBadge.id = 'offline-status-badge';
-  offlineBadge.setAttribute('aria-live', 'polite');
-
   const themeBtn = Button({
     label: `Theme: ${deps.theme.getMode()}`,
     ariaLabel: 'Switch colour theme between system, dark, and light',
@@ -214,7 +227,7 @@ export function mountAppShell(deps: ShellDependencies): ShellHandle {
   themeBtn.id = 'theme-toggle-btn';
   themeBtn.classList.add('btn--compact');
 
-  headerControls.append(offlineBadge, themeBtn);
+  headerControls.append(themeBtn);
   header.append(headerLeft, headerControls);
 
   const main = document.createElement('main');
@@ -261,6 +274,7 @@ export function mountAppShell(deps: ShellDependencies): ShellHandle {
 
   bodyCol.append(bannerHost, header, main, footer);
   shellGrid.append(backdrop, sidebar, bodyCol);
+  deps.root.append(skipLink, shellGrid);
 
   // Mobile Bottom Tab Bar
   const mobileBar = document.createElement('nav');
@@ -293,7 +307,7 @@ export function mountAppShell(deps: ShellDependencies): ShellHandle {
   mMenu.addEventListener('click', () => setDrawer(!drawerOpen));
 
   mobileBar.append(mHome, mWorkbench, mCatalog, mMenu);
-  deps.root.append(skipLink, shellGrid, mobileBar);
+  bodyCol.append(mobileBar);
 
   // Online / Offline connectivity listeners
   const setOnlineStatus = (online: boolean) => {
@@ -351,9 +365,10 @@ export function mountAppShell(deps: ShellDependencies): ShellHandle {
 
     const top = document.createElement('div');
     top.className = 'exp-card__top';
+    const badgeMeta = statusBadgeMeta(exp.status);
     top.append(
       StatusBadge(`EXP ${String(exp.number).padStart(2, '0')} · p.${exp.manualPage}`),
-      StatusBadge(exp.status.toUpperCase(), exp.status === 'planned' ? 'neutral' : 'success')
+      StatusBadge(badgeMeta.label, badgeMeta.variant)
     );
 
     const title = document.createElement('h2');

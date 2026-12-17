@@ -7,6 +7,7 @@
 import type { LabStore } from '../core/storage/store.js';
 import type { ExperimentDefinition, ExperimentInstance } from '../experiments/types.js';
 import { StatusBadge } from '../ui/components/index.js';
+import { renderErrorPanel } from './errors.js';
 
 export interface WorkbenchMountOptions {
   readonly container: HTMLElement;
@@ -93,23 +94,31 @@ export function mountWorkbenchView(opts: WorkbenchMountOptions): () => void {
     const benchHost = document.createElement('div');
     stageHost.append(benchHost);
 
-    activeInstance = target.mount({
-      container: benchHost,
-      store: opts.store,
-      announce: opts.announce,
-      toast: opts.toast
-    });
+    try {
+      activeInstance = target.mount({
+        container: benchHost,
+        store: opts.store,
+        announce: opts.announce,
+        toast: opts.toast
+      });
 
-    const innerH1 = benchHost.querySelector('h1');
-    if (innerH1) {
-      const h2 = document.createElement('h2');
-      h2.className = innerH1.className;
-      h2.textContent = innerH1.textContent;
-      innerH1.replaceWith(h2);
+      const innerH1 = benchHost.querySelector('h1');
+      if (innerH1) {
+        const h2 = document.createElement('h2');
+        h2.className = innerH1.className;
+        h2.textContent = innerH1.textContent;
+        innerH1.replaceWith(h2);
+      }
+
+      opts.onSelectExperiment?.(target);
+      opts.announce(`Loaded ${target.title} in workbench`);
+    } catch (err) {
+      renderErrorPanel(benchHost, {
+        message: `Could not mount ${target.title} inside the workbench. Try selecting another setup.`,
+        stack: err instanceof Error ? err.stack : String(err),
+        timestamp: new Date().toISOString()
+      });
     }
-
-    opts.onSelectExperiment?.(target);
-    opts.announce(`Loaded ${target.title} in workbench`);
   };
 
   for (const exp of experiments) {
@@ -119,19 +128,28 @@ export function mountWorkbenchView(opts: WorkbenchMountOptions): () => void {
     btn.dataset.expId = exp.id;
     btn.setAttribute('aria-pressed', String(exp.id === activeId));
 
-    const metaRow = document.createElement('span');
-    metaRow.className = 'row-between';
-    metaRow.style.width = '100%';
-    const meta = document.createElement('span');
-    meta.className = 'workbench-setup-btn__meta';
-    meta.textContent = `EXP ${String(exp.number).padStart(2, '0')} · ${exp.category}`;
-    metaRow.append(meta, StatusBadge(exp.status.toUpperCase(), 'success'));
+    const topRow = document.createElement('span');
+    topRow.className = 'workbench-setup-btn__top';
+    const numEl = document.createElement('span');
+    numEl.className = 'workbench-setup-btn__num';
+    numEl.textContent = `EXP ${String(exp.number).padStart(2, '0')}`;
+    const badgeLabel =
+      exp.status === 'planned'
+        ? 'PLAN'
+        : exp.status === 'stable'
+          ? 'LIVE'
+          : exp.status.toUpperCase();
+    topRow.append(numEl, StatusBadge(badgeLabel, exp.status === 'planned' ? 'neutral' : 'success'));
 
     const name = document.createElement('span');
     name.className = 'workbench-setup-btn__name';
     name.textContent = exp.title;
 
-    btn.append(metaRow, name);
+    const cat = document.createElement('span');
+    cat.className = 'workbench-setup-btn__cat';
+    cat.textContent = exp.category;
+
+    btn.append(topRow, name, cat);
     btn.addEventListener('click', () => {
       if (activeId !== exp.id) {
         mountSelected(exp.id);

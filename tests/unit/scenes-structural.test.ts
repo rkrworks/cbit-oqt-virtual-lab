@@ -146,6 +146,11 @@ describe('Structural apparatus-to-3D-label parity & disposal', () => {
       const matSpy = vi.spyOn(THREE.Material.prototype, 'dispose');
 
       const canvas = document.createElement('canvas');
+      const canvasAddSpy = vi.spyOn(canvas, 'addEventListener');
+      const canvasRemoveSpy = vi.spyOn(canvas, 'removeEventListener');
+      const winAddSpy = vi.spyOn(window, 'addEventListener');
+      const winRemoveSpy = vi.spyOn(window, 'removeEventListener');
+
       const renderer = createTrackingMockRenderer();
       const handle = entry.mount(canvas, renderer);
 
@@ -168,6 +173,8 @@ describe('Structural apparatus-to-3D-label parity & disposal', () => {
       expect(handle.isDisposed()).toBe(true);
       expect(geoSpy.mock.calls.length).toBeGreaterThan(0);
       expect(matSpy.mock.calls.length).toBeGreaterThan(0);
+      expect(canvasRemoveSpy.mock.calls.length).toBe(canvasAddSpy.mock.calls.length);
+      expect(winRemoveSpy.mock.calls.length).toBe(winAddSpy.mock.calls.length);
 
       geoSpy.mockRestore();
       matSpy.mockRestore();

@@ -5,14 +5,34 @@
  * 2. Parses all src/**\/*.ts files: verifies every static hash route (#/...) resolves to a real route
  *    via parseHashRoute (never 404), every in-page #anchor targets a known DOM id, and zero ?lab=
  *    tracking links exist in rendered UI code.
- * 3. Verifies every internal markdown doc link in README.md and docs/ resolves to an existing file.
- * 4. If dist/ exists, verifies zero external runtime URLs, main JS bundle < 150 KB gzipped,
+ * 3. Mounts the real app shell in JSDOM against parsed index.html across every route (#/, #/workbench,
+ *    #/experiments, #/experiments/exp-01..exp-15, and 404) and verifies every rendered <a href>.
+ * 4. Verifies every internal markdown doc link in README.md and docs/ resolves to an existing file.
+ * 5. If dist/ exists, verifies zero external runtime URLs, main JS bundle < 150 KB gzipped,
  *    and Workbox precache < 600 KB.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { parseHashRoute } from '../src/app/router.js';
+
+interface JsdomWindowLike {
+  readonly document: Document;
+  readonly navigator: Navigator;
+  readonly HTMLElement: typeof HTMLElement;
+  readonly Element: typeof Element;
+  readonly Node: typeof Node;
+  readonly HTMLAnchorElement: typeof HTMLAnchorElement;
+  readonly HTMLButtonElement: typeof HTMLButtonElement;
+  readonly HTMLCanvasElement: typeof HTMLCanvasElement;
+  scrollTo: (x: number, y: number) => void;
+}
+
+const require = createRequire(import.meta.url);
+const { JSDOM } = require('jsdom') as {
+  JSDOM: new (html: string, opts: { url: string }) => { window: JsdomWindowLike };
+};
 
 const root = process.cwd();
 const errors: string[] = [];
@@ -87,7 +107,6 @@ for (const f of srcFiles) {
 
 for (const f of srcFiles) {
   const txt = readFileSync(f, 'utf8');
-  // Check literal href assignments and navigate() calls
   const linkPatterns = [
     /\.href\s*=\s*['"]([^'"]+)['"]/g,
     /href="([^"]+)"/g,
@@ -116,7 +135,104 @@ for (const f of srcFiles) {
   }
 }
 
-// 3. Check internal links in markdown docs
+// 3. Render every route in JSDOM using parsed index.html and verify every rendered <a href>
+async function checkRenderedRoutes(): Promise<number> {
+  const dom = new JSDOM(indexHtml, { url: 'http://localhost/' });
+  const domGlobals: Record<string, unknown> = {
+    window: dom.window,
+    document: dom.window.document,
+    navigator: dom.window.navigator,
+    HTMLElement: dom.window.HTMLElement,
+    Element: dom.window.Element,
+    Node: dom.window.Node,
+    HTMLAnchorElement: dom.window.HTMLAnchorElement,
+    HTMLButtonElement: dom.window.HTMLButtonElement,
+    HTMLCanvasElement: dom.window.HTMLCanvasElement
+  };
+  const prevDescriptors = new Map<string, PropertyDescriptor | undefined>();
+  for (const [key, val] of Object.entries(domGlobals)) {
+    prevDescriptors.set(key, Object.getOwnPropertyDescriptor(globalThis, key));
+    Object.defineProperty(globalThis, key, {
+      value: val,
+      writable: true,
+      configurable: true
+    });
+  }
+  dom.window.scrollTo = () => undefined;
+
+  try {
+    const { AppRegistry } = await import('../src/app/registry.js');
+    const { mountAppShell } = await import('../src/app/shell.js');
+    const { createThemeController } = await import('../src/app/theme.js');
+    const { LabStore } = await import('../src/core/storage/store.js');
+    const { registerAllExperiments } = await import('../src/experiments/index.js');
+
+    const appRoot = dom.window.document.getElementById('app');
+    if (!appRoot) {
+      errors.push('Parsed index.html does not yield #app element in DOM');
+      return 0;
+    }
+
+    const registry = new AppRegistry();
+    registerAllExperiments(registry);
+    const store = new LabStore();
+    const theme = createThemeController();
+    const validExpIds = new Set(registry.listExperiments().map((e) => e.id));
+
+    const shell = mountAppShell({ root: appRoot, registry, store, theme });
+    shell.router.start();
+
+    const routesToCheck = [
+      '#/',
+      '#/workbench',
+      '#/workbench/exp-05',
+      '#/experiments',
+      ...Array.from(validExpIds, (id) => `#/experiments/${id}`),
+      '#/non-existent-route'
+    ];
+
+    for (const route of routesToCheck) {
+      shell.router.navigate(route);
+      const anchors = Array.from(appRoot.querySelectorAll('a[href]')) as HTMLAnchorElement[];
+      for (const a of anchors) {
+        const href = a.getAttribute('href') ?? '';
+        if (!href) continue;
+        if (href.includes('?lab=')) {
+          errors.push(`Tracking ?lab= href rendered on ${route}: ${href}`);
+          continue;
+        }
+        if (href.startsWith('#/')) {
+          const parsed = parseHashRoute(href);
+          if (parsed.view === 'not-found') {
+            errors.push(`Rendered link on ${route} resolves to 404: ${href}`);
+          } else if (parsed.view === 'experiment' && !validExpIds.has(parsed.id)) {
+            errors.push(`Rendered link on ${route} points to unknown experiment: ${href}`);
+          }
+        } else if (href.startsWith('#') && href.length > 1) {
+          const id = href.slice(1);
+          if (!dom.window.document.getElementById(id)) {
+            errors.push(`Rendered anchor link on ${route} points to missing id #${id}`);
+          }
+        }
+      }
+    }
+
+    shell.dispose();
+    return routesToCheck.length;
+  } finally {
+    for (const [key, desc] of prevDescriptors) {
+      if (desc) {
+        Object.defineProperty(globalThis, key, desc);
+      } else {
+        Reflect.deleteProperty(globalThis, key);
+      }
+    }
+  }
+}
+
+const checkedRouteCount = await checkRenderedRoutes();
+
+// 4. Check internal links in markdown docs
 const mdFiles = [resolve(root, 'README.md'), ...walkFiles(resolve(root, 'docs'), '.md')].filter(
   (p) => existsSync(p)
 );
@@ -141,7 +257,7 @@ for (const mdPath of mdFiles) {
   }
 }
 
-// 4. Check built dist/ for external URLs, main JS gzip budget (<150 KB), and precache (<600 KB)
+// 5. Check built dist/ for external URLs, main JS gzip budget (<150 KB), and precache (<600 KB)
 const distDir = resolve(root, 'dist');
 let bundleSummary = 'dist/ not built yet';
 if (existsSync(distDir)) {
@@ -202,5 +318,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `check-links OK: Checked index.html, ${srcFiles.length} TS source files, ${mdFiles.length} markdown files, and dist/ (${bundleSummary}, 0 external runtime URLs).`
+  `check-links OK: Checked index.html, ${checkedRouteCount} rendered routes, ${srcFiles.length} TS source files, ${mdFiles.length} markdown files, and dist/ (${bundleSummary}, 0 external runtime URLs).`
 );

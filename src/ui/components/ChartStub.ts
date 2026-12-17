@@ -60,23 +60,23 @@ function exportChartPng(opts: ChartStubOptions, svgEl: SVGSVGElement, filename: 
   clone.setAttribute('height', String(h - 96));
   const rawXml = new XMLSerializer()
     .serializeToString(clone)
-    .replaceAll('var(--accent)', '#9fc7b8')
+    .replaceAll('var(--accent)', '#60a5fa')
     .replaceAll('var(--warning)', '#fbbf24')
-    .replaceAll('var(--border-strong)', '#6c746e')
-    .replaceAll('var(--text-secondary)', '#c9cbc2')
-    .replaceAll('var(--text-primary)', '#e3e2da');
+    .replaceAll('var(--border-strong)', '#64748b')
+    .replaceAll('var(--text-secondary)', '#cbd5e1')
+    .replaceAll('var(--text-primary)', '#f1f5f9');
 
   const img = new Image();
   const svgBlob = new Blob([rawXml], { type: 'image/svg+xml;charset=utf-8' });
   const svgUrl = URL.createObjectURL(svgBlob);
 
   img.onload = () => {
-    ctx.fillStyle = '#161c1a';
+    ctx.fillStyle = '#0d131a';
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = '#e3e2da';
+    ctx.fillStyle = '#f1f5f9';
     ctx.font = '600 18px sans-serif';
     ctx.fillText(opts.title, 28, 34);
-    ctx.fillStyle = '#9fc7b8';
+    ctx.fillStyle = '#60a5fa';
     ctx.font = '500 13px monospace';
     ctx.fillText(
       `[${getProvenanceLabel(opts.source)}]  ${opts.yAxisLabel} vs ${opts.xAxisLabel}`,

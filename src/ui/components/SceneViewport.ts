@@ -1,8 +1,9 @@
 /**
  * Accessible 3D Scene Viewport Component:
- * Hosts the WebGL canvas, camera presets (Front, Top, Side, Close-up, Reset),
- * 3D label visibility toggle, keyboard-accessible apparatus part buttons,
- * live part purpose inspector, WebGL fallback notice, and text alternative.
+ * Hosts the WebGL canvas inside .scene-stage with an overlaid camera-preset row
+ * (Front, Top, Side, Close-up, Reset), 3D label visibility toggle, loading indicator,
+ * keyboard-accessible apparatus part buttons, live part purpose inspector, WebGL
+ * fallback notice, and text alternative.
  */
 import type { ApparatusItem } from '../../core/data/schemas.js';
 import type { CameraPreset, LabSceneHandle } from '../../core/scene3d/index.js';
@@ -47,8 +48,31 @@ export function SceneViewport(opts: SceneViewportOptions): SceneViewportHandle {
   h2.textContent = opts.title;
   titleRow.append(h2, ProvenanceBadge(opts.badgeSource ?? 'simulated'));
 
+  const stage = document.createElement('div');
+  stage.className = 'scene-stage';
+  stage.dataset.webgl = 'pending';
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'scene-canvas';
+  canvas.width = 600;
+  canvas.height = 380;
+  canvas.tabIndex = 0;
+  canvas.setAttribute('aria-label', opts.canvasAriaLabel);
+
+  const loadingNote = document.createElement('div');
+  loadingNote.className = 'scene-loading';
+  loadingNote.setAttribute('role', 'status');
+  loadingNote.textContent = 'Loading 3D apparatus scene…';
+
+  const fallbackNote = document.createElement('div');
+  fallbackNote.className = 'webgl-fallback-note';
+  fallbackNote.hidden = true;
+  fallbackNote.setAttribute('role', 'status');
+  fallbackNote.textContent =
+    '3D WebGL viewport unavailable in this browser context; full interactive readings, apparatus details, and text description remain active below.';
+
   const toolbar = document.createElement('div');
-  toolbar.className = 'scene-toolbar btn-row';
+  toolbar.className = 'scene-overlay-bar';
   toolbar.setAttribute('role', 'toolbar');
   toolbar.setAttribute('aria-label', `${opts.title} camera and label controls`);
 
@@ -81,19 +105,7 @@ export function SceneViewport(opts: SceneViewportOptions): SceneViewportHandle {
   labelToggle.classList.add('btn--compact');
   toolbar.append(labelToggle);
 
-  const canvas = document.createElement('canvas');
-  canvas.className = 'scene-canvas';
-  canvas.width = 600;
-  canvas.height = 360;
-  canvas.tabIndex = 0;
-  canvas.setAttribute('aria-label', opts.canvasAriaLabel);
-
-  const fallbackNote = document.createElement('div');
-  fallbackNote.className = 'webgl-fallback-note';
-  fallbackNote.hidden = true;
-  fallbackNote.setAttribute('role', 'status');
-  fallbackNote.textContent =
-    '3D WebGL viewport unavailable in this browser context; full interactive readings, apparatus details, and text description remain active below.';
+  stage.append(canvas, loadingNote, fallbackNote, toolbar);
 
   // Keyboard-accessible apparatus part buttons (one per handbook apparatus item)
   const partsRow = document.createElement('div');
@@ -134,7 +146,7 @@ export function SceneViewport(opts: SceneViewportOptions): SceneViewportHandle {
   altText.className = 'muted-text scene-alt-text';
   if (opts.altId) altText.id = opts.altId;
 
-  card.append(titleRow, toolbar, canvas, fallbackNote, partsRow, inspector, altText);
+  card.append(titleRow, stage, partsRow, inspector, altText);
   if (opts.extraNote) {
     const extra = document.createElement('p');
     extra.className = 'muted-text';
@@ -147,7 +159,10 @@ export function SceneViewport(opts: SceneViewportOptions): SceneViewportHandle {
     canvas,
     bindScene<T>(handle: LabSceneHandle<T>) {
       boundScene = handle as LabSceneHandle<unknown>;
-      if (!handle.getStats().webglAvailable) {
+      loadingNote.hidden = true;
+      const webglOn = handle.getStats().webglAvailable;
+      stage.dataset.webgl = webglOn ? 'true' : 'false';
+      if (!webglOn) {
         fallbackNote.hidden = false;
       }
     },
@@ -156,6 +171,8 @@ export function SceneViewport(opts: SceneViewportOptions): SceneViewportHandle {
       altText.textContent = text;
     },
     showWebGLFallback() {
+      loadingNote.hidden = true;
+      stage.dataset.webgl = 'false';
       fallbackNote.hidden = false;
     },
     dispose() {
